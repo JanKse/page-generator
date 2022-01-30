@@ -1,0 +1,97 @@
+{
+  "main": {
+    "id": "c473e586559c2ffe",
+    "type": "split",
+    "children": [
+      {
+        "id": "94a610e87cfbdc49",
+        "type": "leaf",
+        "state": {
+          "type": "markdown",
+          "state": {
+            "file": "CodeGenNotes.md",
+            "mode": "source"
+          }
+        }
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "aeddf83dfab3a8ff",
+    "type": "split",
+    "children": [
+      {
+        "id": "ca2d00f0880269a3",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "9621a5ed04a53287",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {}
+            }
+          },
+          {
+            "id": "50be26e7c986ca7b",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300
+  },
+  "right": {
+    "id": "7c857e727f4dcb24",
+    "type": "split",
+    "children": [
+      {
+        "id": "60fd524819660975",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "1540a8888514fe19",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "file": "CodeGenNotes.md",
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              }
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300,
+    "collapsed": true
+  },
+  "active": "94a610e87cfbdc49",
+  "lastOpenFiles": [
+    "CodeGenNotes.md",
+    "MappView.md",
+    "BcNotes.md",
+    "TMXFiles.md",
+    "Zadanie.md"
+  ]
+}
