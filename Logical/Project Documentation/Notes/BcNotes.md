@@ -1,5 +1,17 @@
 # Poznámky
+[[Zadanie]]
 Skript na generovanie xml súborov.
+
+**Technológie použite v projekte**
+- Python 3.10
+	- lxml
+	- pyqt5 ?
+- XML
+- Automation studio 
+	- MappView
+		- HTML
+		- JS
+		- CSS
 
 **Skript**
 - Layouty pre Pages sú demoštračného projektu mvHighlight
@@ -18,7 +30,16 @@ Skript na generovanie xml súborov.
 	- všetko pridá do **vis configu**
 	- nové súbory pridá do **package.pkg** ak je to nutné
 2. Tmx
-	- Pridavanie každé **.tmx**, z AS projektu do konfigurácie textov **.textconfig**
-	- Vytvorenie konfigurácia pre **.textconfig** (optional), ak nie vytvoriť defaultnú konfiguráciu
-	- Tvorba/Pridanie **package.pkg** súboru ak je to potreba
-3. 
+	[[Text files]]
+	- Obsluha **.tmx** súborv a  **.textconfig** súboru
+4. Package
+	- V každom priečinku vytvorí **Package.pkg**. ak neexistuje
+	- do súboru **Package.pkg** zapíše obsah aktálneho priečinku
+
+**GUI - konfigurácia automatického skriptu + tvorba pages**
+1. Rozhranie na kofinguráciu automatického skriptu
+	- Pridavanie/sledovanie **package.pkg** po každom builde v projekte AS
+	- Pridavanie/sledovanie **.tmx** po každom builde v projekte AS
+2. Tvorba konfigurácie pages.
+	- Pridanie ľubovoľneho počtu strániek.
+	- konfigurácia jednotlivej stránky - layout, bindig, eventbinding, tmx

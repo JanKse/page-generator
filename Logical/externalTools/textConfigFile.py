@@ -18,7 +18,10 @@ class TextConfigFile():
     def getConfig(self):
         pass
 
-    def writeFile(self, tree):
+    def createFile(self, tree):
+        pass
+    
+    def updateFile(self, tree):
         pass
 
     def getTmxFiles(self, dirPath: str, tmxFormat: bool = False) -> List[str]:
