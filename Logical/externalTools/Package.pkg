@@ -1,0 +1,15 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<?AutomationStudio FileVersion="4.9"?>
+<Package xmlns="http://br-automation.co.at/AS/Package">
+  <Object Type="File" Description="textConfigFile.py">textConfigFile.py</Object>
+  <Object Type="File" Description="setup.cfg">setup.cfg</Object>
+  <Object Type="File" Description="setup.cfg">setup.cfg</Object>
+  <Object Type="File" Description="poetry.lock">poetry.lock</Object>
+  <Object Type="File" Description="main.py">main.py</Object>
+  <Object Type="File" Description="functions.py">functions.py</Object>
+  <Object Type="File" Description="constants.py">constants.py</Object>
+  <Object Type="Package" Description="__pycache__">__pycache__</Object>
+  <Object Type="Package" Description=".vscode">.vscode</Object>
+  <Object Type="Package" Description=".mypy_cache">.mypy_cache</Object>
+
+</Package>

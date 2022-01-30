@@ -1,0 +1,19 @@
+## Ignore file for B&R Automation Studio projects
+## Ján Kseòak, 27.11.2021
+
+# Folders
+AS/system
+Binaries
+Diagnosis
+Temp
+
+# User Files
+*.isopen
+BusNavigator.xostd
+*.set
+
+#Scritp File
+Logical/externalTools/__pycache__
+
+Logical/externalTools/.vscode
+Logical/externalTools/.mypy_cache
