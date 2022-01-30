@@ -29,6 +29,7 @@ classDiagram
 		 +String fileName
 		 +String filePath
 		 +List[Language] languages 
+		 +getLanguages()
 		 +createFile()
 		 +createXmlTree()
 	 
@@ -54,10 +55,6 @@ classDiagram
 		<Property ID="LanguageName" Value="German" />
 		<Property ID="NativeName" Value="Deutsch" />
 	</Element>
-	<Element ID="fr" Type="Language">
-		<Property ID="LanguageName" Value="French" />
-		<Property ID="NativeName" Value="français" />
-	</Element>
 	<Element ID="cs" Type="Language">
 		<Property ID="LanguageName" Value="Czech" />
 		<Property ID="NativeName" Value="čeština" />
@@ -82,10 +79,12 @@ classDiagram
 		 +String fallbackLanguage  
 		 +List[String] targetLanguages
 		 +List[String] tmxPaths
+		 +Any xmlTree
 		 +createFile()
 		 +updateFile()
 		 +getTmxPaths()
 		 +getLangConfig()
+		 +clearTmxPaths()
 		 
 	}
 ```
@@ -112,3 +111,4 @@ classDiagram
 	</Group>
 	</Element>
 </Configuration>
+```

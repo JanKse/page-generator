@@ -1,0 +1,14 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<?AutomationStudio FileVersion="4.9"?>
+<Package xmlns="http://br-automation.co.at/AS/Package">
+  <Objects>
+    <Object Type="File">IOPageGlobalIOContentTexts.tmx</Object>
+    <Object Type="File">IOPageElevatorIOContentTexts.tmx</Object>
+    <Object Type="File">IOPageExtractorIOContentTexts.tmx</Object>
+    <Object Type="File">IOPageLifterIOContentTexts.tmx</Object>
+    <Object Type="File">IOPageDispenserIOContentTexts.tmx</Object>
+    <Object Type="File">IOPageCarriageIOContentTexts.tmx</Object>
+    <Object Type="File">IOPageConveyorIOContentTexts.tmx</Object>
+    <Object Type="File">IOPageWeightIOContentTexts.tmx</Object>
+  </Objects>
+</Package>

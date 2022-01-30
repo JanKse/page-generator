@@ -1,0 +1,9 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<?AutomationStudio FileVersion="4.9"?>
+<Package xmlns="http://br-automation.co.at/AS/Package">
+  <Objects>
+    <Object Type="Package">GlobalTexts</Object>
+    <Object Type="Package">IOPageTexts</Object>
+    <Object Type="Package">ControlPageTexts</Object>
+  </Objects>
+</Package>

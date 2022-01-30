@@ -1,0 +1,57 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<tmx version="1.4">
+  <header creationtool="B&amp;R Automation Studio" creationtoolversion="4.2" datatype="unknown" segtype="sentence" adminlang="en" srclang="en" o-tmf="TMX">
+    <note>Change the namespace to define where this text module should be located within the logical structure of your texts</note>
+    <prop type="x-BR-TS:Namespace">IAT/ControlPage/PageOccupiedDialog</prop>
+  </header>
+  <body>
+    <tu tuid="userMsg">
+      <tuv xml:lang="en">
+        <seg>User name : {@UserNameSnippet}</seg>
+      </tuv>
+      <tuv xml:lang="fr">
+        <seg>Bonjour tout le monde!</seg>
+      </tuv>
+    </tu>
+    <tu tuid="elevator.0">
+      <tuv xml:lang="en">
+        <seg>Sorry, elevator 1 is currently used by different user. </seg>
+      </tuv>
+    </tu>
+    <tu tuid="elevator.1">
+      <tuv xml:lang="en">
+        <seg>Sorry, elevator 2 is currently used by different user. </seg>
+      </tuv>
+    </tu>
+    <tu tuid="elevator.2">
+      <tuv xml:lang="en">
+        <seg>Sorry, elevator 3 is currently used by different user. </seg>
+      </tuv>
+    </tu>
+    <tu tuid="elevator.3">
+      <tuv xml:lang="en">
+        <seg>Sorry, elevator 4 is currently used by different user. </seg>
+      </tuv>
+    </tu>
+    <tu tuid="extractor.0">
+      <tuv xml:lang="en">
+        <seg>Sorry, extractor 1 is currently used by different user. </seg>
+      </tuv>
+    </tu>
+    <tu tuid="extractor.1">
+      <tuv xml:lang="en">
+        <seg>Sorry, extractor 2 is currently used by different user. </seg>
+      </tuv>
+    </tu>
+    <tu tuid="extractor.2">
+      <tuv xml:lang="en">
+        <seg>Sorry, extractor 3 is currently used by different user. </seg>
+      </tuv>
+    </tu>
+    <tu tuid="extractor.3">
+      <tuv xml:lang="en">
+        <seg>Sorry, extractor 4 is currently used by different user. </seg>
+      </tuv>
+    </tu>
+  </body>
+</tmx>

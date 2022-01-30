@@ -1,0 +1,65 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<tmx version="1.4">
+  <header creationtool="B&amp;R Automation Studio" creationtoolversion="4.2" datatype="unknown" segtype="sentence" adminlang="en" srclang="en" o-tmf="TMX">
+    <note>Change the namespace to define where this text module should be located within the logical structure of your texts</note>
+    <prop type="x-BR-TS:Namespace">IAT/GlobalArea/LoginSystem</prop>
+  </header>
+  <body>
+    <tu tuid="LoginButton">
+      <tuv xml:lang="en">
+        <seg>Login</seg>
+      </tuv>
+      <tuv xml:lang="fr">
+        <seg>Bonjour tout le monde!</seg>
+      </tuv>
+    </tu>
+    <tu tuid="LogoutButton">
+      <tuv xml:lang="en">
+        <seg>Logout</seg>
+      </tuv>
+      <tuv xml:lang="fr">
+        <seg>Bonjour tout le monde!</seg>
+      </tuv>
+    </tu>
+    <tu tuid="LoginPhrase">
+      <tuv xml:lang="en">
+        <seg>Please log in</seg>
+      </tuv>
+    </tu>
+    <tu tuid="UserInputDesc">
+      <tuv xml:lang="en">
+        <seg>Username</seg>
+      </tuv>
+    </tu>
+    <tu tuid="PassInputDesc">
+      <tuv xml:lang="en">
+        <seg>Password</seg>
+      </tuv>
+    </tu>
+    <tu tuid="AuthorisationFailedMsg">
+      <tuv xml:lang="en">
+        <seg>Authorisation failed</seg>
+      </tuv>
+    </tu>
+    <tu tuid="SetUserFailedMsg">
+      <tuv xml:lang="en">
+        <seg>Set User failed</seg>
+      </tuv>
+    </tu>
+    <tu tuid="LoginSuccessfulMsg">
+      <tuv xml:lang="en">
+        <seg>Login successful</seg>
+      </tuv>
+    </tu>
+    <tu tuid="UserChangedMsg">
+      <tuv xml:lang="en">
+        <seg>User changed to: </seg>
+      </tuv>
+    </tu>
+    <tu tuid="Title">
+      <tuv xml:lang="en">
+        <seg>Please log in</seg>
+      </tuv>
+    </tu>
+  </body>
+</tmx>

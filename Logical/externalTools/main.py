@@ -1,12 +1,14 @@
-# from alarms.alarmCnfFile import mpAlarmXCoreFile
-# from alarms.alarmExcelParser import AlarmExcelParserf
-from textConfigFile import TextConfigFile
+from textSystem.textConfig import TextConfig
 
 
 def main():
-    textConfigFile = TextConfigFile("TC.textconfig")
-    tmxFile = textConfigFile.getTmxFiles('..\\ASProject\\Logical\\mappView\\Resources\\Texts\\**\\', tmxFormat=True)
-    textConfigFile.createXmlScheme(tmxFile)
+    textConfigFile = TextConfig('TC', '')
+
+    if textConfigFile.fileExists():
+        textConfigFile.updateFile()
+    else:
+        textConfigFile.createXmlTree()
+        textConfigFile.saveFile()
 
 
 if __name__ == '__main__':
