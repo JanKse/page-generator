@@ -9,8 +9,8 @@
         "state": {
           "type": "markdown",
           "state": {
-            "file": "Notes/Text files.md",
-            "mode": "source",
+            "file": "Notes/textSystem.md",
+            "mode": "preview",
             "source": false
           }
         }
@@ -69,7 +69,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "Notes/Text files.md",
+                "file": "Notes/textSystem.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -89,7 +89,7 @@
   },
   "active": "c2d0b080f062929b",
   "lastOpenFiles": [
-    "Notes/Text files.md",
+    "Notes/textSystem.md",
     "Notes/BcNotes.md",
     "Notes/Zadanie.md",
     "Bakalarka/ZadanieCZ.pdf",

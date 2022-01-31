@@ -3,6 +3,9 @@ from lxml import etree
 from textSystem.language import Language
 
 AS_ELEMENT = etree.ProcessingInstruction('AutomationStudio', 'FileVersion="4.9"')
+
 LANGUAGES = [Language('en', 'English', 'English', True),
              Language('cs', 'Czech', 'čeština', False),
              Language('de', 'German', 'Deutsch', False)]
+
+MAPPVIEW_PATH = '..\\mappView\\**\\'

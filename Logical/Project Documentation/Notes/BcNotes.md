@@ -30,7 +30,7 @@ Skript na generovanie xml súborov.
 	- všetko pridá do **vis configu**
 	- nové súbory pridá do **package.pkg** ak je to nutné
 2. Tmx
-	[[Text files]]
+	[[textSystem]]
 	- Obsluha **.tmx** súborv a  **.textconfig** súboru
 4. Package
 	- V každom priečinku vytvorí **Package.pkg**. ak neexistuje

@@ -3,14 +3,14 @@ from textSystem.projectLanguages import ProjectLanguages
 
 
 def main():
-    textConfigFile = TextConfig('TC', '')
-    ProjectLanguagesFile = ProjectLanguages('Test', '')
+    textConfigFile = TextConfig('TC.textconfig', '')
+    ProjectLanguagesFile = ProjectLanguages('Test.language', '')
     ProjectLanguagesFile.getLanguages()
     ProjectLanguagesFile.createXmlTree()
     ProjectLanguagesFile.saveFile()
 
     if textConfigFile.fileExists():
-        textConfigFile.updateFile()
+        textConfigFile.updateTmxPaths()
     else:
         textConfigFile.createXmlTree()
         textConfigFile.saveFile()

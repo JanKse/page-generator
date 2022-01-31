@@ -1,4 +1,4 @@
-# Textové súbory
+# Textový systém
 Táto časť skriptu bude obsluhovať textový systém v MappView. Textový systém spočíva v hlavnej textovej konfigurácií, ktorá sa nachádza v súbore **.textconfig**, v jazykovej konfigurácií projektu, ktorý sa nachádza v súbore **language** a jednotlivých textových súboroch, ktoré končia príponou **.tmx**. Pre každý content/obsah page/stránky, je vytvorený jeden textový súbor.
 
 
@@ -12,35 +12,6 @@ Táto časť skriptu bude obsluhovať textový systém v MappView. Textový syst
 ## .language
 ##### Základna konfigurácia
 **Jazyky** : angličtina (en) , nemčina (de), čeština (cs)
-
-```mermaid
-classDiagram
-	direction RL
-	Language "1..*" --o "1" ProjectLanguages
-
-	 class Language {
-		 +String id  
-		 +String name  
-		 +String nativeName
-		 +Bool isDesignLanguage
-	}
-
-	 class ProjectLanguages {
-		 +String fileName
-		 +String filePath
-		 +List[Language] languages 
-		 +getLanguages()
-		 +saveFile()
-		 +fileExists()
-		 +createXmlTree()
-	 
-	 }
-```
-
-**id** : medzinárodny jazykový kód, ktorý sa skladá z 2 alebo 3 malých písmen (en, de, cs ...). Poprípade môže nasledovať kódom krajiny, ktorý sa skladá z 2 veľkých písmen, oddeľovačom "-" a medzinarodným jazykovým kódom.
-**name** : Názov jazyk v angličtine, ktorý používa AS
-**nativeName** : Názov jazyka v danom jazyku
-**isDesignLanguage** : znamená či konkretný jazyk sa používá pre texty pri navrhovaní projektu v AS. Hodnotu True može nadobudnúť len jeden z jazykov
 
 ##### Úkážka súboru .language - defaultná konfigurácia
 ``` xml
@@ -63,6 +34,11 @@ classDiagram
 </Configuration>
 ```
 
+**id** : medzinárodny jazykový kód, ktorý sa skladá z 2 alebo 3 malých písmen (en, de, cs ...). Poprípade môže nasledovať kódom krajiny, ktorý sa skladá z 2 veľkých písmen, oddeľovačom "-" a medzinarodným jazykovým kódom.
+**name** : Názov jazyk v angličtine, ktorý používa AS
+**nativeName** : Názov jazyka v danom jazyku
+**isDesignLanguage** : znamená či konkretný jazyk sa používá pre texty pri navrhovaní projektu v AS. Hodnotu True može nadobudnúť len jeden z jazykov
+
 ---
 
 ## .textconfig
@@ -70,26 +46,6 @@ classDiagram
 systémovy ( primárny ) jazyk : Anličtina (en)
 záložny jazyk : Čeština (cs)
 Cieľove jazyky : Všetky jazyky zo súboru **.language**
-
-```mermaid
-classDiagram
-	 class TextConfig {
-		 +String fileName
-		 +String filePath
-		 +String defaultLanguage  
-		 +String fallbackLanguage  
-		 +List[String] targetLanguages
-		 +List[String] tmxPaths
-		 +Any xmlTree
-		 +createFile()
-		 +updateFile()
-		 +getTmxPaths()
-		 +getLangConfig()
-	}
-```
-**defaultLanguage** : prímarny jazyk, tento jazyk sa pokusí plc/target použiť na prístup ku textom ihneď po nabootovaní. (en, de ...)
-**fallbackLanguage** : záložny jazyk (en, de ...)
-**targetLanguages** : Zoznam jazykov, ktoré sa presunú na target/plc. Môže to byť jazyky, len zo súboru **.language**.
 
 ##### Úkážka súboru .textconfig - defaultná konfigurácia
 ``` xml
@@ -113,4 +69,49 @@ classDiagram
 		</Group>
 	</Element>
 </Configuration>
+```
+
+**defaultLanguage** : prímarny jazyk, tento jazyk sa pokusí plc/target použiť na prístup ku textom ihneď po nabootovaní. (en, de ...)
+**fallbackLanguage** : záložny jazyk (en, de ...)
+**targetLanguages** : Zoznam jazykov, ktoré sa presunú na target/plc. Môže to byť jazyky, len zo súboru **.language**.
+
+---
+
+#####  Class diagram
+```mermaid
+classDiagram
+XmlFile <|-- ProjectLanguages
+XmlFile <|-- TextConfig
+Language "1..*" --o "1" ProjectLanguages
+
+
+	class XmlFile{
+		+String fileName
+		+String filePath
+		+Any xmlTree
+		+saveFile()
+		+fileExists()
+	
+	}
+	class ProjectLanguages {
+		+List[Language] languages 
+		+getLanguages()
+		+createXmlTree()
+	 
+	 }
+	class TextConfig {
+		+String defaultLanguage  
+		+String fallbackLanguage  
+		+List[String] targetLanguages
+		+List[String] tmxPaths
+		+updateTmxPaths()
+		+getTmxPaths()
+		+getLangConfig()
+	}
+	class Language {
+		+String id  
+		+String name  
+		+String nativeName
+		+Bool isDesignLanguage
+	}
 ```
