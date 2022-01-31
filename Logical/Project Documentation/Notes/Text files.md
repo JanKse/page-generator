@@ -30,7 +30,8 @@ classDiagram
 		 +String filePath
 		 +List[Language] languages 
 		 +getLanguages()
-		 +createFile()
+		 +saveFile()
+		 +fileExists()
 		 +createXmlTree()
 	 
 	 }
@@ -84,8 +85,6 @@ classDiagram
 		 +updateFile()
 		 +getTmxPaths()
 		 +getLangConfig()
-		 +clearTmxPaths()
-		 
 	}
 ```
 **defaultLanguage** : prímarny jazyk, tento jazyk sa pokusí plc/target použiť na prístup ku textom ihneď po nabootovaní. (en, de ...)
@@ -108,7 +107,10 @@ classDiagram
 			<Property ID="TargetLanguage[3]" Value="de" />
 			<Property ID="TargetLanguage[4]" Value="fr" />
 		</Group>
-	</Group>
+		<Group ID="TargetFiles">
+		 <Property ID="TargetFile[1]" Value="mappView.Resources.Texts.TestA.tmx"/>
+		 <Property ID="TargetFile[1]" Value="mappView.Resources.Texts.TestB.tmx"/>
+		</Group>
 	</Element>
 </Configuration>
 ```
