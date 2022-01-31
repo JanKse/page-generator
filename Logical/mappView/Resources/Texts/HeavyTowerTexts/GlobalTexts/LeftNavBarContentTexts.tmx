@@ -1,0 +1,77 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<tmx version="1.4">
+  <header creationtool="B&amp;R Automation Studio" creationtoolversion="4.2" datatype="unknown" segtype="sentence" adminlang="en" srclang="en" o-tmf="TMX">
+    <note>Change the namespace to define where this text module should be located within the logical structure of your texts</note>
+    <prop type="x-BR-TS:Namespace">IAT/GlobalArea/LeftNavBarTextsContent</prop>
+  </header>
+  <body>
+    <tu tuid="AutomatNavButton">
+      <tuv xml:lang="en">
+        <seg>Automat</seg>
+      </tuv>
+      <tuv xml:lang="fr">
+        <seg>Bonjour tout le monde!</seg>
+      </tuv>
+    </tu>
+    <tu tuid="ContorlsNavButton">
+      <tuv xml:lang="en">
+        <seg>Controls</seg>
+      </tuv>
+    </tu>
+    <tu tuid="ParametersNavButton">
+      <tuv xml:lang="en">
+        <seg>Parameters</seg>
+      </tuv>
+    </tu>
+    <tu tuid="DataNavButton">
+      <tuv xml:lang="en">
+        <seg>Data</seg>
+      </tuv>
+    </tu>
+    <tu tuid="WarehouseNavButton">
+      <tuv xml:lang="en">
+        <seg>Warehouse</seg>
+      </tuv>
+    </tu>
+    <tu tuid="AlarmsNavButton">
+      <tuv xml:lang="en">
+        <seg>Alarms</seg>
+      </tuv>
+    </tu>
+    <tu tuid="BypassNavButton">
+      <tuv xml:lang="en">
+        <seg>Bypass</seg>
+      </tuv>
+    </tu>
+    <tu tuid="IONavButton">
+      <tuv xml:lang="en">
+        <seg>I/O</seg>
+      </tuv>
+    </tu>
+    <tu tuid="MotionNavButton">
+      <tuv xml:lang="en">
+        <seg>Motion</seg>
+      </tuv>
+    </tu>
+    <tu tuid="DiagnosticsNavButton">
+      <tuv xml:lang="en">
+        <seg>Diagnostics</seg>
+      </tuv>
+    </tu>
+    <tu tuid="SettingsNavButton">
+      <tuv xml:lang="en">
+        <seg>Settings</seg>
+      </tuv>
+    </tu>
+    <tu tuid="StopButon">
+      <tuv xml:lang="en">
+        <seg>Stop</seg>
+      </tuv>
+    </tu>
+    <tu tuid="ResetAllAlarmsButton">
+      <tuv xml:lang="en">
+        <seg>Reset alarms</seg>
+      </tuv>
+    </tu>
+  </body>
+</tmx>

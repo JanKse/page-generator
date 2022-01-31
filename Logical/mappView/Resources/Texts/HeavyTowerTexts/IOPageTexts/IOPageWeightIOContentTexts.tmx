@@ -1,0 +1,97 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<tmx version="1.4">
+  <header creationtool="B&amp;R Automation Studio" creationtoolversion="4.2" datatype="unknown" segtype="sentence" adminlang="en" srclang="en" o-tmf="TMX">
+    <note>Change the namespace to define where this text module should be located within the logical structure of your texts</note>
+    <prop type="x-BR-TS:Namespace">IAT/IOPage/WeightIOContent</prop>
+  </header>
+  <body>
+    <tu tuid="weightsAILabel.0">
+      <tuv xml:lang="en">
+        <seg>Weights 1 analog inputs</seg>
+      </tuv>
+    </tu>
+    <tu tuid="weightsAILabel.1">
+      <tuv xml:lang="en">
+        <seg>Weights 2 analog inputs</seg>
+      </tuv>
+    </tu>
+    <tu tuid="weightsAILabel.2">
+      <tuv xml:lang="en">
+        <seg>Weights 3 analog inputs</seg>
+      </tuv>
+    </tu>
+    <tu tuid="weightsAILabel.3">
+      <tuv xml:lang="en">
+        <seg>Weights 4 analog inputs</seg>
+      </tuv>
+    </tu>
+    <tu tuid="weightsAILabel.4">
+      <tuv xml:lang="en">
+        <seg>Weights 5 analog inputs</seg>
+      </tuv>
+    </tu>
+    <tu tuid="weightsAILabel.5">
+      <tuv xml:lang="en">
+        <seg>Weights 6 analog inputs</seg>
+      </tuv>
+    </tu>
+    <tu tuid="weightsAILabel.6">
+      <tuv xml:lang="en">
+        <seg>Weights 7 analog inputs</seg>
+      </tuv>
+    </tu>
+    <tu tuid="weightsAILabel.7">
+      <tuv xml:lang="en">
+        <seg>Weights 8 analog inputs</seg>
+      </tuv>
+    </tu>
+    <tu tuid="1">
+      <tuv xml:lang="en">
+        <seg>Weight input</seg>
+      </tuv>
+      <tuv xml:lang="fr">
+        <seg>Weight input</seg>
+      </tuv>
+    </tu>
+    <tu tuid="2">
+      <tuv xml:lang="en">
+        <seg>Weight (unfiltered)</seg>
+      </tuv>
+      <tuv xml:lang="fr">
+        <seg>Weight (unfiltered)</seg>
+      </tuv>
+    </tu>
+    <tu tuid="3">
+      <tuv xml:lang="en">
+        <seg>Weight (filtered)</seg>
+      </tuv>
+      <tuv xml:lang="fr">
+        <seg>Weight (filtered)</seg>
+      </tuv>
+    </tu>
+    <tu tuid="4">
+      <tuv xml:lang="en">
+        <seg>Tray weight</seg>
+      </tuv>
+      <tuv xml:lang="fr">
+        <seg>Tray weight</seg>
+      </tuv>
+    </tu>
+    <tu tuid="5">
+      <tuv xml:lang="en">
+        <seg>Raw values</seg>
+      </tuv>
+      <tuv xml:lang="fr">
+        <seg>Raw values</seg>
+      </tuv>
+    </tu>
+    <tu tuid="6">
+      <tuv xml:lang="en">
+        <seg>Normal values</seg>
+      </tuv>
+      <tuv xml:lang="fr">
+        <seg>Normal values</seg>
+      </tuv>
+    </tu>
+  </body>
+</tmx>

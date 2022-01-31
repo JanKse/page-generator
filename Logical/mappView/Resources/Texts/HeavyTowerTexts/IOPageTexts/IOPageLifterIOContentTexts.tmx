@@ -1,0 +1,173 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<tmx version="1.4">
+  <header creationtool="B&amp;R Automation Studio" creationtoolversion="4.2" datatype="unknown" segtype="sentence" adminlang="en" srclang="en" o-tmf="TMX">
+    <note>Change the namespace to define where this text module should be located within the logical structure of your texts</note>
+    <prop type="x-BR-TS:Namespace">IAT/IOPage/LifterIOContent</prop>
+  </header>
+  <body>
+    <tu tuid="lifterDILabel.0">
+      <tuv xml:lang="en">
+        <seg>Lifter 1 digital inputs</seg>
+      </tuv>
+    </tu>
+    <tu tuid="lifterDOLabel.0">
+      <tuv xml:lang="en">
+        <seg>Lifter 1 digital outputs</seg>
+      </tuv>
+      <tuv xml:lang="fr">
+        <seg>Bonjour tout le monde!</seg>
+      </tuv>
+    </tu>
+    <tu tuid="lifterDILabel.1">
+      <tuv xml:lang="en">
+        <seg>Lifter 2 digital inputs</seg>
+      </tuv>
+    </tu>
+    <tu tuid="lifterDOLabel.1">
+      <tuv xml:lang="en">
+        <seg>Lifter 2 digital outputs</seg>
+      </tuv>
+      <tuv xml:lang="fr">
+        <seg>Bonjour tout le monde!</seg>
+      </tuv>
+    </tu>
+    <tu tuid="lifterDILabel.2">
+      <tuv xml:lang="en">
+        <seg>Lifter 3 digital inputs</seg>
+      </tuv>
+    </tu>
+    <tu tuid="lifterDOLabel.2">
+      <tuv xml:lang="en">
+        <seg>Lifter 3 digital outputs</seg>
+      </tuv>
+      <tuv xml:lang="fr">
+        <seg>Bonjour tout le monde!</seg>
+      </tuv>
+    </tu>
+    <tu tuid="lifterDILabel.3">
+      <tuv xml:lang="en">
+        <seg>Lifter 4 digital inputs</seg>
+      </tuv>
+    </tu>
+    <tu tuid="lifterDOLabel.3">
+      <tuv xml:lang="en">
+        <seg>Lifter 4 digital outputs</seg>
+      </tuv>
+      <tuv xml:lang="fr">
+        <seg>Bonjour tout le monde!</seg>
+      </tuv>
+    </tu>
+    <tu tuid="1">
+      <tuv xml:lang="cs">
+        <seg>Index přízdvihu</seg>
+      </tuv>
+      <tuv xml:lang="en">
+        <seg>Lifter index</seg>
+      </tuv>
+    </tu>
+    <tu tuid="10">
+      <tuv xml:lang="cs">
+        <seg>Uvolnit brzdu</seg>
+      </tuv>
+      <tuv xml:lang="en">
+        <seg>Release brake</seg>
+      </tuv>
+    </tu>
+    <tu tuid="11">
+      <tuv xml:lang="cs">
+        <seg>Spustiť hydraulický motor</seg>
+      </tuv>
+      <tuv xml:lang="en">
+        <seg>Run hydraulic motor</seg>
+      </tuv>
+    </tu>
+    <tu tuid="12">
+      <tuv xml:lang="cs">
+        <seg>Brzda motoru uvolněna (status)</seg>
+      </tuv>
+      <tuv xml:lang="en">
+        <seg>Motor brake released (status)</seg>
+      </tuv>
+    </tu>
+    <tu tuid="13">
+      <tuv xml:lang="cs">
+        <seg>Jednotka přizdvihu 1</seg>
+      </tuv>
+      <tuv xml:lang="en">
+        <seg>Lifter unit 1</seg>
+      </tuv>
+    </tu>
+    <tu tuid="14">
+      <tuv xml:lang="cs">
+        <seg>Jednotka přizdvihu 2</seg>
+      </tuv>
+      <tuv xml:lang="en">
+        <seg>Lifter unit 2</seg>
+      </tuv>
+    </tu>
+    <tu tuid="15">
+      <tuv xml:lang="cs">
+        <seg>STO motoru povoleno</seg>
+      </tuv>
+      <tuv xml:lang="en">
+        <seg>Motor STO enabled</seg>
+      </tuv>
+    </tu>
+    <tu tuid="2">
+      <tuv xml:lang="cs">
+        <seg>Dolní pozice - rozpínací kontakt</seg>
+      </tuv>
+      <tuv xml:lang="en">
+        <seg>Lower position - opening contact</seg>
+      </tuv>
+    </tu>
+    <tu tuid="3">
+      <tuv xml:lang="cs">
+        <seg>Dolní pozice - spínací kontakt</seg>
+      </tuv>
+      <tuv xml:lang="en">
+        <seg>Lower position - closing contact</seg>
+      </tuv>
+    </tu>
+    <tu tuid="5">
+      <tuv xml:lang="cs">
+        <seg>Motor OK</seg>
+      </tuv>
+      <tuv xml:lang="en">
+        <seg>Motor OK</seg>
+      </tuv>
+    </tu>
+    <tu tuid="6">
+      <tuv xml:lang="cs">
+        <seg>Hladina oleje OK</seg>
+      </tuv>
+      <tuv xml:lang="en">
+        <seg>Oil level OK</seg>
+      </tuv>
+    </tu>
+    <tu tuid="7">
+      <tuv xml:lang="cs">
+        <seg>Horní pozice</seg>
+      </tuv>
+      <tuv xml:lang="en">
+        <seg>Upper position</seg>
+      </tuv>
+    </tu>
+    <tu tuid="8">
+      <tuv xml:lang="cs">
+        <seg>Pohyb dolů</seg>
+      </tuv>
+      <tuv xml:lang="en">
+        <seg>Move down</seg>
+      </tuv>
+    </tu>
+    <tu tuid="9">
+      <tuv xml:lang="cs">
+        <seg>Pohyb nahoru</seg>
+      </tuv>
+      <tuv xml:lang="en">
+        <seg>Move up</seg>
+      </tuv>
+    </tu>
+  </body>
+</tmx>
