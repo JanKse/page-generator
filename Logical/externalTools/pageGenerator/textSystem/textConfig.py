@@ -20,6 +20,7 @@ class TextConfig(XmlFile):
         self.tmxPaths = []
 
     def getLangConfig(self):
+        # [ ] TODO  Refactor to load from file
         projectLanguagesFile = ProjectLanguages('Test', '')
         projectLanguagesFile.getLanguages()
         self.defaultLanguage = projectLanguagesFile.projectLanguages[0].id
@@ -51,6 +52,8 @@ class TextConfig(XmlFile):
         self.xmlTree = etree.ElementTree(xmlTree)
 
     def getTmxPaths(self, dirPath: str, tmxFormat: bool = True) -> None:
+
+        # [ ] TODO  Refactor to path library 
         tmxPaths = glob(dirPath + '*.tmx', recursive=True)
         if tmxFormat:
             tmxPaths = [file.replace('..\\', '') for file in tmxPaths]

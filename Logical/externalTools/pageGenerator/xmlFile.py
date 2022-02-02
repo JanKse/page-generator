@@ -21,6 +21,11 @@ class XmlFile():
         with open(self.filePath, 'wb') as file:
             self.xmlTree.write(file, encoding="utf-8", xml_declaration=True, pretty_print=True)
 
+    def suffixExists(filePath, suffix):
+        # [ ] TODO suffixExists() method
+        pass
+
+
     def loadXmlFile(self) -> None:
         if self.fileExists() is False:
             print('File doesn\'t exists')
