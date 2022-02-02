@@ -4,5 +4,10 @@
   <TaskClass Name="Cyclic#1" />
   <TaskClass Name="Cyclic#2" />
   <TaskClass Name="Cyclic#3" />
-  <TaskClass Name="Cyclic#4" />
+  <TaskClass Name="Cyclic#4">
+    <Task Name="Program" Source="Package.Program.prg" Memory="UserROM" Language="IEC" Debugging="true" />
+  </TaskClass>
+  <Libraries>
+    <LibraryObject Name="AsIORTI" Source="Libraries.AsIORTI.lby" Memory="UserROM" Language="Binary" Debugging="true" />
+  </Libraries>
 </SwConfiguration>

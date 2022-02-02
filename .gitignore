@@ -13,7 +13,7 @@ BusNavigator.xostd
 *.set
 
 #Scritp File
-Logical/externalTools/__pycache__
-
-Logical/externalTools/.vscode
-Logical/externalTools/.mypy_cache
+*__pycache__
+*.obsidian
+*.vscode
+*.mypy_cache
