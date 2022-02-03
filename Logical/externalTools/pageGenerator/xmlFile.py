@@ -21,9 +21,13 @@ class XmlFile():
         with open(self.filePath, 'wb') as file:
             self.xmlTree.write(file, encoding="utf-8", xml_declaration=True, pretty_print=True)
 
-    def suffixExists(filePath, suffix):
-        # [ ] TODO suffixExists() method
-        pass
+    @staticmethod
+    def dirHasSuffix(filePath, suffix):
+        filePath = Path(filePath)
+        for file in filePath.iterdir():
+            if file.suffix == suffix:
+                return True
+        return False
 
 
     def loadXmlFile(self) -> None:

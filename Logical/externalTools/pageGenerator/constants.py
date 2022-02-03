@@ -9,3 +9,8 @@ LANGUAGES = [Language('en', 'English', 'English', True),
              Language('de', 'German', 'Deutsch', False)]
 
 MAPPVIEW_PATH = '..\\mappView\\**\\'
+PROJECT_ROOT_PATH = '..\\..\\..'
+PROGRAM_SUFFIX = '.prg'
+PACKAGE_SUFFIX = '.pkg'
+PACKAGE_DEFAULT_NAME = 'Package.pkg'
+PACKAGE_INGORE_DIRS = {'Temp', 'Diagnosis', 'Binaries', 'as', '.git', '__pycache__', '.vscode', '.obsidian', 'Libraries'}
