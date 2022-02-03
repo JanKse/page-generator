@@ -10,7 +10,7 @@ class XmlFile():
     def __init__(self, filePath: str):
         self.filePath = Path(filePath)
         self.fileName = self.filePath.name
-        self.fileDir = self.filePath.parent
+        self.dirName = self.filePath.parent
         self.xmlTree = None
 
     def fileExists(self) -> bool:
@@ -35,4 +35,4 @@ class XmlFile():
             print('File doesn\'t exists')
             return
         parser = etree.XMLParser(remove_blank_text=True)
-        self.xmlTree = etree.parse(self.filePath, parser)
+        self.xmlTree = etree.parse(str(self.filePath), parser)
