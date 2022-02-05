@@ -8,14 +8,18 @@ from xmlFile import XmlFile
 class ProjectLanguages(XmlFile):
     projectLanguages: list[Language]
 
-    def __init__(self, fileName: str, filePath: str) -> None:
-        super().__init__(fileName, filePath)
+    def __init__(self, filePath: str) -> None:
+        super().__init__(filePath)
         self.projectLanguages = []
 
     def getLanguages(self) -> None:
+        """Get default languages"""
         self.projectLanguages = LANGUAGES
 
     def createXmlTree(self) -> None:
+        """Create xml tree for language configuration"""
+        self.getLanguages()
+
         xmlTree = (E.Configuration())
         xmlTree.addprevious(AS_ELEMENT)
 
