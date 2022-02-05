@@ -1,0 +1,20 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<?AutomationStudio FileVersion="4.9"?>
+<Package xmlns="http://br-automation.co.at/AS/Package">
+  <Objects>
+    <Object Type="Package">.vscode</Object>
+    <Object Type="File">constants.py</Object>
+    <Object Type="File">functions.py</Object>
+    <Object Type="File">main.py</Object>
+    <Object Type="Package">packageSystem</Object>
+    <Object Type="File">poetry.lock</Object>
+    <Object Type="File">pyproject.toml</Object>
+    <Object Type="File">setup.cfg</Object>
+    <Object Type="Package">textSystem</Object>
+    <Object Type="File">xmlFile.py</Object>
+    <Object Type="Package">__pycache__</Object>
+    <Object Type="File">TC.textconfig</Object>
+    <Object Type="File">Project.language</Object>
+    <Object Type="File">directory.py</Object>
+  </Objects>
+</Package>

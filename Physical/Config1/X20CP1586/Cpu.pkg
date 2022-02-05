@@ -1,4 +1,4 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='UTF-8'?>
 <?AutomationStudio FileVersion="4.9"?>
 <Cpu xmlns="http://br-automation.co.at/AS/Cpu">
   <Objects>
@@ -19,9 +19,9 @@
     <Object Type="Package">mappCockpit</Object>
   </Objects>
   <Configuration ModuleId="X20CP1586">
-    <AutomationRuntime Version="C4.91" />
-    <Build GccVersion="4.1.2" />
-    <DefaultTargetMemory Tasks="UserROM" />
-    <Vc FirmwareVersion="V4.72.6" />
+    <AutomationRuntime Version="C4.91"/>
+    <Build GccVersion="4.1.2"/>
+    <DefaultTargetMemory Tasks="UserROM"/>
+    <Vc FirmwareVersion="V4.72.6"/>
   </Configuration>
 </Cpu>
