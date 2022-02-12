@@ -1,0 +1,165 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<tmx version="1.4">
+  <header creationtool="B&amp;R Automation Studio" creationtoolversion="4.2" datatype="unknown" segtype="sentence" adminlang="en" srclang="en" o-tmf="TMX">
+    <note>Change the namespace to define where this text module should be located within the logical structure of your texts</note>
+    <prop type="x-BR-TS:Namespace">IAT/IOPage/ExtractorIOContent</prop>
+  </header>
+  <body>
+    <tu tuid="extractorDILabel.0">
+      <tuv xml:lang="en">
+        <seg>Extractor 1 digital inputs</seg>
+      </tuv>
+    </tu>
+    <tu tuid="extractorDILabel.1">
+      <tuv xml:lang="en">
+        <seg>Extractor 2 digital inputs</seg>
+      </tuv>
+    </tu>
+    <tu tuid="extractorDILabel.2">
+      <tuv xml:lang="en">
+        <seg>Extractor 2 digital inputs</seg>
+      </tuv>
+    </tu>
+    <tu tuid="extractorDILabel.3">
+      <tuv xml:lang="en">
+        <seg>Extractor 2 digital inputs</seg>
+      </tuv>
+    </tu>
+    <tu tuid="1">
+      <tuv xml:lang="cs">
+        <seg>Index extraktoru</seg>
+      </tuv>
+      <tuv xml:lang="en">
+        <seg>Extractor index</seg>
+      </tuv>
+    </tu>
+    <tu tuid="2">
+      <tuv xml:lang="cs">
+        <seg>Referovací snímač vpravo</seg>
+      </tuv>
+      <tuv xml:lang="en">
+        <seg>Reference switch right</seg>
+      </tuv>
+    </tu>
+    <tu tuid="3">
+      <tuv xml:lang="cs">
+        <seg>Referovací snímač vlevo</seg>
+      </tuv>
+      <tuv xml:lang="en">
+        <seg>Reference switch left</seg>
+      </tuv>
+    </tu>
+    <tu tuid="4">
+      <tuv xml:lang="cs">
+        <seg>Brzda motoru uvolněna (cmd)</seg>
+      </tuv>
+      <tuv xml:lang="en">
+        <seg>Brake released \n(command)</seg>
+      </tuv>
+    </tu>
+    <tu tuid="5">
+      <tuv xml:lang="cs">
+        <seg>Brzda motoru zabržděna (status)</seg>
+      </tuv>
+      <tuv xml:lang="en">
+        <seg>Brake closed (status)</seg>
+      </tuv>
+    </tu>
+    <tu tuid="6">
+      <tuv xml:lang="cs">
+        <seg>Šuplík vpravé pozici</seg>
+      </tuv>
+      <tuv xml:lang="en">
+        <seg>Tray in right position</seg>
+      </tuv>
+    </tu>
+    <tu tuid="7">
+      <tuv xml:lang="cs">
+        <seg>Šuplík vlevé pozici</seg>
+      </tuv>
+      <tuv xml:lang="en">
+        <seg>Tray in left position</seg>
+      </tuv>
+    </tu>
+    <tu tuid="8">
+      <tuv xml:lang="cs">
+        <seg>Dolní pozice zubů 1 (Věž MS)</seg>
+      </tuv>
+      <tuv xml:lang="en">
+        <seg>Teeth lower position 1 \n(MS Tower)</seg>
+      </tuv>
+    </tu>
+    <tu tuid="9">
+      <tuv xml:lang="cs">
+        <seg>Dolní pozice zubů 2 (Věž MS)</seg>
+      </tuv>
+      <tuv xml:lang="en">
+        <seg>Teeth lower position 2 \n(MS Tower)</seg>
+      </tuv>
+    </tu>
+    <tu tuid="10">
+      <tuv xml:lang="cs">
+        <seg>Extraktor ve středu (Věž LS)</seg>
+      </tuv>
+      <tuv xml:lang="en">
+        <seg>Extractor in middle \n(LS Tower)</seg>
+      </tuv>
+    </tu>
+    <tu tuid="11">
+      <tuv xml:lang="cs">
+        <seg>STO motoru povoleno</seg>
+      </tuv>
+      <tuv xml:lang="en">
+        <seg>Motor STO enabled</seg>
+      </tuv>
+    </tu>
+    <tu tuid="12">
+      <tuv xml:lang="cs">
+        <seg>Aktuální proud motoru [0.1A]</seg>
+      </tuv>
+      <tuv xml:lang="en">
+        <seg>Actual motor current [0.1A]</seg>
+      </tuv>
+    </tu>
+    <tu tuid="13">
+      <tuv xml:lang="cs">
+        <seg>Aktuální moment motoru [%]</seg>
+      </tuv>
+      <tuv xml:lang="en">
+        <seg>Actual motor torque [%]</seg>
+      </tuv>
+    </tu>
+    <tu tuid="14">
+      <tuv xml:lang="cs">
+        <seg>Aktuální otáčky motoru [ot/min]</seg>
+      </tuv>
+      <tuv xml:lang="en">
+        <seg>Actual motor velocity [rpm]</seg>
+      </tuv>
+    </tu>
+    <tu tuid="15">
+      <tuv xml:lang="cs">
+        <seg>Teplota měniče [%]</seg>
+      </tuv>
+      <tuv xml:lang="en">
+        <seg>Inverter temperature [%]</seg>
+      </tuv>
+    </tu>
+    <tu tuid="16">
+      <tuv xml:lang="cs">
+        <seg>Teplota motoru [%]</seg>
+      </tuv>
+      <tuv xml:lang="en">
+        <seg>Motor temperature [%]</seg>
+      </tuv>
+    </tu>
+    <tu tuid="17">
+      <tuv xml:lang="cs">
+        <seg>Měnič běží</seg>
+      </tuv>
+      <tuv xml:lang="en">
+        <seg>Inverter running</seg>
+      </tuv>
+    </tu>
+  </body>
+</tmx>

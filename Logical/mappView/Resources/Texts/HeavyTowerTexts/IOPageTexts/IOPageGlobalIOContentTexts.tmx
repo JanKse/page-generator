@@ -1,0 +1,130 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<tmx version="1.4">
+  <header creationtool="B&amp;R Automation Studio" creationtoolversion="4.2" datatype="unknown" segtype="sentence" adminlang="en" srclang="en" o-tmf="TMX">
+    <note>Change the namespace to define where this text module should be located within the logical structure of your texts</note>
+    <prop type="x-BR-TS:Namespace">IAT/IOPage/GlobalIOContent</prop>
+  </header>
+  <body>
+    <tu tuid="globalDiTitle">
+      <tuv xml:lang="de">
+        <seg>Servus Welt!</seg>
+      </tuv>
+      <tuv xml:lang="en">
+        <seg>Global digital inputs</seg>
+      </tuv>
+      <tuv xml:lang="fr">
+        <seg>Bonjour tout le monde!</seg>
+      </tuv>
+    </tu>
+    <tu tuid="globalDoTitle">
+      <tuv xml:lang="en">
+        <seg>Global digital outputs</seg>
+      </tuv>
+    </tu>
+    <tu tuid="powerOKDiLabel">
+      <tuv xml:lang="en">
+        <seg>Power OK</seg>
+      </tuv>
+    </tu>
+    <tu tuid="brakesPowerOkDiLabel">
+      <tuv xml:lang="en">
+        <seg>Brakes power OK</seg>
+      </tuv>
+    </tu>
+    <tu tuid="serviceDoorOKDiLabel">
+      <tuv xml:lang="en">
+        <seg>Service door OK</seg>
+      </tuv>
+    </tu>
+    <tu tuid="emergencyStopOkDiLabel">
+      <tuv xml:lang="en">
+        <seg>Emergency stop OK</seg>
+      </tuv>
+    </tu>
+    <tu tuid="EPSFireSingalDiLabel">
+      <tuv xml:lang="en">
+        <seg>EPS fire signal</seg>
+      </tuv>
+    </tu>
+    <tu tuid="UPSUnitActivetedDiLabel">
+      <tuv xml:lang="en">
+        <seg>3x400 UPS unit activated</seg>
+      </tuv>
+    </tu>
+    <tu tuid="24VUPSUnitActivetedDiLabel">
+      <tuv xml:lang="en">
+        <seg>24V UPS unit activated</seg>
+      </tuv>
+    </tu>
+    <tu tuid="safetyByppassedDiLabel">
+      <tuv xml:lang="en">
+        <seg>Safety bypassed</seg>
+      </tuv>
+    </tu>
+    <tu tuid="DCIOSupplyOKDiLabel">
+      <tuv xml:lang="en">
+        <seg>DC IO supply OK</seg>
+      </tuv>
+    </tu>
+    <tu tuid="batteryOKDiLabel">
+      <tuv xml:lang="en">
+        <seg>Battery OK</seg>
+      </tuv>
+    </tu>
+    <tu tuid="powerOffDoLabel">
+      <tuv xml:lang="en">
+        <seg>Power off</seg>
+      </tuv>
+    </tu>
+    <tu tuid="powerResetDoLabel">
+      <tuv xml:lang="en">
+        <seg>Power reset</seg>
+      </tuv>
+    </tu>
+    <tu tuid="emergencyLightDoLabel">
+      <tuv xml:lang="en">
+        <seg>Emergency light</seg>
+      </tuv>
+    </tu>
+    <tu tuid="fanDoLabel">
+      <tuv xml:lang="en">
+        <seg>Fan</seg>
+      </tuv>
+    </tu>
+    <tu tuid="warningLightDoLabel">
+      <tuv xml:lang="en">
+        <seg>Warning light</seg>
+      </tuv>
+    </tu>
+    <tu tuid="CPUTempAoLabel">
+      <tuv xml:lang="en">
+        <seg>CPU Temperature</seg>
+      </tuv>
+    </tu>
+    <tu tuid="wearLvlOfCFmemAoLabel">
+      <tuv xml:lang="en">
+        <seg>Wear level of CF memory</seg>
+      </tuv>
+    </tu>
+    <tu tuid="globalAOLabel">
+      <tuv xml:lang="en">
+        <seg>Global anolog outputs</seg>
+      </tuv>
+    </tu>
+    <tu tuid="globalAILabel">
+      <tuv xml:lang="en">
+        <seg>Global analog inputs</seg>
+      </tuv>
+    </tu>
+    <tu tuid="rawFormatLabel">
+      <tuv xml:lang="en">
+        <seg>Raw format</seg>
+      </tuv>
+    </tu>
+    <tu tuid="normalFormat">
+      <tuv xml:lang="en">
+        <seg>Normal format</seg>
+      </tuv>
+    </tu>
+  </body>
+</tmx>

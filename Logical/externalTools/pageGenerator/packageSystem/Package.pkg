@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<?AutomationStudio FileVersion="4.9"?>
+<Package xmlns="http://br-automation.co.at/AS/Package">
+  <Objects>
+    <Object Type="File">package.py</Object>
+    <Object Type="File">packageObject.py</Object>
+    <Object Type="File">packageSystem.py</Object>
+    <Object Type="Package">__pycache__</Object>
+  </Objects>
+</Package>

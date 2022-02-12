@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<?AutomationStudio FileVersion="4.9"?>
+<Package xmlns="http://br-automation.co.at/AS/Package" Version="1.00.0">
+  <Objects>
+    <Object Type="File">desky.pdf</Object>
+    <Object Type="File">ZadanieCZ.pdf</Object>
+    <Object Type="File">TitulnýList.docx</Object>
+  </Objects>
+</Package>
