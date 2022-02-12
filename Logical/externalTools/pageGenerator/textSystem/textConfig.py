@@ -118,5 +118,5 @@ class TextConfig(XmlFile):
             self.updateTmxFiles(printChanges)
         else:
             self.createXmlTree()
-        
+
         self.saveFile()
