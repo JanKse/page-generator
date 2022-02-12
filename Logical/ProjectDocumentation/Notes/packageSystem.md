@@ -59,9 +59,14 @@ Skript po každom builde projektu v AS, prejde rekurzivne adresáre **Logical vi
 classDiagram
 
 XmlFile <|-- Package
+Directory <|-- PackageSystem
 PackageObject "1..*" --o "1" Package
 Package "1..*" --o "1" PackageSystem
-
+	
+	class Directory{
+		+hasSuffix()
+		isProgramPackage()
+	}
 	class XmlFile{
 		+str fileName
 		+str filePath
@@ -69,28 +74,26 @@ Package "1..*" --o "1" PackageSystem
 		+saveFile()
 		+fileExists()
 		+suffixExists()
-	
+		+loadXmlFile()
 	}
+	
 	class PackageObject {
 		+str name
 		+str type
-		+str description
-		+str language
-	 
 	 }
 	
 	class Package {
 		+list[PackageObject] objects
+		+getObjects()
 		+createXmlTree()
-		+hasCorrectPath()
-	 
+		+updateXmlTree()
+		- __getIndexByName()
 	 }
 
 	class PackageSystem{
-		+list[Package] packages
-		+isProgramPackage
-		+getPackagePaths()
-	
+		+set[Package] packages
+		+getPackages()
+		+packageWatcher()
 	}
 	
 ```

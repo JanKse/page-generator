@@ -91,6 +91,7 @@ Language "1..*" --o "1" ProjectLanguages
 		+any xmlTree
 		+saveFile()
 		+fileExists()
+		+loadXmlFile()
 	
 	}
 	class ProjectLanguages {
@@ -102,11 +103,14 @@ Language "1..*" --o "1" ProjectLanguages
 	class TextConfig {
 		+str defaultLanguage  
 		+str fallbackLanguage  
-		+list[str] targetLanguages
-		+list[str] tmxPaths
-		+updateTmxPaths()
-		+getTmxPaths()
+		+set[str] targetLanguages
+		+set[str] tmxFiles
+		-__updateIds()
 		+getLangConfig()
+		+getTmxFiles()
+		+updateTmxFiles()
+		+createXmlTree()
+		+textConfigWatcher()
 	}
 	class Language {
 		+str id  

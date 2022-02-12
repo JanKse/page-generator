@@ -34,7 +34,7 @@ class PackageSystem(Directory):
         self.getPackages(PROJECT_ROOT_PATH)
         for package in self.packages:
             if package.fileExists():
-              package.updateXmlTree()
+                package.updateXmlTree()
             else:
                 package.createXmlTree()
             package.saveFile()
