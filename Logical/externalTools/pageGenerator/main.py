@@ -12,7 +12,7 @@ def main():
     langFile.createXmlTree()
     langFile.saveFile()
 
-    textConfiFile = TextConfig('TC.textconfig')
+    textConfiFile = TextConfig('..\\..\\..\\Physical\\Config1\\X20CP1586\\TextSystem\\TC.textconfig')
     textConfiFile.textConfigWatcher(printChanges=True)
     packageSystem = PackageSystem()
     packageSystem.packageWatcher()

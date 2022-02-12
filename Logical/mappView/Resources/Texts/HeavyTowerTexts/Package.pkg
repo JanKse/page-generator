@@ -4,6 +4,5 @@
   <Objects>
     <Object Type="Package">GlobalTexts</Object>
     <Object Type="Package">IOPageTexts</Object>
-    <Object Type="Package">ControlPageTexts</Object>
   </Objects>
 </Package>

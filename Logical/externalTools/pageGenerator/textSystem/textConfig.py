@@ -21,7 +21,7 @@ class TextConfig(XmlFile):
 
     def __updateIds(self, tree: any) -> any:
         """Update all tmx ids in xml tree"""
-        targetFilesE = tree[0][2]
+        targetFilesE = tree.find('.//Group[@ID="TargetFiles"]')
         [target.set('ID', 'TargetFile[' + str(index) + ']') for index, target in enumerate(targetFilesE)]
         return tree
 
@@ -55,7 +55,12 @@ class TextConfig(XmlFile):
             self.createXmlTree()
             return
         xmlTree = self.xmlTree.getroot()
-        targetFilesE = xmlTree[0][2]
+
+        # If targetFiles element doesn't exists, create it
+        targetFilesE = xmlTree.find('.//Group[@ID="TargetFiles"]')
+        if targetFilesE is None:
+            targetFilesE = etree.SubElement(xmlTree[0], 'Group', ID='TargetFiles')
+
         targetFiles = {target.get('Value') for target in targetFilesE}
         # Load all .tmx files from mappview directory
         self.getTmxFiles(MAPPVIEW_PATH)
@@ -84,15 +89,16 @@ class TextConfig(XmlFile):
         xmlTree = (
             E.Configuration(
                 E.Element(
-                    E.Group(ID='Languages'),
-                    E.Group(ID='TargetLanguages'),
+                    E.Group(
+                        E.Group(ID='TargetLanguages'),
+                        ID='Languages'),
                     E.Group(ID='TargetFiles'),
                     ID='TextConfig', Type='TextConfig')))
         xmlTree.addprevious(AS_ELEMENT)
 
-        languagesE = xmlTree[0][0]
-        targetLanguagesE = xmlTree[0][1]
-        targetFilesE = xmlTree[0][2]
+        languagesE = xmlTree.find('.//Group[@ID="Languages"]')
+        targetLanguagesE = xmlTree.find('.//.//Group[@ID="TargetLanguages"]')
+        targetFilesE = xmlTree.find('.//Group[@ID="TargetFiles"]')
         # Add langauge properties to main configuration tree
         self.getLangConfig('Project.language')
         languagesE.append(etree.Element('Property', ID='UserDefaultLanguage', Value=self.defaultLanguage))
@@ -111,12 +117,9 @@ class TextConfig(XmlFile):
 
     def textConfigWatcher(self, printChanges: bool = False) -> None:
         """Watching for new .tmx file of mappview file system"""
-        if self.getLangConfig() == -1:
-            print('Langauge configuration not loaded, created empty configuration')
 
         if self.fileExists():
             self.updateTmxFiles(printChanges)
         else:
             self.createXmlTree()
-
         self.saveFile()

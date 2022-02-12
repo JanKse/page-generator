@@ -4,8 +4,7 @@ from constants import PROGRAM_SUFFIX
 
 class Directory():
 
-    @staticmethod
-    def hasSuffix(filePath: str, suffix: str, printMsg=False) -> bool:
+    def hasSuffix(self, filePath: str, suffix: str, printMsg=False) -> bool:
         """Check if directory contains any file with certain suffix"""
         try:
             filePath = Path(filePath)
@@ -18,9 +17,8 @@ class Directory():
         except FileNotFoundError as err:
             print(err)
 
-    @staticmethod
-    def isProgramPackage(path: str) -> bool:
+    def isProgramPackage(self, path: str) -> bool:
         """ Check if directory contains file with suffix .prg,
             if yes it is program package
         """
-        return Directory.hasSuffix(path, PROGRAM_SUFFIX)
+        return self.hasSuffix(path, PROGRAM_SUFFIX)
