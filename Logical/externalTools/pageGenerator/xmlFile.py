@@ -13,12 +13,12 @@ class XmlFile():
         self.dirName = self.filePath.parent
         self.xmlTree = None
 
-    def fileExists(self) -> bool:
+    def fileExists(self, printMsg=False) -> bool:
         """Check if file exists"""
         if Path(self.filePath).exists():
             return True
-
-        print(f'File: {self.filePath} doesn\'t exists')
+        if printMsg:
+            print(f'File: {self.filePath} doesn\'t exists')
         return False
 
     def saveFile(self) -> None:

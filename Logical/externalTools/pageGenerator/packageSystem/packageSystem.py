@@ -23,7 +23,7 @@ class PackageSystem(Directory):
             if file.is_file():
                 if str(file.parent) == PROJECT_ROOT_PATH:
                     continue
-                if self.hasSuffix(file.parent, PACKAGE_SUFFIX):
+                if self.containsSuffix(file.parent, PACKAGE_SUFFIX):
                     if file.suffix == PACKAGE_SUFFIX:
                         self.packages.add(Package(str(file)))
                 else:

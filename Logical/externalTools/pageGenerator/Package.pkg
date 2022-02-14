@@ -16,5 +16,8 @@
     <Object Type="File">TC.textconfig</Object>
     <Object Type="File">Project.language</Object>
     <Object Type="File">directory.py</Object>
+    <Object Type="Package">configFile</Object>
+    <Object Type="Package">config</Object>
+    <Object Type="Package">pageSystem</Object>
   </Objects>
 </Package>
