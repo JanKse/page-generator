@@ -1,17 +1,20 @@
+from directory import Directory
 from pathlib import Path
 from lxml import etree
 from lxml.builder import E
-from constants import AS_ELEMENT, PACKAGE_SUFFIX
+from constants import AS_ELEMENT, PACKAGE_SUFFIX, PAGE_SUFFIX
 from packageSystem.packageObject import PackageObject
 from xmlFile import XmlFile
 
 
 class Package(XmlFile):
     packageObjects: list[PackageObject]
+    packageType: str
 
     def __init__(self, filePath):
         super().__init__(filePath)
         self.packageObjects = []
+        self.packageType = ''
 
     def getObjects(self):
         """Get list of objects (files) of directory"""
@@ -24,6 +27,13 @@ class Package(XmlFile):
                 self.packageObjects.append(PackageObject(file.name, fileType))
         except FileNotFoundError as err:
             print(err)
+
+    def __isPagePackage(self):
+        packageDir = Directory()
+        if packageDir.containsSuffix(self.dirName, PAGE_SUFFIX):
+            self.packageType = 'PagePackage'
+            return True
+        return False
 
     def __getIndexByName(self, name: str):
         """Get index of objects (files) list of directory"""
@@ -70,12 +80,15 @@ class Package(XmlFile):
     def createXmlTree(self):
         """Create xml tree for .pkg file"""
         self.getObjects()
-        xmlTree = (
+        packageTree = (
             E.Package(
                 E.Objects(), xmlns="http://br-automation.co.at/AS/Package"))
-        xmlTree.addprevious(AS_ELEMENT)
-        objectsE = xmlTree[0]
+        packageTree.addprevious(AS_ELEMENT)
+        if self.__isPagePackage():
+            packageTree.set('SubType', self.packageType)
+            packageTree.set('PackageType', self.packageType)
+        objectsE = packageTree[0]
 
         for object in self.packageObjects:
             etree.SubElement(objectsE, 'Object', Type=object.type).text = object.name
-        self.xmlTree = etree.ElementTree(xmlTree)
+        self.xmlTree = etree.ElementTree(packageTree)
