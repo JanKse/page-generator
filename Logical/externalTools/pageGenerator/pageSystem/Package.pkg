@@ -5,5 +5,7 @@
     <Object Type="File">page.py</Object>
     <Object Type="Package">__pycache__</Object>
     <Object Type="File">pageSystem.py</Object>
+    <Object Type="File">layoutArea.py</Object>
+    <Object Type="File">layout.py</Object>
   </Objects>
 </Package>

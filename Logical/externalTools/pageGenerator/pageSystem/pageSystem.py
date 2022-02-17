@@ -9,4 +9,4 @@ class PageSystem():
 
     def createPages(self):
         for page in self.pageList:
-            page.createPageDir()
+            page.getLayout()

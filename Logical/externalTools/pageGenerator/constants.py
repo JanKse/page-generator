@@ -16,6 +16,7 @@ TEXT_FILE_SUFFIX = '.tmx'
 PACKAGE_DEFAULT_NAME = 'Package.pkg'
 PAGE_SUFFIX = '.page'
 CONTENT_SUFFIX = '.content'
+LAYOUT_SUFFIX = '.layout'
 DATA_BINDING_SUFFIX = '.binding'
 EVEN_BINDING_SUFFIX = '.eventbinding'
 PACKAGE_INGORE_DIRS = {'Temp', 'Diagnosis', 'Binaries', 'as', '.git', '__pycache__', '.vscode', '.obsidian', 'Libraries'}

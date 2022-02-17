@@ -1,5 +1,8 @@
-from constants import MAPPVIEW_PATH
+from constants import LAYOUT_SUFFIX, MAPPVIEW_PATH
+from lxml.builder import E, ElementMaker
+from lxml import etree
 from xmlFile import XmlFile
+from pageSystem.layout import Layout
 from pathlib import Path
 
 
@@ -17,7 +20,7 @@ class Page(XmlFile):
         self.visuId = ''
         self.contentList = []
 
-    def createPageDir(self):
+    def createPageDir(self) -> None:
         try:
             path = MAPPVIEW_PATH + '\\' + self.visuId + '\\pages\\' + self.id
             pageDir = Path(path)
@@ -27,8 +30,19 @@ class Page(XmlFile):
         except FileExistsError as e:
             print(e)
 
-    def createXmlTree(self):
-        pass
+    def getLayout(self) -> None:
+        layotPath = MAPPVIEW_PATH + '\\' + self.visuId + '\\layouts\\' + self.layoutId + LAYOUT_SUFFIX
+        layout = Layout(layotPath)
+        layout.loadXmlFile()
+        layout.objectify()
+
+    def createXmlTree(self) -> None:
+        pdef = ElementMaker(namespace='http://www.br-automation.com/iat2015/pageDefinition/v2',
+                            nsmap={'pdef': 'http://www.br-automation.com/iat2015/pageDefinition/v2'})
+        pageTree = (pdef.Page(
+            E.Assignments(), layoutRefId=self.layoutId))
+
+        print(etree.tostring(pageTree, pretty_print=True))
 
     @staticmethod
     def visuExists(visuDir) -> bool:
@@ -36,6 +50,3 @@ class Page(XmlFile):
             return True
         print(f'Visualazation with name {visuDir} doesn\'t exists')
         return False
-
-    def createXmlTree():
-        pass
