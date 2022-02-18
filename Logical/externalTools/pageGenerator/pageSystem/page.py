@@ -10,15 +10,17 @@ class Page(XmlFile):
     id: str
     layoutId: str
     visuId: str
+    layout: Layout
     contentList: list[str]
-    # layout: Layout
 
-    def __init__(self, filePath: str) -> None:
+    def __init__(self, filePath: str, id: str, layoutId: str, visuId: str) -> None:
         super().__init__(filePath)
-        self.id = ''
-        self.layoutId = ''
-        self.visuId = ''
+        self.id = id
+        self.layoutId = layoutId
+        self.visuId = visuId
         self.contentList = []
+        self.__getLayoutById()
+
 
     def createPageDir(self) -> None:
         try:
@@ -30,17 +32,25 @@ class Page(XmlFile):
         except FileExistsError as e:
             print(e)
 
-    def getLayout(self) -> None:
+    def __getLayoutById(self) -> None:
         layotPath = MAPPVIEW_PATH + '\\' + self.visuId + '\\layouts\\' + self.layoutId + LAYOUT_SUFFIX
-        layout = Layout(layotPath)
-        layout.loadXmlFile()
-        layout.objectify()
+        self.layout = Layout(layotPath)
+        self.layout.loadXmlFile()
+        self.layout.objectify()
 
     def createXmlTree(self) -> None:
         pdef = ElementMaker(namespace='http://www.br-automation.com/iat2015/pageDefinition/v2',
                             nsmap={'pdef': 'http://www.br-automation.com/iat2015/pageDefinition/v2'})
         pageTree = (pdef.Page(
             E.Assignments(), layoutRefId=self.layoutId))
+        
+        AssignmentsE = pageTree[0]
+        if len(self.contentList) == len(self.layout.areaList):
+            i = 0
+            for area in self.layout.areaList:
+                AssignmentsE.append(etree.Element('Assignment', type='Content', baseContentRefId=self.contentList[i]))
+                i += 1
+                
 
         print(etree.tostring(pageTree, pretty_print=True))
 

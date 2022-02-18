@@ -18,8 +18,6 @@
 				<eventBinding id="Content2_eventbidning" commented="True"/>
 				<tmxFile id="Content2_tmxFile" commented="True"/>
 			</content>
-		</page>
-		<page id="Page2" layoutId="MainLayout" visuId="visualization">
 			<content id="Content3" areaId="">
 				<dataBinding id="Content3_bidning" commented="True"/>
 				<eventBinding id="Content3_eventbidning" commented="True"/>
@@ -29,6 +27,28 @@
 				<dataBinding id="Content4_bidning" commented="True"/>
 				<eventBinding id="Content4_eventbidning" commented="True"/>
 				<tmxFile id="Content4_tmxFile" commented="True"/>
+			</content>
+		</page>
+		<page id="Page2" layoutId="MainLayout" visuId="visualization">
+			<content id="Content5" areaId="">
+				<dataBinding id="Content5_bidning" commented="True"/>
+				<eventBinding id="Content5_eventbidning" commented="True"/>
+				<tmxFile id="Content5_tmxFile" commented="True"/>
+			</content>
+			<content id="Content6" areaId="">
+				<dataBinding id="Content6_bidning" commented="True"/>
+				<eventBinding id="Content6_eventbidning" commented="True"/>
+				<tmxFile id="Content6_tmxFile" commented="True"/>
+			</content>
+			<content id="Content7" areaId="">
+				<dataBinding id="Content7_bidning" commented="True"/>
+				<eventBinding id="Content7_eventbidning" commented="True"/>
+				<tmxFile id="Content7_tmxFile" commented="True"/>
+			</content>
+			<content id="Content8" areaId="">
+				<dataBinding id="Conten8_bidning" commented="True"/>
+				<eventBinding id="Content8_eventbidning" commented="True"/>
+				<tmxFile id="Content8_tmxFile" commented="True"/>
 			</content>
 		</page>	
 	</pages>

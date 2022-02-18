@@ -28,13 +28,9 @@ class ConfigFile(XmlFile):
 
             # Create page objects from config file
             pagePath = MAPPVIEW_PATH + '\\' + confPage.get('visuId') + '\\pages\\' + confPage.get('id') + '\\' + confPage.get('id') + PAGE_SUFFIX
-            page = Page(pagePath)
-            page.id = confPage.get('id')
-            page.layoutId = confPage.get('layoutId')
-            page.visuId = confPage.get('visuId')
+            page = Page(pagePath, confPage.get('id'), confPage.get('layoutId'), confPage.get('visuId'))
 
             # Create content list which belongs to certain page
             for content in confPage.iterfind('content'):
-                pass
-                # page.contentList.append(content)
+                page.contentList.append(content.get('id'))
             self.pageList.append(page)
