@@ -7,5 +7,9 @@
     <Object Type="File">textSystem.md</Object>
     <Object Type="Package">fotky</Object>
     <Object Type="File">packageSystem.md</Object>
+    <Object Type="File">namingConvencion.md</Object>
+    <Object Type="File">Osnova.md</Object>
+    <Object Type="File">configFile.md</Object>
+    <Object Type="File">Layouts.md</Object>
   </Objects>
 </Package>

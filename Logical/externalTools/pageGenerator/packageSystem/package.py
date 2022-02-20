@@ -1,3 +1,4 @@
+from directory import Directory
 from pathlib import Path
 from lxml import etree
 from lxml.builder import E
@@ -8,13 +9,15 @@ from xmlFile import XmlFile
 
 class Package(XmlFile):
     packageObjects: list[PackageObject]
+    packageType: str
 
-    def __init__(self, filePath):
+    def __init__(self, filePath) -> None:
         super().__init__(filePath)
         self.packageObjects = []
+        self.packageType = Directory(self.dirName).getPackageType()
 
-    def getObjects(self):
-        """Get list of objects (files) of directory"""
+    def getObjects(self) -> None:
+        """Get objects (files) list of directory"""
         try:
             dirPath = Path(self.dirName)
             for file in dirPath.iterdir():
@@ -25,14 +28,14 @@ class Package(XmlFile):
         except FileNotFoundError as err:
             print(err)
 
-    def __getIndexByName(self, name: str):
-        """Get index of objects (files) list of directory"""
+    def __getIndexByName(self, name: str) -> int:
+        """Get object index (file) by name"""
         for i, package in enumerate(self.packageObjects):
             if package.name == name:
                 return i
         return -1
 
-    def updateXmlTree(self, printChanges: bool = False):
+    def updateXmlTree(self, printChanges: bool = False) -> None:
         """Update xml tree If the contents of the directory change"""
         # load xml data/tree from file
         self.loadXmlFile()
@@ -67,15 +70,21 @@ class Package(XmlFile):
                 print(f'{self.filePath} : added {i} records | removed {j} records')
         self.xmlTree = etree.ElementTree(xmlTree)
 
-    def createXmlTree(self):
+    def createXmlTree(self) -> None:
         """Create xml tree for .pkg file"""
         self.getObjects()
-        xmlTree = (
+        packageTree = (
             E.Package(
                 E.Objects(), xmlns="http://br-automation.co.at/AS/Package"))
-        xmlTree.addprevious(AS_ELEMENT)
-        objectsE = xmlTree[0]
+        packageTree.addprevious(AS_ELEMENT)
+
+        packageDir = Directory(self.dirName)
+        if packageDir.getPackageType() != '':
+            packageTree.set('SubType', self.packageType)
+            packageTree.set('PackageType', self.packageType)
+
+        objectsE = packageTree[0]
 
         for object in self.packageObjects:
             etree.SubElement(objectsE, 'Object', Type=object.type).text = object.name
-        self.xmlTree = etree.ElementTree(xmlTree)
+        self.xmlTree = etree.ElementTree(packageTree)

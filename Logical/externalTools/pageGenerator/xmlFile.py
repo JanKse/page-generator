@@ -4,22 +4,15 @@ from lxml import etree
 
 class XmlFile():
     fileName: str
-    filePath: str
+    filePath: Path
+    dirName: Path
     xmlTree: any
 
     def __init__(self, filePath: str) -> None:
         self.filePath = Path(filePath)
         self.fileName = self.filePath.name
-        self.dirName = self.filePath.parent
+        self.dirName = Path(self.filePath.parent)
         self.xmlTree = None
-
-    def fileExists(self) -> bool:
-        """Check if file exists"""
-        if Path(self.filePath).exists():
-            return True
-
-        print(f'File: {self.filePath} doesn\'t exists')
-        return False
 
     def saveFile(self) -> None:
         """Write and safe xml tree in to file, if file not exists created it"""
@@ -36,7 +29,7 @@ class XmlFile():
         """ Load xml tree from file if exists.
             Even though is empty or has meaningless content.
         """
-        if not self.fileExists():
+        if not self.filePath.is_file():
             return
         try:
             parser = etree.XMLParser(remove_blank_text=True)

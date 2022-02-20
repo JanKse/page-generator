@@ -1,10 +1,10 @@
 from directory import Directory
 from pathlib import Path
-from constants import PACKAGE_DEFAULT_NAME, PACKAGE_INGORE_DIRS, PACKAGE_SUFFIX, PROJECT_ROOT_PATH
+from constants import PACKAGE_DEFAULT_NAME, PACKAGE_INGORE_DIRS, PACKAGE_SUFFIX, PROGRAM_PACKAGE_TYPE, PROJECT_ROOT_PATH
 from packageSystem.package import Package
 
 
-class PackageSystem(Directory):
+class PackageSystem():
     packages: set[Package]
 
     def __init__(self) -> None:
@@ -17,13 +17,15 @@ class PackageSystem(Directory):
         rootPath = Path(path)
         for file in rootPath.iterdir():
             if file.is_dir():
-                if (file.name in PACKAGE_INGORE_DIRS) or (self.isProgramPackage(file)):
+                dir = Directory(file)
+                if (file.name in PACKAGE_INGORE_DIRS) or (dir.getPackageType() == PROGRAM_PACKAGE_TYPE):
                     continue
                 self.getPackages(file)
             if file.is_file():
                 if str(file.parent) == PROJECT_ROOT_PATH:
                     continue
-                if self.hasSuffix(file.parent, PACKAGE_SUFFIX):
+                dir = Directory(file.parent)
+                if dir.containsSuffix(PACKAGE_SUFFIX):
                     if file.suffix == PACKAGE_SUFFIX:
                         self.packages.add(Package(str(file)))
                 else:
@@ -33,7 +35,7 @@ class PackageSystem(Directory):
         """Whatching for changes of project file system"""
         self.getPackages(PROJECT_ROOT_PATH)
         for package in self.packages:
-            if package.fileExists():
+            if package.filePath.is_file():
                 package.updateXmlTree()
             else:
                 package.createXmlTree()
