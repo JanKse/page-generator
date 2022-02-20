@@ -57,15 +57,16 @@ Cieľove jazyky : Všetky jazyky zo súboru **.language**
 		<Group ID="Languages">
 			<Property ID="UserDefaultLanguage" Value="en" />
 			<Property ID="UserFallbackLanguage" Value="cs" />
-		<Group ID="TargetLanguages">
-			<Property ID="TargetLanguage[1]" Value="en" />
-			<Property ID="TargetLanguage[2]" Value="cs" />
-			<Property ID="TargetLanguage[3]" Value="de" />
-			<Property ID="TargetLanguage[4]" Value="fr" />
+			<Group ID="TargetLanguages">
+				<Property ID="TargetLanguage[1]" Value="en" />
+				<Property ID="TargetLanguage[2]" Value="cs" />
+				<Property ID="TargetLanguage[3]" Value="de" />
+				<Property ID="TargetLanguage[4]" Value="fr" />
+			</Group>
 		</Group>
 		<Group ID="TargetFiles">
-		 <Property ID="TargetFile[1]" Value="mappView.Resources.Texts.TestA.tmx"/>
-		 <Property ID="TargetFile[1]" Value="mappView.Resources.Texts.TestB.tmx"/>
+			 <Property ID="TargetFile[1]" Value="mappView.Resources.Texts.TestA.tmx"/>
+			 <Property ID="TargetFile[1]" Value="mappView.Resources.Texts.TestB.tmx"/>
 		</Group>
 	</Element>
 </Configuration>
@@ -91,6 +92,7 @@ Language "1..*" --o "1" ProjectLanguages
 		+any xmlTree
 		+saveFile()
 		+fileExists()
+		+loadXmlFile()
 	
 	}
 	class ProjectLanguages {
@@ -102,11 +104,14 @@ Language "1..*" --o "1" ProjectLanguages
 	class TextConfig {
 		+str defaultLanguage  
 		+str fallbackLanguage  
-		+list[str] targetLanguages
-		+list[str] tmxPaths
-		+updateTmxPaths()
-		+getTmxPaths()
+		+set[str] targetLanguages
+		+set[str] tmxFiles
+		-__updateIds()
 		+getLangConfig()
+		+getTmxFiles()
+		+updateTmxFiles()
+		+createXmlTree()
+		+textConfigWatcher()
 	}
 	class Language {
 		+str id  

@@ -1,24 +1,35 @@
 from pathlib import Path
-from constants import PROGRAM_SUFFIX
+from constants import AREA_CONTENT_PACKAGE_TYPE, PAGE_PACKAGE_TYPE, PROGRAM_PACKAGE_TYPE, PROGRAM_SUFFIX, PAGE_SUFFIX, CONTENT_SUFFIX
 
 
 class Directory():
+    dir = Path
 
-    def hasSuffix(self, filePath: str, suffix: str, printMsg=False) -> bool:
-        """Check if directory contains any file with certain suffix"""
+    def __init__(self, dirPath: str) -> None:
         try:
-            filePath = Path(filePath)
-            for file in filePath.iterdir():
-                if file.suffix == suffix:
-                    return True
-            if printMsg:
-                print(f'File with suffix {suffix} doesn\'t exists in directory: {filePath}')
-            return False
+            self.dir = Path(dirPath)
         except FileNotFoundError as err:
             print(err)
 
-    def isProgramPackage(self, path: str) -> bool:
-        """ Check if directory contains file with suffix .prg,
-            if yes it is program package
-        """
-        return self.hasSuffix(path, PROGRAM_SUFFIX)
+    def containsSuffix(self, suffix: str, printMsg=False) -> bool:
+        """Check if directory contains any file with certain suffix"""
+        for file in self.dir.iterdir():
+            if file.suffix == suffix:
+                return True
+        if printMsg:
+            print(f'File with suffix {suffix} doesn\'t exists in directory: {self.dirPath}')
+        return False
+
+    def getPackageType(self) -> str:
+        """Retrun string represetation of package/directory type"""
+        # is page package
+        if self.containsSuffix(PAGE_SUFFIX):
+            return PAGE_PACKAGE_TYPE
+        # directory contains only content
+        elif self.containsSuffix(CONTENT_SUFFIX) and not self.containsSuffix(PAGE_SUFFIX):
+            return AREA_CONTENT_PACKAGE_TYPE
+        # is program package
+        elif self.containsSuffix(PROGRAM_SUFFIX):
+            return PROGRAM_PACKAGE_TYPE
+        else:
+            return ''

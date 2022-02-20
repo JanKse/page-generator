@@ -28,7 +28,7 @@ class TextConfig(XmlFile):
     def getLangConfig(self, filePath: str) -> None:
         """Get language setting from language configuration file"""
         projectLanguagesFile = ProjectLanguages(filePath)
-        if not projectLanguagesFile.fileExists():
+        if not projectLanguagesFile.filePath.is_file():
             return -1
         projectLanguagesFile.getLanguages()
         self.defaultLanguage = projectLanguagesFile.projectLanguages[0].id
@@ -118,7 +118,7 @@ class TextConfig(XmlFile):
     def textConfigWatcher(self, printChanges: bool = False) -> None:
         """Watching for new .tmx file of mappview file system"""
 
-        if self.fileExists():
+        if self.filePath.is_file():
             self.updateTmxFiles(printChanges)
         else:
             self.createXmlTree()
