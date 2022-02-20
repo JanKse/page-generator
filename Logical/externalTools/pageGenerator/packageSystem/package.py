@@ -2,7 +2,7 @@ from directory import Directory
 from pathlib import Path
 from lxml import etree
 from lxml.builder import E
-from constants import AS_ELEMENT, PACKAGE_SUFFIX, PAGE_SUFFIX
+from constants import AS_ELEMENT, CONTENT_SUFFIX, PACKAGE_SUFFIX, PAGE_SUFFIX
 from packageSystem.packageObject import PackageObject
 from xmlFile import XmlFile
 
@@ -11,12 +11,12 @@ class Package(XmlFile):
     packageObjects: list[PackageObject]
     packageType: str
 
-    def __init__(self, filePath):
+    def __init__(self, filePath) -> None:
         super().__init__(filePath)
         self.packageObjects = []
         self.packageType = ''
 
-    def getObjects(self):
+    def getObjects(self) ->None:
         """Get list of objects (files) of directory"""
         try:
             dirPath = Path(self.dirName)
@@ -28,21 +28,28 @@ class Package(XmlFile):
         except FileNotFoundError as err:
             print(err)
 
-    def __isPagePackage(self):
+    def __isPagePackage(self) -> bool:
         packageDir = Directory()
         if packageDir.containsSuffix(self.dirName, PAGE_SUFFIX):
             self.packageType = 'PagePackage'
             return True
         return False
 
-    def __getIndexByName(self, name: str):
+    def __isAreaContentPackage(self) -> bool:
+        packageDir = Directory()
+        if packageDir.containsSuffix(self.dirName, CONTENT_SUFFIX) and not packageDir.containsSuffix(self.dirName, PAGE_SUFFIX):
+            self.packageType = 'AreaContentsPackage'
+            return True
+        return False
+
+    def __getIndexByName(self, name: str) -> int:
         """Get index of objects (files) list of directory"""
         for i, package in enumerate(self.packageObjects):
             if package.name == name:
                 return i
         return -1
 
-    def updateXmlTree(self, printChanges: bool = False):
+    def updateXmlTree(self, printChanges: bool = False) ->None:
         """Update xml tree If the contents of the directory change"""
         # load xml data/tree from file
         self.loadXmlFile()
@@ -77,7 +84,7 @@ class Package(XmlFile):
                 print(f'{self.filePath} : added {i} records | removed {j} records')
         self.xmlTree = etree.ElementTree(xmlTree)
 
-    def createXmlTree(self):
+    def createXmlTree(self) -> None:
         """Create xml tree for .pkg file"""
         self.getObjects()
         packageTree = (
@@ -87,6 +94,11 @@ class Package(XmlFile):
         if self.__isPagePackage():
             packageTree.set('SubType', self.packageType)
             packageTree.set('PackageType', self.packageType)
+
+        if self.__isAreaContentPackage():
+            packageTree.set('SubType', self.packageType)
+            packageTree.set('PackageType', self.packageType)
+
         objectsE = packageTree[0]
 
         for object in self.packageObjects:

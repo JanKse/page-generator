@@ -10,8 +10,9 @@ def main():
     configFile.loadXmlFile()
     configFile.objectify()
 
-    pageSystem = PageSystem(configFile.pageList)
+    pageSystem = PageSystem(configFile.pageList, configFile.contentList)
     pageSystem.createPages()
+    pageSystem.createContents()
 
     textConfiFile = TextConfig('..\\..\\..\\Physical\\Config1\\X20CP1586\\TextSystem\\TC.textconfig')
     packageSystem = PackageSystem()

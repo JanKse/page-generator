@@ -17,6 +17,20 @@ class Directory():
         except FileNotFoundError as err:
             print(err)
 
+    def dirExists(self, path: str) -> bool:
+        try:
+            dirPath = Path(path)
+            return dirPath.is_dir()
+        except FileNotFoundError as err:
+            print(err)
+
+    def createDir(self, path: str) -> None:
+        try:
+            dirPath = Path(path)
+            dirPath.mkdir()
+        except FileNotFoundError as err:
+            print(err)
+
     def isProgramPackage(self, path: str) -> bool:
         """ Check if directory contains file with suffix .prg,
             if yes it is program package

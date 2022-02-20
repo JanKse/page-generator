@@ -4,5 +4,6 @@
   <Objects>
     <Object Type="Package">SettingPage</Object>
     <Object Type="Package">EntryPage</Object>
+    <Object Type="Package">AreaContents</Object>
   </Objects>
 </Package>

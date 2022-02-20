@@ -7,5 +7,6 @@
     <Object Type="File">pageSystem.py</Object>
     <Object Type="File">layoutArea.py</Object>
     <Object Type="File">layout.py</Object>
+    <Object Type="File">content.py</Object>
   </Objects>
 </Package>

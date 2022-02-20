@@ -19,7 +19,7 @@ class Page(XmlFile):
         self.layoutId = layoutId
         self.visuId = visuId
         self.contentDict = {}
-        self.__getLayoutById()
+        self.layout = self.__getLayoutById()
 
     def createPageDir(self) -> None:
         try:
@@ -31,11 +31,12 @@ class Page(XmlFile):
         except FileExistsError as e:
             print(e)
 
-    def __getLayoutById(self) -> None:
+    def __getLayoutById(self) -> Layout:
         layotPath = MAPPVIEW_PATH + '\\' + self.visuId + '\\layouts\\' + self.layoutId + LAYOUT_SUFFIX
-        self.layout = Layout(layotPath)
-        self.layout.loadXmlFile()
-        self.layout.objectify()
+        layout = Layout(layotPath)
+        layout.loadXmlFile()
+        layout.objectify()
+        return layout
 
     def createXmlTree(self) -> None:
         pdef = ElementMaker(namespace='http://www.br-automation.com/iat2015/pageDefinition/v2',
