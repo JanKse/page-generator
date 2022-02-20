@@ -1,13 +1,14 @@
 from constants import MAPPVIEW_PATH, PAGE_SUFFIX
 from pageSystem.page import Page
 from xmlFile import XmlFile
-from lxml import etree
+
 
 
 class ConfigFile(XmlFile):
     allowPackageWatcher: bool
     allowTextConfigWatcher: bool
     pageList: list[Page]
+    # contentList: list[Content]
 
     def __init__(self, filePath: str) -> None:
         super().__init__(filePath)
@@ -32,5 +33,5 @@ class ConfigFile(XmlFile):
 
             # Create content list which belongs to certain page
             for content in confPage.iterfind('content'):
-                page.contentList.append(content.get('id'))
+                page.contentDict[content.get('areaId')] = content.get('id')
             self.pageList.append(page)

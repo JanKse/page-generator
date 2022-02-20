@@ -17,7 +17,6 @@
       <Property ID="TargetFile[11]" Value="mappView.Resources.Texts.HeavyTowerTexts.IOPageTexts.IOPageExtractorIOContentTexts.tmx"/>
       <Property ID="TargetFile[12]" Value="mappView.Resources.Texts.HeavyTowerTexts.GlobalTexts.FooterContentTexts.tmx"/>
       <Property ID="TargetFile[13]" Value="mappView.Resources.Texts.HeavyTowerTexts.GlobalTexts.LeftNavBarContentTexts.tmx"/>
-      <Property ID="TargetFile[14]" Value="mappView.Visualization.Pages.AreaContents.IOPageDispenserIOContentTexts.tmx"/>
     </Group>
   </Element>
 </Configuration>

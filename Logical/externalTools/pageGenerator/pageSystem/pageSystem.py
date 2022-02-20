@@ -1,4 +1,3 @@
-from pageSystem.layout import Layout
 from pageSystem.page import Page
 
 
@@ -10,4 +9,7 @@ class PageSystem():
 
     def createPages(self):
         for page in self.pageList:
-            page.createXmlTree()
+            if not page.fileExists():
+                page.createPageDir()
+                page.createXmlTree()
+                page.saveFile()

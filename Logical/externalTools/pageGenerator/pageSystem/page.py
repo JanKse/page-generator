@@ -11,16 +11,15 @@ class Page(XmlFile):
     layoutId: str
     visuId: str
     layout: Layout
-    contentList: list[str]
+    contentDict: dict[str, str]
 
     def __init__(self, filePath: str, id: str, layoutId: str, visuId: str) -> None:
         super().__init__(filePath)
         self.id = id
         self.layoutId = layoutId
         self.visuId = visuId
-        self.contentList = []
+        self.contentDict = {}
         self.__getLayoutById()
-
 
     def createPageDir(self) -> None:
         try:
@@ -42,17 +41,14 @@ class Page(XmlFile):
         pdef = ElementMaker(namespace='http://www.br-automation.com/iat2015/pageDefinition/v2',
                             nsmap={'pdef': 'http://www.br-automation.com/iat2015/pageDefinition/v2'})
         pageTree = (pdef.Page(
-            E.Assignments(), layoutRefId=self.layoutId))
-        
-        AssignmentsE = pageTree[0]
-        if len(self.contentList) == len(self.layout.areaList):
-            i = 0
-            for area in self.layout.areaList:
-                AssignmentsE.append(etree.Element('Assignment', type='Content', baseContentRefId=self.contentList[i]))
-                i += 1
-                
+            E.Assignments(), layoutRefId=self.layoutId, id=self.id))
 
-        print(etree.tostring(pageTree, pretty_print=True))
+        AssignmentsE = pageTree[0]
+        if len(self.contentDict) <= len(self.layout.areaList):
+            for areaId, contentId in self.contentDict.items():
+                AssignmentsE.append(etree.Element('Assignment', type='Content', areaRefId=areaId, baseContentRefId=contentId))
+
+        self.xmlTree = etree.ElementTree(pageTree)
 
     @staticmethod
     def visuExists(visuDir) -> bool:
