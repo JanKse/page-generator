@@ -21,17 +21,20 @@ class Page(XmlFile):
         self.contentDict = {}
         self.layout = self.__getLayoutById()
 
-    def createPageDir(self) -> None:
+    def createPageDir(self, printMsg: bool = False) -> None:
+        """Create directory fo page"""
         try:
             path = MAPPVIEW_PATH + '\\' + self.visuId + '\\pages\\' + self.id
             pageDir = Path(path)
             pageDir.mkdir()
-            if pageDir.exists():
-                print(f'Succesfully create page directory: {path}')
+            if printMsg:
+                if pageDir.exists():
+                    print(f'Succesfully create page directory: {path}')
         except FileExistsError as e:
             print(e)
 
     def __getLayoutById(self) -> Layout:
+        """Get layout of page"""
         layotPath = MAPPVIEW_PATH + '\\' + self.visuId + '\\layouts\\' + self.layoutId + LAYOUT_SUFFIX
         layout = Layout(layotPath)
         layout.loadXmlFile()
@@ -39,6 +42,7 @@ class Page(XmlFile):
         return layout
 
     def createXmlTree(self) -> None:
+        """Create xml tree for .page file"""
         pdef = ElementMaker(namespace='http://www.br-automation.com/iat2015/pageDefinition/v2',
                             nsmap={'pdef': 'http://www.br-automation.com/iat2015/pageDefinition/v2'})
         pageTree = (pdef.Page(
@@ -53,6 +57,7 @@ class Page(XmlFile):
 
     @staticmethod
     def visuExists(visuDir) -> bool:
+        """Check if visualization directory exists"""
         if Path(MAPPVIEW_PATH + '\\' + visuDir).exists():
             return True
         print(f'Visualazation with name {visuDir} doesn\'t exists')

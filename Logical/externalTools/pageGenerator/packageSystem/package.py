@@ -2,7 +2,7 @@ from directory import Directory
 from pathlib import Path
 from lxml import etree
 from lxml.builder import E
-from constants import AS_ELEMENT, CONTENT_SUFFIX, PACKAGE_SUFFIX, PAGE_SUFFIX
+from constants import AS_ELEMENT, PACKAGE_SUFFIX
 from packageSystem.packageObject import PackageObject
 from xmlFile import XmlFile
 
@@ -14,10 +14,10 @@ class Package(XmlFile):
     def __init__(self, filePath) -> None:
         super().__init__(filePath)
         self.packageObjects = []
-        self.packageType = ''
+        self.packageType = Directory(self.dirName).getPackageType()
 
-    def getObjects(self) ->None:
-        """Get list of objects (files) of directory"""
+    def getObjects(self) -> None:
+        """Get objects (files) list of directory"""
         try:
             dirPath = Path(self.dirName)
             for file in dirPath.iterdir():
@@ -28,28 +28,14 @@ class Package(XmlFile):
         except FileNotFoundError as err:
             print(err)
 
-    def __isPagePackage(self) -> bool:
-        packageDir = Directory()
-        if packageDir.containsSuffix(self.dirName, PAGE_SUFFIX):
-            self.packageType = 'PagePackage'
-            return True
-        return False
-
-    def __isAreaContentPackage(self) -> bool:
-        packageDir = Directory()
-        if packageDir.containsSuffix(self.dirName, CONTENT_SUFFIX) and not packageDir.containsSuffix(self.dirName, PAGE_SUFFIX):
-            self.packageType = 'AreaContentsPackage'
-            return True
-        return False
-
     def __getIndexByName(self, name: str) -> int:
-        """Get index of objects (files) list of directory"""
+        """Get object index (file) by name"""
         for i, package in enumerate(self.packageObjects):
             if package.name == name:
                 return i
         return -1
 
-    def updateXmlTree(self, printChanges: bool = False) ->None:
+    def updateXmlTree(self, printChanges: bool = False) -> None:
         """Update xml tree If the contents of the directory change"""
         # load xml data/tree from file
         self.loadXmlFile()
@@ -91,11 +77,9 @@ class Package(XmlFile):
             E.Package(
                 E.Objects(), xmlns="http://br-automation.co.at/AS/Package"))
         packageTree.addprevious(AS_ELEMENT)
-        if self.__isPagePackage():
-            packageTree.set('SubType', self.packageType)
-            packageTree.set('PackageType', self.packageType)
 
-        if self.__isAreaContentPackage():
+        packageDir = Directory(self.dirName)
+        if packageDir.getPackageType() != '':
             packageTree.set('SubType', self.packageType)
             packageTree.set('PackageType', self.packageType)
 

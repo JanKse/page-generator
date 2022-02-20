@@ -3,7 +3,6 @@
 <Package xmlns="http://br-automation.co.at/AS/Package" SubType="PagePackage" PackageType="PagePackage">
   <Objects>
     <Object Type="File">SettingPage.page</Object>
-    <Object Type="File">Content.content</Object>
     <Object Type="File">SettingPageBreadcrumbs.content</Object>
     <Object Type="File">SettingPageGeneralContent.content</Object>
   </Objects>

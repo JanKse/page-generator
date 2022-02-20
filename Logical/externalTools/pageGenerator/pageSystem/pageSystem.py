@@ -1,4 +1,4 @@
-from directory import Directory
+from pathlib import Path
 from pageSystem.page import Page
 from pageSystem.content import Content
 
@@ -11,20 +11,22 @@ class PageSystem():
         self.pageList = pageList
         self.contentList = contentList
 
-    def createPages(self):
+    def createPages(self) -> None:
+        """Create page files from given content list"""
         for page in self.pageList:
-            if not page.fileExists():
+            if not page.filePath.is_file():
                 page.createPageDir()
                 page.createXmlTree()
                 page.saveFile()
-    
-    def createContents(self):
-        for content in self.contentList:
-            contentDir = Directory()
-            if not contentDir.dirExists(content.dirName):
-                contentDir.createDir(content.dirName)
-            
-            content.createXmlTree()
 
-            if not content.fileExists():
+    def createContents(self) -> None:
+        """Create content files from given content list"""
+        for content in self.contentList:
+            contentDir = Path(content.dirName)
+
+            if not contentDir.exists():
+                contentDir.mkdir()
+
+            content.createXmlTree()
+            if not content.filePath.is_file():
                 content.saveFile()

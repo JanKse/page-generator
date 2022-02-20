@@ -14,16 +14,15 @@ class Content(XmlFile):
         self.id = ''
         self.height = 0
         self.width = 0
-    
-    def createXmlTree(self):
+
+    def createXmlTree(self) -> None:
+        """Create xml tree of .content file"""
         nsmap = {None: 'http://www.br-automation.com/iat2015/contentDefinition/v2',
-                'xsi': 'http://www.w3.org/2001/XMLSchema-instance',
-                'types': 'http://www.br-automation.com/iat2015/widgetTypes/v2'}
+                 'xsi': 'http://www.w3.org/2001/XMLSchema-instance',
+                 'types': 'http://www.br-automation.com/iat2015/widgetTypes/v2'}
 
         E = ElementMaker(nsmap=nsmap)
-
         contentTree = (E.Content(
             E.Widgets(),
             id=self.id, height=self.height, width=self.width))
-        
         self.xmlTree = etree.ElementTree(contentTree)

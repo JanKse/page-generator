@@ -15,14 +15,15 @@ class Layout(XmlFile):
         self.width = 0
         self.areaList = []
 
-    def getAreaIndexByName(self, id: str) ->int:
-        """Get index of objects (files) list of directory"""
+    def getAreaIndexByName(self, id: str) -> int:
+        """Get area index by name """
         for i, area in enumerate(self.areaList):
             if area.id == id:
                 return i
         return -1
 
     def objectify(self) -> None:
+        """Create Layout object from xml tree"""
         layoutRoot = self.xmlTree.getroot()
         self.id = layoutRoot.get('id')
         self.height = int(layoutRoot.get('height'))

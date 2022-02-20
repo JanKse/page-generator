@@ -4,7 +4,6 @@ from xmlFile import XmlFile
 from pageSystem.content import Content
 
 
-
 class ConfigFile(XmlFile):
     allowPackageWatcher: bool
     allowTextConfigWatcher: bool
@@ -19,25 +18,29 @@ class ConfigFile(XmlFile):
         self.contentList = []
 
     def objectify(self) -> None:
+        """Create config file object from config.xml file"""
         configurationTree = self.xmlTree.getroot()
+        # get package watcher permission
         allowPackageWatcher = configurationTree.find('.//script//settings//packageWatcher').get('allow')
+        # get text config permission
         allowTextConfigWatcher = configurationTree.find('.//script//settings//textConfigWatcher').get('allow')
         self.allowPackageWatcher = True if allowPackageWatcher == 'True' else False
         self.allowTextConfigWatcher = True if allowTextConfigWatcher == 'True' else False
 
+        # get page info and page related contents info
         for confPage in configurationTree.iterfind('.//pages//page'):
             if not Page.visuExists(confPage.get('visuId')):
                 continue
-            
+
             confPageId = confPage.get('id')
             confPageLayutId = confPage.get('layoutId')
             confPageVisuId = confPage.get('visuId')
-            # Create page objects from config file
-            pageDir = MAPPVIEW_PATH + '\\' + confPageVisuId  + '\\pages\\' + confPageId + '\\'
+            # Create list of page objects from config file
+            pageDir = MAPPVIEW_PATH + '\\' + confPageVisuId + '\\pages\\' + confPageId + '\\'
             pagePath = pageDir + confPageId + PAGE_SUFFIX
-            page = Page(pagePath, confPageId, confPageLayutId, confPageVisuId )
+            page = Page(pagePath, confPageId, confPageLayutId, confPageVisuId)
 
-            # Create content list which belongs to certain page
+            # Create list of content objects which are related to page
             for confContent in confPage.iterfind('content'):
                 confContentId = confContent.get('id')
                 confContentAreaId = confContent.get('areaId')
