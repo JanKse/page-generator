@@ -24,9 +24,27 @@ class PageSystem():
         for content in self.contentList:
             contentDir = Path(content.dirName)
 
-            if not contentDir.exists():
+            if not contentDir.is_dir():
                 contentDir.mkdir()
 
             content.createXmlTree()
             if not content.filePath.is_file():
                 content.saveFile()
+
+    def createDataBindings(self) -> None:
+        for content in self.contentList:
+            contentBindingDir = Path(content.dataBinding.dirName)
+            if not contentBindingDir.is_dir():
+                contentBindingDir.mkdir(parents=True)
+            content.dataBinding.createXmlTree()
+            if not content.dataBinding.filePath.is_file():
+                content.dataBinding.saveFile()
+
+    def createEventBindings(self) -> None:
+        for content in self.contentList:
+            contentBindingDir = Path(content.eventBinding.dirName)
+            if not contentBindingDir.is_dir():
+                contentBindingDir.mkdir(parents=True)
+            content.eventBinding.createXmlTree()
+            if not content.eventBinding.filePath.is_file():
+                content.eventBinding.saveFile()

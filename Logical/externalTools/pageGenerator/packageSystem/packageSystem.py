@@ -20,16 +20,14 @@ class PackageSystem():
                 dir = Directory(file)
                 if (file.name in PACKAGE_INGORE_DIRS) or (dir.getPackageType() == PROGRAM_PACKAGE_TYPE):
                     continue
-                self.getPackages(file)
-            if file.is_file():
-                if str(file.parent) == PROJECT_ROOT_PATH:
-                    continue
-                dir = Directory(file.parent)
                 if dir.containsSuffix(PACKAGE_SUFFIX):
-                    if file.suffix == PACKAGE_SUFFIX:
-                        self.packages.add(Package(str(file)))
+                    dirPath = Path(file)
+                    for dirFile in dirPath.iterdir():
+                        if dirFile.suffix == PACKAGE_SUFFIX:
+                            self.packages.add(Package(str(dirFile)))
                 else:
-                    self.packages.add(Package(str(file.parent) + '\\' + PACKAGE_DEFAULT_NAME))
+                    self.packages.add(Package(str(file) + '\\' + PACKAGE_DEFAULT_NAME))
+                self.getPackages(file)
 
     def packageWatcher(self) -> None:
         """Whatching for changes of project file system"""

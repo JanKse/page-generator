@@ -1,4 +1,6 @@
-from constants import CONTENT_SUFFIX, GLOBAL_CONTENT_PREFFIX, MAPPVIEW_PATH, PAGE_SUFFIX
+from constants import CONTENT_SUFFIX, DATA_BINDING_SUFFIX, EVENT_BINDING_SUFFIX, GLOBAL_CONTENT_PREFFIX, MAPPVIEW_PATH, PAGE_SUFFIX, PROJECT_ROOT_PATH
+from pageSystem.dataBinding import DataBinding
+from pageSystem.eventBinding import EventBinding
 from pageSystem.page import Page
 from xmlFile import XmlFile
 from pageSystem.content import Content
@@ -49,9 +51,22 @@ class ConfigFile(XmlFile):
                     content = Content(MAPPVIEW_PATH + '\\' + confPageVisuId + '\\pages\\AreaContents\\' + confContentId + CONTENT_SUFFIX)
                 else:
                     content = Content(pageDir + confContentId + CONTENT_SUFFIX)
-                content.id = confContentId
                 content.width = page.layout.areaList[page.layout.getAreaIndexByName(confContentAreaId)].width
                 content.height = page.layout.areaList[page.layout.getAreaIndexByName(confContentAreaId)].height
+                confDataBinding = confContent.find('dataBinding')
+                confDataBindingId = confDataBinding.get('id')
+                confEventBinding = confContent.find('eventBinding')
+                confEventBindingId = confEventBinding.get('id')
+                # set dataBinding
+                if confDataBindingId.startswith(GLOBAL_CONTENT_PREFFIX):
+                    content.dataBinding = DataBinding(PROJECT_ROOT_PATH + '\\Physical\\Config1\\X20CP1586\\mappView\\' + confPageVisuId + '\\GlobalBinding\\' + confContentId + '\\' + confDataBindingId + DATA_BINDING_SUFFIX)
+                else:
+                    content.dataBinding = DataBinding(PROJECT_ROOT_PATH + '\\Physical\\Config1\\X20CP1586\\mappView\\' + confPageVisuId + '\\' + confPageId + '\\' + confContentId + '\\' + confDataBindingId + DATA_BINDING_SUFFIX)
+                # set eventBinding
+                if confEventBindingId.startswith(GLOBAL_CONTENT_PREFFIX):
+                    content.eventBinding = EventBinding(PROJECT_ROOT_PATH + '\\Physical\\Config1\\X20CP1586\\mappView\\' + confPageVisuId + '\\GlobalBinding\\' + confContentId + '\\' + confEventBindingId + EVENT_BINDING_SUFFIX)
+                else:
+                    content.eventBinding = EventBinding(PROJECT_ROOT_PATH + '\\Physical\\Config1\\X20CP1586\\mappView\\' + confPageVisuId + '\\' + confPageId + '\\' + confContentId + '\\' + confEventBindingId + EVENT_BINDING_SUFFIX)
+                
                 self.contentList.append(content)
-
             self.pageList.append(page)

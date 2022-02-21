@@ -13,6 +13,8 @@ def main():
     pageSystem = PageSystem(configFile.pageList, configFile.contentList)
     pageSystem.createPages()
     pageSystem.createContents()
+    pageSystem.createDataBindings()
+    pageSystem.createEventBindings()
 
     textConfiFile = TextConfig('..\\..\\..\\Physical\\Config1\\X20CP1586\\TextSystem\\TC.textconfig')
     packageSystem = PackageSystem()

@@ -9,50 +9,50 @@
 	<pages>
 		<page id="EntryPage" layoutId="MainLayout" visuId="visualization">
 			<content id="GlobalMenuContent" areaId="GlobalMenuArea">
-				<dataBinding id="GlobalMenuContent_bidning" commented="True"/>
-				<eventBinding id="GlobalMenuContent_eventbidning" commented="True"/>
+				<dataBinding id="GlobalMenuContent_binding" commented="True"/>
+				<eventBinding id="GlobalMenuContent_eventbinding" commented="True"/>
 				<tmxFile id="GlobalMenuContent_tmxFile" commented="True"/>
 			</content>
 			<content id="GlobalFooterContent" areaId="GlobalFooterArea">
-				<dataBinding id="GlobalFooterContent_bidning" commented="True"/>
-				<eventBinding id="GlobalFooterContent_eventbidning" commented="True"/>
+				<dataBinding id="GlobalFooterContent_binding" commented="True"/>
+				<eventBinding id="GlobalFooterContent_eventbinding" commented="True"/>
 				<tmxFile id="GlobalFooterContent_tmxFile" commented="True"/>
 			</content>
 			<content id="GlobalHeaderContent" areaId="GlobalHeaderArea">
-				<dataBinding id="GlobalHeaderContent_bidning" commented="True"/>
-				<eventBinding id="GlobalHeaderContent_eventbidning" commented="True"/>
+				<dataBinding id="GlobalHeaderContent_binding" commented="True"/>
+				<eventBinding id="GlobalHeaderContent_eventbinding" commented="True"/>
 				<tmxFile id="GlobalHeaderContent_tmxFile" commented="True"/>
 			</content>
 			<content id="EntryContent" areaId="MainArea">
-				<dataBinding id="EntryContent_bidning" commented="True"/>
-				<eventBinding id="EntryContent_eventbidning" commented="True"/>
-				<tmxFile id="EntryContent_tmxFile" commented="True"/>
+				<dataBinding id="EntryPageEntryContent_binding" commented="True"/>
+				<eventBinding id="EntryPageEntryContent_eventbinding" commented="True"/>
+				<tmxFile id="EntryPageEntryContent_tmxFile" commented="True"/>
 			</content>
 		</page>
 		<page id="SettingPage" layoutId="BreadcrumbsLayout" visuId="visualization">
 			<content id="GlobalMenuContent" areaId="GlobalMenuArea">
-				<dataBinding id="GlobalMenuContent_bidning" commented="True"/>
-				<eventBinding id="GlobalMenuContent_eventbidning" commented="True"/>
+				<dataBinding id="GlobalMenuContent_binding" commented="True"/>
+				<eventBinding id="GlobalMenuContent_eventbinding" commented="True"/>
 				<tmxFile id="GlobalMenuContent_tmxFile" commented="True"/>
 			</content>
 			<content id="GlobalFooterContent" areaId="GlobalFooterArea">
-				<dataBinding id="GlobalFooterContent_bidning" commented="True"/>
-				<eventBinding id="GlobalFooterContent_eventbidning" commented="True"/>
+				<dataBinding id="GlobalFooterContent_binding" commented="True"/>
+				<eventBinding id="GlobalFooterContent_eventbinding" commented="True"/>
 				<tmxFile id="GlobalFooterContent_tmxFile" commented="True"/>
 			</content>
 			<content id="GlobalHeaderContent" areaId="GlobalHeaderArea">
-				<dataBinding id="GlobalHeaderContent_bidning" commented="True"/>
-				<eventBinding id="GlobalHeaderContent_eventbidning" commented="True"/>
+				<dataBinding id="GlobalHeaderContent_binding" commented="True"/>
+				<eventBinding id="GlobalHeaderContent_eventbinding" commented="True"/>
 				<tmxFile id="GlobalHeaderContent_tmxFile" commented="True"/>
 			</content>
 			<content id="SettingPageBreadcrumbs" areaId="BreadcrumbsArea">
-				<dataBinding id="SettingPageBreadcrumbs_bidning" commented="True"/>
-				<eventBinding id="SettingPageBreadcrumbs_eventbidning" commented="True"/>
+				<dataBinding id="SettingPageBreadcrumbs_binding" commented="True"/>
+				<eventBinding id="SettingPageBreadcrumbs_eventbinding" commented="True"/>
 				<tmxFile id="SettingPageBreadcrumbs_tmxFile" commented="True"/>
 			</content>
 			<content id="SettingPageGeneralContent" areaId="MainArea">
-				<dataBinding id="SettingPageGeneralContent_bidning" commented="True"/>
-				<eventBinding id="SettingPageGeneralContent_eventbidning" commented="True"/>
+				<dataBinding id="SettingPageGeneralContent_binding" commented="True"/>
+				<eventBinding id="SettingPageGeneralContent_eventbinding" commented="True"/>
 				<tmxFile id="SettingPageGeneralContent_tmxFile" commented="True"/>
 			</content>
 		</page>	
