@@ -1,15 +1,18 @@
 from pathlib import Path
 from pageSystem.page import Page
 from pageSystem.content import Content
+from pageSystem.visFile import VisFile
 
 
 class PageSystem():
     pageList: list[Page]
     contentList: list[Content]
+    visFile = VisFile
 
     def __init__(self, pageList: list[Page], contentList: list[Content]) -> None:
         self.pageList = pageList
         self.contentList = contentList
+        self.visFile = None
 
     def createPages(self) -> None:
         """Create page files from given content list"""
@@ -48,3 +51,15 @@ class PageSystem():
             content.eventBinding.createXmlTree()
             if not content.eventBinding.filePath.is_file():
                 content.eventBinding.saveFile()
+    
+    # TODO: get vis file method 
+
+    def visFileWatcher(self, filePath: str) -> None:
+        visFile = VisFile(filePath)
+        visFile.createXmlTree()
+        if visFile.filePath.is_file():
+            visFile.updateXmlTree()
+        else:
+            # CreateVisFile
+            pass
+        visFile.saveFile()

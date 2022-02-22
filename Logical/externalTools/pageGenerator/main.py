@@ -1,3 +1,4 @@
+from constants import PROJECT_ROOT_PATH
 from packageSystem.packageSystem import PackageSystem
 from pageSystem.pageSystem import PageSystem
 from textSystem.textConfig import TextConfig
@@ -15,6 +16,7 @@ def main():
     pageSystem.createContents()
     pageSystem.createDataBindings()
     pageSystem.createEventBindings()
+    pageSystem.visFileWatcher(PROJECT_ROOT_PATH + '\\Physical\\Config1\\X20CP1586\\mappView\\visualization\\visualization.vis')
 
     textConfiFile = TextConfig('..\\..\\..\\Physical\\Config1\\X20CP1586\\TextSystem\\TC.textconfig')
     packageSystem = PackageSystem()
