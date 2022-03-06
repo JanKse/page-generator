@@ -11,7 +11,8 @@ class DataBinding(XmlFile):
         self.id = self.filePath.stem
 
     def createXmlTree(self):
-        nsmap = {None: 'http://www.br-automation.com/iat2014/eventbinding/v2',
+        """Create blank file for data binding file"""
+        nsmap = {None: 'http://www.br-automation.com/iat2015/binding/engineering/v2',
                  'bt': 'http://www.br-automation.com/iat2015/bindingListTypes/engineering/v2',
                  'be': 'http://www.br-automation.com/iat2015/bindingListEmbedded/engineering/v2',
                  'xsi': 'http://www.w3.org/2001/XMLSchema-instance'}

@@ -23,7 +23,7 @@ class Layout(XmlFile):
         return -1
 
     def objectify(self) -> None:
-        """Create Layout object from xml tree"""
+        """Create Layout object from xml tree/xml file"""
         layoutRoot = self.xmlTree.getroot()
         self.id = layoutRoot.get('id')
         self.height = int(layoutRoot.get('height'))

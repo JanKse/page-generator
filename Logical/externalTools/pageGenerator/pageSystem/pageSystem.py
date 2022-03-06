@@ -35,6 +35,7 @@ class PageSystem():
                 content.saveFile()
 
     def createDataBindings(self) -> None:
+        """Create data binding file for each content"""
         for content in self.contentList:
             contentBindingDir = Path(content.dataBinding.dirName)
             if not contentBindingDir.is_dir():
@@ -44,6 +45,7 @@ class PageSystem():
                 content.dataBinding.saveFile()
 
     def createEventBindings(self) -> None:
+        """Create event binding file for each content"""
         for content in self.contentList:
             contentBindingDir = Path(content.eventBinding.dirName)
             if not contentBindingDir.is_dir():
@@ -51,15 +53,16 @@ class PageSystem():
             content.eventBinding.createXmlTree()
             if not content.eventBinding.filePath.is_file():
                 content.eventBinding.saveFile()
-    
-    # TODO: get vis file method 
+
+    # TODO: get vis file method
 
     def visFileWatcher(self, filePath: str) -> None:
+        """Whatching for changes in mappview config file"""
         visFile = VisFile(filePath)
         visFile.createXmlTree()
         if visFile.filePath.is_file():
             visFile.updateXmlTree()
         else:
-            # CreateVisFile
+            visFile.createXmlTree()
             pass
         visFile.saveFile()

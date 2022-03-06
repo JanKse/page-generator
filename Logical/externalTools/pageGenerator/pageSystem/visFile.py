@@ -29,6 +29,7 @@ class VisFile(XmlFile):
             self.loadXmlFile()
 
     def getPageIds(self) -> list[str]:
+        """Get all page files of mappview/vis directory"""
         pagePaths = self.mappViewVisuPath.rglob('*' + PAGE_SUFFIX)
         pages = []
         for pagePath in pagePaths:
@@ -38,6 +39,7 @@ class VisFile(XmlFile):
         return pages
 
     def getContentIds(self) -> list[str]:
+        """Get all content files of mappview/vis directory"""
         contentPaths = self.mappViewVisuPath.rglob('*' + CONTENT_SUFFIX)
         contents = []
         for contentPath in contentPaths:
@@ -47,6 +49,7 @@ class VisFile(XmlFile):
         return contents
 
     def getDataBindingIds(self) -> list[str]:
+        """Get all data binding files of mappview/vis config directory"""
         dataBindingPaths = self.visuConfingPath.rglob('*' + DATA_BINDING_SUFFIX)
         dataBindings = []
         for dataBindingPath in dataBindingPaths:
@@ -56,6 +59,7 @@ class VisFile(XmlFile):
         return dataBindings
 
     def getEventBindingIds(self):
+        """Get all data binding files of mappview/vis config directory"""
         eventBindingPaths = self.visuConfingPath.rglob('*' + EVENT_BINDING_SUFFIX)
         eventBindings = []
         for eventBindingPath in eventBindingPaths:
@@ -65,6 +69,7 @@ class VisFile(XmlFile):
         return eventBindings
 
     def updatePageTree(self):
+        """Update page part of xml tree"""
         pagesE = self.xmlTree.find('Pages')
         visPages = {visPage.get('refId') for visPage in pagesE if visPage.get('refId') is not None}
         if set(self.pageList) == visPages:
@@ -80,6 +85,7 @@ class VisFile(XmlFile):
                 pagesE.remove(pageToRemove)
 
     def updateContentTree(self):
+        """Update content part of xml tree"""
         contentsE = self.xmlTree.find('Contents')
         visContents = {visContent.get('refId') for visContent in contentsE if visContent.get('refId') is not None}
         if set(self.contentList) == visContents:
@@ -95,6 +101,7 @@ class VisFile(XmlFile):
                 contentsE.remove(contentToRemove)
 
     def updateDataBindingTree(self):
+        """Update data binding part of xml tree"""
         dataBindingE = self.xmlTree.find('BindingsSets')
         visDataBindings = {visDataBinding.get('refId') for visDataBinding in dataBindingE if visDataBinding.get('refId') is not None}
         if set(self.dataBindingList) == visDataBindings:
@@ -111,6 +118,7 @@ class VisFile(XmlFile):
                 dataBindingE.remove(dataBindingToRemove)
 
     def updateEventBindingTree(self):
+        """Update event binding part of xml tree"""
         eventBindingE = self.xmlTree.find('EventBindingsSets')
         visEventBindings = {visEventBinding.get('refId') for visEventBinding in eventBindingE if visEventBinding.get('refId') is not None}
         if set(self.eventBindingList) == visEventBindings:
@@ -126,20 +134,46 @@ class VisFile(XmlFile):
                 eventBindingE.remove(eventBindingToRemove)
 
     def createXmlTree(self):
+        """Create xml tree for vis config file"""
         visdef = ElementMaker(namespace='http://www.br-automation.com/iat2015/visualizationDefinition/v2',
-                            nsmap={'visdef': 'http://www.br-automation.com/iat2015/visualizationDefinition/v2'})
+                              nsmap={'visdef': 'http://www.br-automation.com/iat2015/visualizationDefinition/v2'})
 
-        commentStarPage = Comment('<StartPage pageRefId="" />')
+        startPageEComment = Comment('<StartPage pageRefId="" />')
+        navigationEComment = Comment('<Navigation refId="" />')
+        dataBindingEComment = Comment('<BindingsSet refId="" />')
+        eventBindingEComment = Comment('<EventBindingsSet refId="" />')
+        dialogEComment = Comment('<Dialog refId="" />')
+        contentEComment = Comment('<Content refId="" />')
+        snippetsSetEComment = Comment('<SnippetsSet refId=""/>')
+        expressionsSetEComment = Comment('<ExpressionsSet refId=""/>')
+        variablesSetEComment = Comment('<VariablesSet refId="" />')
+        variablesSetEComment = Comment('<VariablesSet refId="" />')
+        themeEComment = Comment('<StartTheme themeRefId="" />\n\t<Themes>\n\t\t<Theme refId=""/>\n\t</Themes>')
+        systemGesturesEComment = Comment('<SystemGesture1 touchPoints="2" />\n\t\t<SystemGesture2 touchPoints="2" />\n\t\t<SystemGesture3 touchPoints="2" />')
+        inputProcessingEComment = Comment('<InputProcessing onKeyDown="true" />')
 
         visFileTree = (visdef.Visualization(
-            commentStarPage,
-            E.Pages(
-                *[E.Page(refId=page) for page in self.pageList]
-            )
-        ))
-        print(etree.tostring(visFileTree, pretty_print=True))
+            startPageEComment,
+            E.Pages(*[E.Page(refId=page) for page in self.pageList]),
+            E.Navigations(navigationEComment),
+            E.BindingsSets(dataBindingEComment, *[E.BindingsSet(refId=dataBinding) for dataBinding in self.dataBindingList]),
+            E.EventBindingsSets(eventBindingEComment, *[E.EventBindingsSet(refId=eventBinding) for eventBinding in self.eventBindingList]),
+            E.Dialogs(dialogEComment),
+            E.Contents(contentEComment, *[E.Content(refId=content) for content in self.contentList]),
+            E.SnippetsSets(snippetsSetEComment),
+            E.ExpressionsSets(expressionsSetEComment),
+            E.VariablesSets(variablesSetEComment),
+            themeEComment,
+            E.Configurations(
+                E.Configuration(key="activityCount", value="false"),
+                E.Gestures(systemGesturesEComment),
+                E.VirtualKeyboards(inputProcessingEComment)
+            ), id=self.visuId))
+
+        self.xmlTree = etree.ElementTree(visFileTree)
 
     def updateXmlTree(self):
+        """Update whole xml tree"""
         self.updatePageTree()
         self.updateContentTree()
         self.updateDataBindingTree()

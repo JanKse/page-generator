@@ -5,8 +5,10 @@ from textSystem.textConfig import TextConfig
 from configFile.configFile import ConfigFile
 
 
+
 def main():
     
+
     configFile = ConfigFile('config\\config.xml')
     configFile.loadXmlFile()
     configFile.objectify()

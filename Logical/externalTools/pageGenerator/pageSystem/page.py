@@ -46,13 +46,10 @@ class Page(XmlFile):
         pdef = ElementMaker(namespace='http://www.br-automation.com/iat2015/pageDefinition/v2',
                             nsmap={'pdef': 'http://www.br-automation.com/iat2015/pageDefinition/v2'})
         pageTree = (pdef.Page(
-            E.Assignments(), layoutRefId=self.layoutId, id=self.id))
-
-        AssignmentsE = pageTree[0]
-        if len(self.contentDict) <= len(self.layout.areaList):
-            for areaId, contentId in self.contentDict.items():
-                AssignmentsE.append(etree.Element('Assignment', type='Content', areaRefId=areaId, baseContentRefId=contentId))
-
+            E.Assignments(
+                *[E.Assignment(type='Content', areaRefId=areaId, baseContentRefId=contentId) for areaId, contentId in self.contentDict.items()
+                    if len(self.contentDict) <= len(self.layout.areaList)]
+            ), layoutRefId=self.layoutId, id=self.id))
         self.xmlTree = etree.ElementTree(pageTree)
 
     @staticmethod

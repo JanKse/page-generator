@@ -5,6 +5,7 @@
     <Object Type="Package">EntryPage</Object>
     <Object Type="Package">GlobalBinding</Object>
     <Object Type="Package">SettingPage</Object>
+    <Object Type="Package">TestPage</Object>
     <Object Type="File">visualization.vis</Object>
   </Objects>
 </Package>

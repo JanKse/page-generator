@@ -75,16 +75,11 @@ class Package(XmlFile):
         self.getObjects()
         packageTree = (
             E.Package(
-                E.Objects(), xmlns="http://br-automation.co.at/AS/Package"))
+                E.Objects(*[E.Object(object.name, Type=object.type) for object in self.packageObjects]), xmlns="http://br-automation.co.at/AS/Package"))
         packageTree.addprevious(AS_ELEMENT)
 
         packageDir = Directory(self.dirName)
         if packageDir.getPackageType() != '':
             packageTree.set('SubType', self.packageType)
             packageTree.set('PackageType', self.packageType)
-
-        objectsE = packageTree[0]
-
-        for object in self.packageObjects:
-            etree.SubElement(objectsE, 'Object', Type=object.type).text = object.name
         self.xmlTree = etree.ElementTree(packageTree)

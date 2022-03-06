@@ -16,6 +16,7 @@ class TextConfig(XmlFile):
         super().__init__(filePath)
         self.defaultLanguage = ''
         self.fallbackLanguage = ''
+        
         self.targetLanguages = set()
         self.tmxFiles = set()
 
@@ -85,34 +86,25 @@ class TextConfig(XmlFile):
 
     def createXmlTree(self) -> None:
         """Create xml tree with basic language configuration for .textConfig file"""
+        # Get all tmx file of mappview directory
+        self.getTmxFiles(MAPPVIEW_PATH)
+        # Get language configuration from config file
+        self.getLangConfig('Project.language')
         # Create configuration tree of file
         xmlTree = (
             E.Configuration(
                 E.Element(
                     E.Group(
-                        E.Group(ID='TargetLanguages'),
+                        E.Property(ID='UserDefaultLanguage', Value=self.defaultLanguage),
+                        E.Property(ID='UserFallbackLanguage', Value=self.fallbackLanguage),
+                        E.Group(*[E.Property(ID='TargetLanguage[' + i + ']', Value=targetLanguage) for i, targetLanguage in enumerate(self.targetLanguage)],
+                                ID='TargetLanguages'),
                         ID='Languages'),
-                    E.Group(ID='TargetFiles'),
+                    E.Group(*[E.Property(ID='TargetFile[' + i + ']', Value=tmxFile) for i, tmxFile in enumerate(self.tmxFiles)],
+                            ID='TargetFiles'),
                     ID='TextConfig', Type='TextConfig')))
         xmlTree.addprevious(AS_ELEMENT)
 
-        languagesE = xmlTree.find('.//Group[@ID="Languages"]')
-        targetLanguagesE = xmlTree.find('.//.//Group[@ID="TargetLanguages"]')
-        targetFilesE = xmlTree.find('.//Group[@ID="TargetFiles"]')
-        # Add langauge properties to main configuration tree
-        self.getLangConfig('Project.language')
-        languagesE.append(etree.Element('Property', ID='UserDefaultLanguage', Value=self.defaultLanguage))
-        languagesE.append(etree.Element('Property', ID='UserFallbackLanguage', Value=self.fallbackLanguage))
-        i = 1
-        for targetLanguage in self.targetLanguages:
-            targetLanguagesE.append(etree.Element('Property', ID='TargetLanguage[' + str(i) + ']', Value=targetLanguage))
-            i = i + 1
-        # Add .tmx files to main configuration tree
-        self.getTmxFiles(MAPPVIEW_PATH)
-        i = 1
-        for tmxFile in self.tmxFiles:
-            targetFilesE.append(etree.Element('Property', ID='TargetFile[' + str(i) + ']', Value=tmxFile))
-            i = i + 1
         self.xmlTree = etree.ElementTree(xmlTree)
 
     def textConfigWatcher(self, printChanges: bool = False) -> None:

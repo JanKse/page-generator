@@ -7,6 +7,28 @@
 		</settings>
 	</script>
 	<pages>
+	<page id="TestPage" layoutId="MainLayout" visuId="visualization">
+			<content id="GlobalMenuContent" areaId="GlobalMenuArea">
+				<dataBinding id="GlobalMenuContent_binding"/>
+				<eventBinding id="GlobalMenuContent_eventbinding"/>
+				<tmxFile id="GlobalMenuContent_tmxFile"/>
+			</content>
+			<content id="GlobalFooterContent" areaId="GlobalFooterArea">
+				<dataBinding id="GlobalFooterContent_binding"/>
+				<eventBinding id="GlobalFooterContent_eventbinding"/>
+				<tmxFile id="GlobalFooterContent_tmxFile"/>
+			</content>
+			<content id="GlobalHeaderContent" areaId="GlobalHeaderArea">
+				<dataBinding id="GlobalHeaderContent_binding"/>
+				<eventBinding id="GlobalHeaderContent_eventbinding"/>
+				<tmxFile id="GlobalHeaderContent_tmxFile"/>
+			</content>
+			<content id="TestContent" areaId="MainArea">
+				<dataBinding id="TestPageEntryContent_binding"/>
+				<eventBinding id="TestPageEntryContent_eventbinding"/>
+				<tmxFile id="TestPageEntryContent_tmxFile"/>
+			</content>
+		</page>
 		<page id="EntryPage" layoutId="MainLayout" visuId="visualization">
 			<content id="GlobalMenuContent" areaId="GlobalMenuArea">
 				<dataBinding id="GlobalMenuContent_binding"/>
