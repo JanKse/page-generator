@@ -1,7 +1,8 @@
-from constants import CONTENT_SUFFIX, DATA_BINDING_SUFFIX, EVENT_BINDING_SUFFIX, GLOBAL_CONTENT_PREFFIX, MAPPVIEW_PATH, PAGE_SUFFIX, PROJECT_ROOT_PATH
+from constants import CONTENT_SUFFIX, DATA_BINDING_SUFFIX, EVENT_BINDING_SUFFIX, GLOBAL_CONTENT_PREFFIX, MAPPVIEW_PATH, PAGE_SUFFIX, PROJECT_ROOT_PATH, TEXT_FILE_SUFFIX
 from pageSystem.dataBinding import DataBinding
 from pageSystem.eventBinding import EventBinding
 from pageSystem.page import Page
+from textSystem.tmxFile import TmxFile
 from xmlFile import XmlFile
 from pageSystem.content import Content
 
@@ -57,6 +58,8 @@ class ConfigFile(XmlFile):
                 confDataBindingId = confDataBinding.get('id')
                 confEventBinding = confContent.find('eventBinding')
                 confEventBindingId = confEventBinding.get('id')
+                confTmxFile = confContent.find('tmxFile')
+                confTmxFileId = confTmxFile.get('id')
                 # set dataBinding
                 if confDataBindingId.startswith(GLOBAL_CONTENT_PREFFIX):
                     content.dataBinding = DataBinding(PROJECT_ROOT_PATH + '\\Physical\\Config1\\X20CP1586\\mappView\\' + confPageVisuId + '\\GlobalBinding\\' + confContentId + '\\' + confDataBindingId + DATA_BINDING_SUFFIX)
@@ -68,5 +71,11 @@ class ConfigFile(XmlFile):
                 else:
                     content.eventBinding = EventBinding(PROJECT_ROOT_PATH + '\\Physical\\Config1\\X20CP1586\\mappView\\' + confPageVisuId + '\\' + confPageId + '\\' + confContentId + '\\' + confEventBindingId + EVENT_BINDING_SUFFIX)
                 
+                # set tmx file
+                if confTmxFileId.startswith(GLOBAL_CONTENT_PREFFIX):
+                    content.tmxFile = TmxFile(MAPPVIEW_PATH + '\\' + confPageVisuId + '\\Resources\\Texts\\GlobalTexts\\' + confTmxFileId + TEXT_FILE_SUFFIX)
+                else:
+                    content.tmxFile = TmxFile(MAPPVIEW_PATH + '\\' + confPageVisuId + '\\Resources\\Texts\\' + confPageId + '\\' + confTmxFileId + TEXT_FILE_SUFFIX)
+
                 self.contentList.append(content)
             self.pageList.append(page)

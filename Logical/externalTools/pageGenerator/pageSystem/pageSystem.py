@@ -54,6 +54,17 @@ class PageSystem():
             if not content.eventBinding.filePath.is_file():
                 content.eventBinding.saveFile()
 
+    def createTmxFiles(self) -> None:
+        """Create event binding file for each content"""
+        for content in self.contentList:
+            contentTextDir = Path(content.tmxFile.dirName)
+            print(content.tmxFile.filePath)
+            if not contentTextDir.is_dir():
+                contentTextDir.mkdir(parents=True)
+            content.tmxFile.createXmlTree()
+            if not content.tmxFile.filePath.is_file():
+                content.tmxFile.saveFile()
+
     # TODO: get vis file method
 
     def visFileWatcher(self, filePath: str) -> None:

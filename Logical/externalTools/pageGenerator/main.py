@@ -5,10 +5,7 @@ from textSystem.textConfig import TextConfig
 from configFile.configFile import ConfigFile
 
 
-
 def main():
-    
-
     configFile = ConfigFile('config\\config.xml')
     configFile.loadXmlFile()
     configFile.objectify()
@@ -18,6 +15,7 @@ def main():
     pageSystem.createContents()
     pageSystem.createDataBindings()
     pageSystem.createEventBindings()
+    pageSystem.createTmxFiles()
     pageSystem.visFileWatcher(PROJECT_ROOT_PATH + '\\Physical\\Config1\\X20CP1586\\mappView\\visualization\\visualization.vis')
 
     textConfiFile = TextConfig('..\\..\\..\\Physical\\Config1\\X20CP1586\\TextSystem\\TC.textconfig')

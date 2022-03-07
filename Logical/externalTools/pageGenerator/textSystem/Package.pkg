@@ -6,5 +6,6 @@
     <Object Type="File">projectLanguages.py</Object>
     <Object Type="File">textConfig.py</Object>
     <Object Type="Package">__pycache__</Object>
+    <Object Type="File">tmxFile.py</Object>
   </Objects>
 </Package>

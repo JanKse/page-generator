@@ -1,6 +1,7 @@
 from lxml import etree
 from pageSystem.dataBinding import DataBinding
 from pageSystem.eventBinding import EventBinding
+from textSystem.tmxFile import TmxFile
 from xmlFile import XmlFile
 from lxml.builder import ElementMaker
 
@@ -11,6 +12,7 @@ class Content(XmlFile):
     width: int
     dataBinding: DataBinding
     eventBinding: EventBinding
+    tmxFile: TmxFile
 
     def __init__(self, filePath: str) -> None:
         super().__init__(filePath)
@@ -19,6 +21,7 @@ class Content(XmlFile):
         self.width = 0
         self.dataBinding = None
         self.eventBinding = None
+        self.tmxFile = None
 
     def createXmlTree(self) -> None:
         """Create xml tree of .content file"""

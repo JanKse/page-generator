@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<tmx version="1.4">
+  <header creationtool="B&amp;R Automation Studio" creationtoolversion="4.2" datatype="unknown" segtype="sentence" adminlang="en-US" srclang="en" o-tmf="TMX">
+    <note>Change the empty value of the following prop-element to the namespace where this text module should be located within the logical structure of your texts (e.g.: MyTexts/Alarms)</note>
+    <prop type="x-BR-TS:Namespace">IAT/SettingPage/SettingPageBreadcrumbsTexts</prop>
+  </header>
+  <body/>
+</tmx>
