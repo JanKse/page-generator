@@ -18,5 +18,6 @@
     <Object Type="Package">config</Object>
     <Object Type="Package">pageSystem</Object>
     <Object Type="Package">XMLSchemas</Object>
+    <Object Type="Package">GUI</Object>
   </Objects>
 </Package>

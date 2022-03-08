@@ -58,7 +58,6 @@ class PageSystem():
         """Create event binding file for each content"""
         for content in self.contentList:
             contentTextDir = Path(content.tmxFile.dirName)
-            print(content.tmxFile.filePath)
             if not contentTextDir.is_dir():
                 contentTextDir.mkdir(parents=True)
             content.tmxFile.createXmlTree()

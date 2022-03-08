@@ -22,4 +22,3 @@ class TmxFile(XmlFile):
             E.body(), version=TMX_VERSION))
 
         self.xmlTree = etree.ElementTree(tmxFileTree)
-        print(etree.tostring(tmxFileTree, pretty_print=True))

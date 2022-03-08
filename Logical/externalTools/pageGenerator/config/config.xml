@@ -1,82 +1,83 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version='1.0' encoding='UTF-8'?>
 <configuration>
-	<script>
-		<settings>
-			<packageWatcher allow="True"/>
-			<textConfigWatcher allow="True"/>
-		</settings>
-	</script>
-	<pages>
-	<page id="TestPage" layoutId="MainLayout" visuId="visualization">
-			<content id="GlobalMenuContent" areaId="GlobalMenuArea">
-				<dataBinding id="GlobalMenuContent_binding"/>
-				<eventBinding id="GlobalMenuContent_eventbinding"/>
-				<tmxFile id="GlobalMenuContentTexts"/>
-			</content>
-			<content id="GlobalFooterContent" areaId="GlobalFooterArea">
-				<dataBinding id="GlobalFooterContent_binding"/>
-				<eventBinding id="GlobalFooterContent_eventbinding"/>
-				<tmxFile id="GlobalFooterContentTexts"/>
-			</content>
-			<content id="GlobalHeaderContent" areaId="GlobalHeaderArea">
-				<dataBinding id="GlobalHeaderContent_binding"/>
-				<eventBinding id="GlobalHeaderContent_eventbinding"/>
-				<tmxFile id="GlobalHeaderContentTexts"/>
-			</content>
-			<content id="TestContent" areaId="MainArea">
-				<dataBinding id="TestPageEntryContent_binding"/>
-				<eventBinding id="TestPageEntryContent_eventbinding"/>
-				<tmxFile id="TestPageEntryContentTexts"/>
-			</content>
-		</page>
-		<page id="EntryPage" layoutId="MainLayout" visuId="visualization">
-			<content id="GlobalMenuContent" areaId="GlobalMenuArea">
-				<dataBinding id="GlobalMenuContent_binding"/>
-				<eventBinding id="GlobalMenuContent_eventbinding"/>
-				<tmxFile id="GlobalMenuContentTexts"/>
-			</content>
-			<content id="GlobalFooterContent" areaId="GlobalFooterArea">
-				<dataBinding id="GlobalFooterContent_binding"/>
-				<eventBinding id="GlobalFooterContent_eventbinding"/>
-				<tmxFile id="GlobalFooterContentTexts"/>
-			</content>
-			<content id="GlobalHeaderContent" areaId="GlobalHeaderArea">
-				<dataBinding id="GlobalHeaderContent_binding"/>
-				<eventBinding id="GlobalHeaderContent_eventbinding"/>
-				<tmxFile id="GlobalHeaderContentTexts"/>
-			</content>
-			<content id="EntryContent" areaId="MainArea">
-				<dataBinding id="EntryPageEntryContent_binding"/>
-				<eventBinding id="EntryPageEntryContent_eventbinding"/>
-				<tmxFile id="EntryPageEntryContentTexts"/>
-			</content>
-		</page>
-		<page id="SettingPage" layoutId="BreadcrumbsLayout" visuId="visualization">
-			<content id="GlobalMenuContent" areaId="GlobalMenuArea">
-				<dataBinding id="GlobalMenuContent_binding"/>
-				<eventBinding id="GlobalMenuContent_eventbinding"/>
-				<tmxFile id="GlobalMenuContentTexts"/>
-			</content>
-			<content id="GlobalFooterContent" areaId="GlobalFooterArea">
-				<dataBinding id="GlobalFooterContent_binding"/>
-				<eventBinding id="GlobalFooterContent_eventbinding"/>
-				<tmxFile id="GlobalFooterContentTexts"/>
-			</content>
-			<content id="GlobalHeaderContent" areaId="GlobalHeaderArea">
-				<dataBinding id="GlobalHeaderContent_binding"/>
-				<eventBinding id="GlobalHeaderContent_eventbinding"/>
-				<tmxFile id="GlobalHeaderContentTexts"/>
-			</content>
-			<content id="SettingPageBreadcrumbs" areaId="BreadcrumbsArea">
-				<dataBinding id="SettingPageBreadcrumbs_binding"/>
-				<eventBinding id="SettingPageBreadcrumbs_eventbinding"/>
-				<tmxFile id="SettingPageBreadcrumbsTexts"/>
-			</content>
-			<content id="SettingPageGeneralContent" areaId="MainArea">
-				<dataBinding id="SettingPageGeneralContent_binding"/>
-				<eventBinding id="SettingPageGeneralContent_eventbinding"/>
-				<tmxFile id="SettingPageGeneralContentTexts"/>
-			</content>
-		</page>	
-	</pages>
+  <script>
+    <settings>
+      <packageWatcher allow="True"/>
+      <textConfigWatcher allow="True"/>
+      <configPath path="C:/Projects/personal/page-generator/Physical/Config1/X20CP1586"/>
+    </settings>
+  </script>
+  <pages>
+    <page id="TestPage" layoutId="MainLayout" visuId="visualization">
+      <content id="GlobalMenuContent" areaId="GlobalMenuArea">
+        <dataBinding id="GlobalMenuContent_binding"/>
+        <eventBinding id="GlobalMenuContent_eventbinding"/>
+        <tmxFile id="GlobalMenuContentTexts"/>
+      </content>
+      <content id="GlobalFooterContent" areaId="GlobalFooterArea">
+        <dataBinding id="GlobalFooterContent_binding"/>
+        <eventBinding id="GlobalFooterContent_eventbinding"/>
+        <tmxFile id="GlobalFooterContentTexts"/>
+      </content>
+      <content id="GlobalHeaderContent" areaId="GlobalHeaderArea">
+        <dataBinding id="GlobalHeaderContent_binding"/>
+        <eventBinding id="GlobalHeaderContent_eventbinding"/>
+        <tmxFile id="GlobalHeaderContentTexts"/>
+      </content>
+      <content id="TestContent" areaId="MainArea">
+        <dataBinding id="TestPageEntryContent_binding"/>
+        <eventBinding id="TestPageEntryContent_eventbinding"/>
+        <tmxFile id="TestPageEntryContentTexts"/>
+      </content>
+    </page>
+    <page id="EntryPage" layoutId="MainLayout" visuId="visualization">
+      <content id="GlobalMenuContent" areaId="GlobalMenuArea">
+        <dataBinding id="GlobalMenuContent_binding"/>
+        <eventBinding id="GlobalMenuContent_eventbinding"/>
+        <tmxFile id="GlobalMenuContentTexts"/>
+      </content>
+      <content id="GlobalFooterContent" areaId="GlobalFooterArea">
+        <dataBinding id="GlobalFooterContent_binding"/>
+        <eventBinding id="GlobalFooterContent_eventbinding"/>
+        <tmxFile id="GlobalFooterContentTexts"/>
+      </content>
+      <content id="GlobalHeaderContent" areaId="GlobalHeaderArea">
+        <dataBinding id="GlobalHeaderContent_binding"/>
+        <eventBinding id="GlobalHeaderContent_eventbinding"/>
+        <tmxFile id="GlobalHeaderContentTexts"/>
+      </content>
+      <content id="EntryContent" areaId="MainArea">
+        <dataBinding id="EntryPageEntryContent_binding"/>
+        <eventBinding id="EntryPageEntryContent_eventbinding"/>
+        <tmxFile id="EntryPageEntryContentTexts"/>
+      </content>
+    </page>
+    <page id="SettingPage" layoutId="BreadcrumbsLayout" visuId="visualization">
+      <content id="GlobalMenuContent" areaId="GlobalMenuArea">
+        <dataBinding id="GlobalMenuContent_binding"/>
+        <eventBinding id="GlobalMenuContent_eventbinding"/>
+        <tmxFile id="GlobalMenuContentTexts"/>
+      </content>
+      <content id="GlobalFooterContent" areaId="GlobalFooterArea">
+        <dataBinding id="GlobalFooterContent_binding"/>
+        <eventBinding id="GlobalFooterContent_eventbinding"/>
+        <tmxFile id="GlobalFooterContentTexts"/>
+      </content>
+      <content id="GlobalHeaderContent" areaId="GlobalHeaderArea">
+        <dataBinding id="GlobalHeaderContent_binding"/>
+        <eventBinding id="GlobalHeaderContent_eventbinding"/>
+        <tmxFile id="GlobalHeaderContentTexts"/>
+      </content>
+      <content id="SettingPageBreadcrumbs" areaId="BreadcrumbsArea">
+        <dataBinding id="SettingPageBreadcrumbs_binding"/>
+        <eventBinding id="SettingPageBreadcrumbs_eventbinding"/>
+        <tmxFile id="SettingPageBreadcrumbsTexts"/>
+      </content>
+      <content id="SettingPageGeneralContent" areaId="MainArea">
+        <dataBinding id="SettingPageGeneralContent_binding"/>
+        <eventBinding id="SettingPageGeneralContent_eventbinding"/>
+        <tmxFile id="SettingPageGeneralContentTexts"/>
+      </content>
+    </page>
+  </pages>
 </configuration>
