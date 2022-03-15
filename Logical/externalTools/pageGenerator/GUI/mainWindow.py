@@ -1,0 +1,189 @@
+from PySide6.QtWidgets import QMainWindow, QWidget, QVBoxLayout, QCheckBox, QGroupBox, QFileDialog, QPushButton, QLineEdit, QHBoxLayout, QLabel, QListView
+import PySide6.QtCore as QtCore
+from GUI.configModel import ConfigModel, Item
+from GUI.pageDialog import PageDialog
+from GUI.pageListViewItemDelagate import PageListViewItemDelagate
+from configFile.configFile import ConfigFile
+from constants import PAGE_ROLE, PAGE_TYPE, TYPE_ROLE
+
+
+class MainWindow(QMainWindow):
+    configFile: ConfigFile
+
+    def __init__(self) -> None:
+        super(MainWindow, self).__init__()
+        self.configFile = None
+        self.model = ConfigModel()
+
+        self.setWindowTitle('Mappview page genarator')
+        self.initUi()
+
+        widget = QWidget()
+        widget.setLayout(self.mainVLayout)
+        self.setCentralWidget(widget)
+
+    def initUi(self):
+
+        self.mainVLayout = QVBoxLayout()
+        self.settingsVLayout = QVBoxLayout()
+        self.confDirManagerVLayout = QVBoxLayout()
+        self.confDirManagerHLayout = QHBoxLayout()
+
+        self.configFileName = QLabel('Configuration file name: ')
+
+        self.configFileName.setStyleSheet("""
+                            font-weight: bold;
+                            margin: 10px 0px 5px 0px; """)
+
+        settingsGroupBox = QGroupBox('Script settings')
+        self.allowWatchers()
+        self.confDirManager()
+        self.fileButtonGroup()
+        self.pageButtonGroup()
+        self.confDirManagerVLayout.addLayout(self.confDirManagerHLayout)
+        self.settingsVLayout.addLayout(self.confDirManagerVLayout)
+        settingsGroupBox.setLayout(self.settingsVLayout)
+
+        self.pageListView = QListView()
+        self.pageListView.setItemDelegate(PageListViewItemDelagate(self))
+
+        self.mainVLayout.addWidget(self.configFileName)
+        self.mainVLayout.addWidget(settingsGroupBox)
+        self.mainVLayout.addWidget(self.pageListView)
+        self.mainVLayout.addLayout(self.pageButtonHLayout)
+        self.mainVLayout.addLayout(self.buttonGroupHLayout)
+
+    def allowWatchers(self) -> None:
+        self.allowPkgWatcherCheckBox = QCheckBox('Allow package watcher')
+        self.allowTextConfifWatcherCheckBox = QCheckBox('Allow text config watcher')
+
+        self.allowPkgWatcherCheckBox.toggled.connect(self.allowPkgWatcherCheckBoxToggled)
+        self.allowTextConfifWatcherCheckBox.toggled.connect(self.allowTextConfigWatcherCheckBoxToggled)
+
+        self.settingsVLayout.addWidget(self.allowPkgWatcherCheckBox)
+        self.settingsVLayout.addWidget(self.allowTextConfifWatcherCheckBox)
+
+    def allowPkgWatcherCheckBoxToggled(self):
+        self.model.allowPkgWatcher = self.allowPkgWatcherCheckBox.isChecked()
+
+    def allowTextConfigWatcherCheckBoxToggled(self):
+        self.model.allowTextConfifWatcher = self.allowTextConfifWatcherCheckBox.isChecked()
+
+    def confDirManager(self):
+        confDirManagerLabel = QLabel('Choose project confifuration')
+        confDirManagerLabel.setAlignment(QtCore.Qt.AlignLeft | QtCore.Qt.AlignBottom)
+        confDirManagerLabel.setStyleSheet("""
+                            font-weight: bold;
+                            margin: 10px 0px 5px 0px; """)
+
+        browseButton = QPushButton('Browse')
+        browseButton.clicked.connect(self.openDirDialog)
+
+        self.configDirOutput = QLineEdit('Project configuration')
+        self.configDirOutput.setReadOnly(True)
+        self.configDirOutput.setMinimumWidth(500)
+
+        self.confDirManagerVLayout.addWidget(confDirManagerLabel)
+        self.confDirManagerHLayout.addWidget(browseButton)
+        self.confDirManagerHLayout.addWidget(self.configDirOutput)
+
+    def pageButtonGroup(self):
+        self.pageButtonHLayout = QHBoxLayout()
+        self.pageButtonHLayout.setContentsMargins(0, 10, 0, 20)
+        newPageButton = QPushButton('New page')
+        deletePageButton = QPushButton('Delete page')
+
+        newPageButton.clicked.connect(self.createPage)
+        deletePageButton.clicked.connect(self.deletePage)
+
+        newPageButton.setProperty('class', 'success')
+        deletePageButton.setProperty('class', 'danger')
+        self.pageButtonHLayout.addWidget(newPageButton)
+        self.pageButtonHLayout.addWidget(deletePageButton)
+
+    def fileButtonGroup(self):
+        self.buttonGroupHLayout = QHBoxLayout()
+        saveButton = QPushButton('Save config file')
+        loadButton = QPushButton('Load config file')
+        saveAsNewButton = QPushButton('Save as new file')
+
+        saveButton.setProperty('class', 'success')
+        saveAsNewButton.setProperty('class', 'success')
+
+        loadButton.clicked.connect(self.loadConfigDialog)
+        saveButton.clicked.connect(self.saveConfig)
+        saveAsNewButton.clicked.connect(self.saveAsNewConfig)
+
+        self.buttonGroupHLayout.addWidget(loadButton)
+        self.buttonGroupHLayout.addWidget(saveButton)
+        self.buttonGroupHLayout.addWidget(saveAsNewButton)
+
+    def __loadConfig(self, configFilePath: str):
+        if configFilePath:
+            # Load script settings/configuration from xml file
+            configFile = ConfigFile(configFilePath)
+            configFile.loadXmlFile()
+            configFile.objectify()
+
+            self.model.allowPkgWatcher = configFile.allowPackageWatcher
+            self.model.allowTextConfifWatcher = configFile.allowTextConfigWatcher
+            self.model.projectConfigPath = configFile.configPath
+            self.model.configFileName = configFile.fileName
+
+            self.allowPkgWatcherCheckBox.setChecked(self.model.allowPkgWatcher)
+            self.allowTextConfifWatcherCheckBox.setChecked(self.model.allowTextConfifWatcher)
+            self.configDirOutput.setText(self.model.projectConfigPath)
+            self.configFileName.setText('Configuration file name: ' + self.model.configFileName)
+
+            for page in configFile.pageList:
+                pageItem = Item()
+                pageItem.setData(page, PAGE_ROLE)
+                pageItem.setData(PAGE_TYPE, TYPE_ROLE)
+                pageItem.setData(page.id)
+                self.model.pages.appendRow(pageItem)
+            self.pageListView.setModel(self.model.pages)
+
+    def deletePage(self):
+        selectedPage = self.pageListView.currentIndex()
+        self.model.pages.removeRow(selectedPage.row())
+        self.model.pages.layoutChanged.emit()
+        self.pageListView.clearSelection()
+
+    def createPage(self):
+        self.newPageDialog = PageDialog()
+        self.newPageDialog.exec()
+
+        if self.newPageDialog.result() == self.newPageDialog.Rejected:
+            return
+
+        pageItem = Item()
+        pageItem.setData(self.newPageDialog.page, PAGE_ROLE)
+        pageItem.setData(self.newPageDialog.page.id)
+        self.model.pages.appendRow(pageItem)
+        self.model.pages.layoutChanged.emit()
+        self.pageListView.setModel(self.model.pages)
+
+    def loadConfigDialog(self):
+        configFile, _ = QFileDialog.getOpenFileName(self, 'Choose configuration file', 'config', 'XML files (*.xml)')
+        self.__loadConfig(configFile)
+
+    def openDirDialog(self):
+        configDir = QFileDialog.getExistingDirectory(self, 'Choose your project confifuration', '..\\..\\..\\Physical')
+        self.model.configFileName = configDir
+        self.configDirOutput.setText(self.model.configFileName)
+
+    def saveConfig(self):
+        self.configFile.updateConfig()
+        self.configFile.saveFile()
+
+    def saveAsNewConfig(self):
+        configFile, _ = QFileDialog.getSaveFileName(self, 'Create new configuration file', 'config', 'XML files (*.xml)')
+        self.configFile = ConfigFile(configFile)
+        self.configFile.allowPackageWatcher = self.model.allowPkgWatcher
+        self.configFile.allowTextConfigWatcher = self.model.allowTextConfifWatcher
+        self.configFile.configPath = self.model.configFileName
+
+        self.configFile.createXmlTree()
+        self.configFile.saveFile()
+        self.__loadConfig(self.configFile.filePath)
+        

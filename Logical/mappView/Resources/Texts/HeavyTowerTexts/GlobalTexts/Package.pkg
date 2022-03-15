@@ -6,6 +6,5 @@
     <Object Type="File">FooterContentTexts.tmx</Object>
     <Object Type="File">LoginSystemText.tmx</Object>
     <Object Type="Package">TopStatusBarTexts</Object>
-    <Object Type="File">ControlTexts.tmx</Object>
   </Objects>
 </Package>

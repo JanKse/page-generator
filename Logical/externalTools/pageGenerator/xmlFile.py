@@ -10,7 +10,7 @@ class XmlFile():
 
     def __init__(self, filePath: str) -> None:
         self.filePath = Path(filePath)
-        self.fileName = self.filePath.name
+        self.fileName = self.filePath.stem
         self.dirName = Path(self.filePath.parent)
         self.xmlTree = None
 

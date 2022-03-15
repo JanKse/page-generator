@@ -2,6 +2,7 @@
 <?AutomationStudio FileVersion="4.9"?>
 <Package xmlns="http://br-automation.co.at/AS/Package" SubType="PagePackage" PackageType="PagePackage">
   <Objects>
-    <Object Type="File" Description="Page description">Page.page</Object>
+    <Object Type="File">TestContent.content</Object>
+    <Object Type="File">TestPage.page</Object>
   </Objects>
 </Package>

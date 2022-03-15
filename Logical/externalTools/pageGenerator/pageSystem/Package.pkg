@@ -8,5 +8,8 @@
     <Object Type="File">layoutArea.py</Object>
     <Object Type="File">layout.py</Object>
     <Object Type="File">content.py</Object>
+    <Object Type="File">dataBinding.py</Object>
+    <Object Type="File">eventBinding.py</Object>
+    <Object Type="File">visFile.py</Object>
   </Objects>
 </Package>

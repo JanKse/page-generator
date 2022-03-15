@@ -1,0 +1,69 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<visdef:Visualization xmlns:visdef="http://www.br-automation.com/iat2015/visualizationDefinition/v2" id="visualization">
+  <!--<StartPage pageRefId="" />-->
+  <Pages>
+    <Page refId="EntryPage"/>
+    <Page refId="SettingPage"/>
+    <Page refId="TestPage"/>
+  </Pages>
+  <Navigations>
+    <!--<Navigation refId="" />-->
+  </Navigations>
+  <BindingsSets>
+    <!--<BindingsSet refId="" />-->
+    <BindingsSet refId="EntryPageEntryContent_binding"/>
+    <BindingsSet refId="GlobalFooterContent_binding"/>
+    <BindingsSet refId="GlobalHeaderContent_binding"/>
+    <BindingsSet refId="GlobalMenuContent_binding"/>
+    <BindingsSet refId="SettingPageBreadcrumbs_binding"/>
+    <BindingsSet refId="SettingPageGeneralContent_binding"/>
+    <BindingsSet refId="TestPageEntryContent_binding"/>
+  </BindingsSets>
+  <EventBindingsSets>
+    <!--<EventBindingsSet refId="" />-->
+    <EventBindingsSet refId="EntryPageEntryContent_eventbinding"/>
+    <EventBindingsSet refId="GlobalFooterContent_eventbinding"/>
+    <EventBindingsSet refId="GlobalHeaderContent_eventbinding"/>
+    <EventBindingsSet refId="GlobalMenuContent_eventbinding"/>
+    <EventBindingsSet refId="SettingPageBreadcrumbs_eventbinding"/>
+    <EventBindingsSet refId="SettingPageGeneralContent_eventbinding"/>
+    <EventBindingsSet refId="TestPageEntryContent_eventbinding"/>
+  </EventBindingsSets>
+  <Dialogs>
+    <!--<Dialog refId="" />-->
+  </Dialogs>
+  <Contents>
+    <!--<Content refId="" />-->
+    <Content refId="GlobalFooterContent"/>
+    <Content refId="GlobalHeaderContent"/>
+    <Content refId="GlobalMenuContent"/>
+    <Content refId="EntryContent"/>
+    <Content refId="SettingPageBreadcrumbs"/>
+    <Content refId="SettingPageGeneralContent"/>
+    <Content refId="TestContent"/>
+  </Contents>
+  <SnippetsSets>
+    <!--<SnippetsSet refId=""/>-->
+  </SnippetsSets>
+  <ExpressionsSets>
+    <!--<ExpressionsSet refId=""/>-->
+  </ExpressionsSets>
+  <VariablesSets>
+    <!--<VariablesSet refId="" />-->
+  </VariablesSets>
+  <!--<StartTheme themeRefId="" />
+	<Themes>
+		<Theme refId=""/>
+	</Themes>-->
+  <Configurations>
+    <Configuration key="activityCount" value="false"/>
+    <Gestures>
+      <!--<SystemGesture1 touchPoints="2" />
+		<SystemGesture2 touchPoints="2" />
+		<SystemGesture3 touchPoints="2" />-->
+    </Gestures>
+    <VirtualKeyboards>
+      <!--<InputProcessing onKeyDown="true" />-->
+    </VirtualKeyboards>
+  </Configurations>
+</visdef:Visualization>

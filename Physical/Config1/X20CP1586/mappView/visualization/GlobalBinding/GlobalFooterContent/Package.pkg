@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<?AutomationStudio FileVersion="4.9"?>
+<Package xmlns="http://br-automation.co.at/AS/Package">
+  <Objects>
+    <Object Type="File">GlobalFooterContent_binding.binding</Object>
+    <Object Type="File">GlobalFooterContent_eventbinding.eventbinding</Object>
+  </Objects>
+</Package>
