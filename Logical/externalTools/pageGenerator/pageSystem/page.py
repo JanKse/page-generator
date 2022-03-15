@@ -1,6 +1,7 @@
 from constants import LAYOUT_SUFFIX, MAPPVIEW_PATH
 from lxml.builder import E, ElementMaker
 from lxml import etree
+from pageSystem.content import Content
 from xmlFile import XmlFile
 from pageSystem.layout import Layout
 from pathlib import Path
@@ -11,9 +12,9 @@ class Page(XmlFile):
     layoutId: str
     visuId: str
     layout: Layout
-    contentDict: dict[str, str]
+    contentDict: dict[str, Content]
 
-    def __init__(self, filePath: str, id: str, layoutId: str, visuId: str) -> None:
+    def __init__(self, filePath: str = None, id: str = None, layoutId: str = None, visuId: str = None) -> None:
         super().__init__(filePath)
         self.id = id
         self.layoutId = layoutId
@@ -47,7 +48,7 @@ class Page(XmlFile):
                             nsmap={'pdef': 'http://www.br-automation.com/iat2015/pageDefinition/v2'})
         pageTree = (pdef.Page(
             E.Assignments(
-                *[E.Assignment(type='Content', areaRefId=areaId, baseContentRefId=contentId) for areaId, contentId in self.contentDict.items()
+                *[E.Assignment(type='Content', areaRefId=areaId, baseContentRefId=content.id) for areaId, content in self.contentDict.items()
                     if len(self.contentDict) <= len(self.layout.areaList)]
             ), layoutRefId=self.layoutId, id=self.id))
         self.xmlTree = etree.ElementTree(pageTree)

@@ -1,9 +1,10 @@
-from PySide6.QtWidgets import QMainWindow, QWidget, QVBoxLayout, QCheckBox, QGroupBox, QFileDialog, QPushButton, QLineEdit, QHBoxLayout, QLabel
-from PySide6.QtGui import QStandardItem
+from PySide6.QtWidgets import QMainWindow, QWidget, QVBoxLayout, QCheckBox, QGroupBox, QFileDialog, QPushButton, QLineEdit, QHBoxLayout, QLabel, QListView
 import PySide6.QtCore as QtCore
-from lxml import etree
-from GUI.configModel import ConfigModel
+from GUI.configModel import ConfigModel, Item
+from GUI.pageDialog import PageDialog
+from GUI.pageListViewItemDelagate import PageListViewItemDelagate
 from configFile.configFile import ConfigFile
+from constants import PAGE_ROLE, PAGE_TYPE, TYPE_ROLE
 
 
 class MainWindow(QMainWindow):
@@ -25,7 +26,6 @@ class MainWindow(QMainWindow):
 
         self.mainVLayout = QVBoxLayout()
         self.settingsVLayout = QVBoxLayout()
-        self.buttonGroupHLayout = QHBoxLayout()
         self.confDirManagerVLayout = QVBoxLayout()
         self.confDirManagerHLayout = QHBoxLayout()
 
@@ -38,12 +38,19 @@ class MainWindow(QMainWindow):
         settingsGroupBox = QGroupBox('Script settings')
         self.allowWatchers()
         self.confDirManager()
-        self.buttonGroup()
+        self.fileButtonGroup()
+        self.pageButtonGroup()
         self.confDirManagerVLayout.addLayout(self.confDirManagerHLayout)
         self.settingsVLayout.addLayout(self.confDirManagerVLayout)
         settingsGroupBox.setLayout(self.settingsVLayout)
+
+        self.pageListView = QListView()
+        self.pageListView.setItemDelegate(PageListViewItemDelagate(self))
+
         self.mainVLayout.addWidget(self.configFileName)
         self.mainVLayout.addWidget(settingsGroupBox)
+        self.mainVLayout.addWidget(self.pageListView)
+        self.mainVLayout.addLayout(self.pageButtonHLayout)
         self.mainVLayout.addLayout(self.buttonGroupHLayout)
 
     def allowWatchers(self) -> None:
@@ -80,7 +87,22 @@ class MainWindow(QMainWindow):
         self.confDirManagerHLayout.addWidget(browseButton)
         self.confDirManagerHLayout.addWidget(self.configDirOutput)
 
-    def buttonGroup(self):
+    def pageButtonGroup(self):
+        self.pageButtonHLayout = QHBoxLayout()
+        self.pageButtonHLayout.setContentsMargins(0, 10, 0, 20)
+        newPageButton = QPushButton('New page')
+        deletePageButton = QPushButton('Delete page')
+
+        newPageButton.clicked.connect(self.createPage)
+        deletePageButton.clicked.connect(self.deletePage)
+
+        newPageButton.setProperty('class', 'success')
+        deletePageButton.setProperty('class', 'danger')
+        self.pageButtonHLayout.addWidget(newPageButton)
+        self.pageButtonHLayout.addWidget(deletePageButton)
+
+    def fileButtonGroup(self):
+        self.buttonGroupHLayout = QHBoxLayout()
         saveButton = QPushButton('Save config file')
         loadButton = QPushButton('Load config file')
         saveAsNewButton = QPushButton('Save as new file')
@@ -106,40 +128,62 @@ class MainWindow(QMainWindow):
             self.model.allowPkgWatcher = configFile.allowPackageWatcher
             self.model.allowTextConfifWatcher = configFile.allowTextConfigWatcher
             self.model.projectConfigPath = configFile.configPath
+            self.model.configFileName = configFile.fileName
+
+            self.allowPkgWatcherCheckBox.setChecked(self.model.allowPkgWatcher)
+            self.allowTextConfifWatcherCheckBox.setChecked(self.model.allowTextConfifWatcher)
+            self.configDirOutput.setText(self.model.projectConfigPath)
+            self.configFileName.setText('Configuration file name: ' + self.model.configFileName)
 
             for page in configFile.pageList:
-                pageItem = QStandardItem(page.fileName)
-                for contentAreaId in page.contentDict:
-                    contentItem = QStandardItem(page.contentDict[contentAreaId].id)
-                    contentItem.appendRow(QStandardItem(page.contentDict[contentAreaId].dataBinding.id))
-                    contentItem.appendRow(QStandardItem(page.contentDict[contentAreaId].eventBinding.id))
-                    contentItem.appendRow(QStandardItem(page.contentDict[contentAreaId].tmxFile.fileName))
-                    pageItem.appendRow(contentItem)
+                pageItem = Item()
+                pageItem.setData(page, PAGE_ROLE)
+                pageItem.setData(PAGE_TYPE, TYPE_ROLE)
+                pageItem.setData(page.id)
                 self.model.pages.appendRow(pageItem)
+            self.pageListView.setModel(self.model.pages)
+
+    def deletePage(self):
+        selectedPage = self.pageListView.currentIndex()
+        self.model.pages.removeRow(selectedPage.row())
+        self.model.pages.layoutChanged.emit()
+        self.pageListView.clearSelection()
+
+    def createPage(self):
+        self.newPageDialog = PageDialog()
+        self.newPageDialog.exec()
+
+        if self.newPageDialog.result() == self.newPageDialog.Rejected:
+            return
+
+        pageItem = Item()
+        pageItem.setData(self.newPageDialog.page, PAGE_ROLE)
+        pageItem.setData(self.newPageDialog.page.id)
+        self.model.pages.appendRow(pageItem)
+        self.model.pages.layoutChanged.emit()
+        self.pageListView.setModel(self.model.pages)
 
     def loadConfigDialog(self):
         configFile, _ = QFileDialog.getOpenFileName(self, 'Choose configuration file', 'config', 'XML files (*.xml)')
         self.__loadConfig(configFile)
 
     def openDirDialog(self):
-        self.configDir = QFileDialog.getExistingDirectory(self, 'Choose your project confifuration', '..\\..\\..\\Physical')
-        self.configDirOutput.setText(self.configDir)
-    
+        configDir = QFileDialog.getExistingDirectory(self, 'Choose your project confifuration', '..\\..\\..\\Physical')
+        self.model.configFileName = configDir
+        self.configDirOutput.setText(self.model.configFileName)
+
     def saveConfig(self):
         self.configFile.updateConfig()
         self.configFile.saveFile()
-    
+
     def saveAsNewConfig(self):
         configFile, _ = QFileDialog.getSaveFileName(self, 'Create new configuration file', 'config', 'XML files (*.xml)')
         self.configFile = ConfigFile(configFile)
-        self.configFile.allowPackageWatcher = self.allowPkgWatcherCheckBox.isChecked()
-        self.configFile.allowTextConfigWatcher = self.allowTextConfifWatcherCheckBox.isChecked()
-        self.configFile.configPath = self.configDir
+        self.configFile.allowPackageWatcher = self.model.allowPkgWatcher
+        self.configFile.allowTextConfigWatcher = self.model.allowTextConfifWatcher
+        self.configFile.configPath = self.model.configFileName
 
         self.configFile.createXmlTree()
         self.configFile.saveFile()
         self.__loadConfig(self.configFile.filePath)
-        print(self.configFile.fileName)
-       
-
-       
+        

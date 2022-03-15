@@ -1,6 +1,8 @@
 ''' Project constants '''
 from lxml import etree
 from textSystem.language import Language
+from PySide6.QtGui import QStandardItem
+import PySide6.QtCore as QtCore
 
 AS_ELEMENT = etree.ProcessingInstruction('AutomationStudio', 'FileVersion="4.9"')
 
@@ -33,3 +35,13 @@ PAGE_PACKAGE_TYPE = 'PagePackage'
 TMX_VERSION = '1.4'
 TMX_CREATION_TOOL_VERSION = '4.2'
 TMX_NOTE = 'Change the empty value of the following prop-element to the namespace where this text module should be located within the logical structure of your texts (e.g.: MyTexts/Alarms)'
+
+
+PAGE_TYPE = QStandardItem.UserType + 0
+CONTENT_TYPE = QStandardItem.UserType + 1
+CONTENT_AREA_TYPE = QStandardItem.UserType + 2
+PAGE_ROLE = QtCore.Qt.UserRole + 0
+CONTENT_AREA_ROLE = QtCore.Qt.UserRole + 2
+CONTENT_AREA_LIST_ROLE = QtCore.Qt.UserRole + 3
+CONTENT_ROLE = QtCore.Qt.UserRole + 1
+TYPE_ROLE = QtCore.Qt.UserRole + 1000
