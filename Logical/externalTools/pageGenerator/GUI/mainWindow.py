@@ -2,7 +2,7 @@ from PySide6.QtWidgets import QMainWindow, QWidget, QVBoxLayout, QCheckBox, QGro
 import PySide6.QtCore as QtCore
 from GUI.configModel import ConfigModel, Item
 from GUI.pageDialog import PageDialog
-from GUI.pageListViewItemDelagate import PageListViewItemDelagate
+from GUI.pageListItemDelagate import PageListViewItemDelagate
 from configFile.configFile import ConfigFile
 from constants import PAGE_ROLE, PAGE_TYPE, TYPE_ROLE
 
@@ -45,7 +45,7 @@ class MainWindow(QMainWindow):
         settingsGroupBox.setLayout(self.settingsVLayout)
 
         self.pageListView = QListView()
-        self.pageListView.setItemDelegate(PageListViewItemDelagate(self))
+        self.pageListView.setItemDelegate(PageListViewItemDelagate(parent=self))
 
         self.mainVLayout.addWidget(self.configFileName)
         self.mainVLayout.addWidget(settingsGroupBox)
@@ -134,6 +134,9 @@ class MainWindow(QMainWindow):
             self.allowTextConfifWatcherCheckBox.setChecked(self.model.allowTextConfifWatcher)
             self.configDirOutput.setText(self.model.projectConfigPath)
             self.configFileName.setText('Configuration file name: ' + self.model.configFileName)
+            
+            # Reset model
+            self.model.pages.clear()
 
             for page in configFile.pageList:
                 pageItem = Item()
@@ -150,7 +153,7 @@ class MainWindow(QMainWindow):
         self.pageListView.clearSelection()
 
     def createPage(self):
-        self.newPageDialog = PageDialog()
+        self.newPageDialog = PageDialog(parent=self)
         self.newPageDialog.exec()
 
         if self.newPageDialog.result() == self.newPageDialog.Rejected:

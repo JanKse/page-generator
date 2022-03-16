@@ -1,4 +1,6 @@
 from pathlib import Path
+from constants import LAYOUT_SUFFIX, MAPPVIEW_PATH, PACKAGE_SUFFIX, VISU_PACKAGE_TYPE
+from packageSystem.package import Package
 from pageSystem.page import Page
 from pageSystem.content import Content
 from pageSystem.visFile import VisFile
@@ -64,7 +66,31 @@ class PageSystem():
             if not content.tmxFile.filePath.is_file():
                 content.tmxFile.saveFile()
 
-    # TODO: get vis file method
+    @staticmethod
+    def getAllVis() -> list[str]:
+        visuNames = []
+        for dir in Path(MAPPVIEW_PATH).iterdir():
+            if dir.is_dir():
+                for file in dir.iterdir():
+                    if file.suffix != PACKAGE_SUFFIX:
+                        continue
+                    visPackage = Package(file)
+                    visPackage.loadXmlFile()
+                    pkgtype = visPackage.xmlTree.getroot().get('PackageType')
+                    if pkgtype != VISU_PACKAGE_TYPE:
+                        continue
+                    visuNames.append(file.parent.name)
+        return visuNames
+
+    @staticmethod
+    def getAllLayouts() -> list[str]:
+        try:
+            layoutFiles = Path(MAPPVIEW_PATH).rglob('*' + LAYOUT_SUFFIX)
+            layoutNames = [Path(layoutFile).stem for layoutFile in layoutFiles]
+            return layoutNames
+
+        except FileNotFoundError as err:
+            print(err)
 
     def visFileWatcher(self, filePath: str) -> None:
         """Whatching for changes in mappview config file"""

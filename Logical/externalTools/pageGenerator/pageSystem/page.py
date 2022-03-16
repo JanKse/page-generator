@@ -20,7 +20,7 @@ class Page(XmlFile):
         self.layoutId = layoutId
         self.visuId = visuId
         self.contentDict = {}
-        self.layout = self.__getLayoutById()
+        self.layout = self.getLayoutById()
 
     def createPageDir(self, printMsg: bool = False) -> None:
         """Create directory fo page"""
@@ -34,7 +34,7 @@ class Page(XmlFile):
         except FileExistsError as e:
             print(e)
 
-    def __getLayoutById(self) -> Layout:
+    def getLayoutById(self) -> Layout:
         """Get layout of page"""
         layotPath = MAPPVIEW_PATH + '\\' + self.visuId + '\\layouts\\' + self.layoutId + LAYOUT_SUFFIX
         layout = Layout(layotPath)

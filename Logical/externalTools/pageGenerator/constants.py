@@ -22,7 +22,7 @@ CONTENT_SUFFIX = '.content'
 LAYOUT_SUFFIX = '.layout'
 DATA_BINDING_SUFFIX = '.binding'
 EVENT_BINDING_SUFFIX = '.eventbinding'
-
+LAYOUT_SUFFIX = '.layout'
 GLOBAL_CONTENT_PREFFIX = 'Global'
 PACKAGE_INGORE_DIRS = {'Temp', 'Diagnosis', 'Binaries', 'as', '.git', '__pycache__', '.vscode', '.obsidian', 'Libraries'}
 
@@ -30,6 +30,7 @@ PACKAGE_INGORE_DIRS = {'Temp', 'Diagnosis', 'Binaries', 'as', '.git', '__pycache
 PROGRAM_PACKAGE_TYPE = 'Program'
 AREA_CONTENT_PACKAGE_TYPE = 'AreaContentsPackage'
 PAGE_PACKAGE_TYPE = 'PagePackage'
+VISU_PACKAGE_TYPE = 'VisualizationPackage'
 
 # Versions
 TMX_VERSION = '1.4'
