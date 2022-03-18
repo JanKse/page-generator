@@ -6,5 +6,7 @@
     <Object Type="Package">AreaContents</Object>
     <Object Type="Package">EntryPage</Object>
     <Object Type="Package">TestPage</Object>
+    <Object Type="Package">Test</Object>
+    <Object Type="Package">Test3</Object>
   </Objects>
 </Package>

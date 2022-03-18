@@ -7,7 +7,7 @@ from GUI.contentTableItemDelafate import ContentTableViewItemDelagate
 from pageSystem.content import Content
 from pageSystem.page import Page
 from constants import CONTENT_AREA_LIST_ROLE, CONTENT_AREA_TYPE, CONTENT_ROLE, CONTENT_SUFFIX, CONTENT_TYPE, MAPPVIEW_PATH, PAGE_SUFFIX, TYPE_ROLE
-from pageSystem.pageSystem import PageSystem
+from pageSystem.pageSystem import PageManager
 
 
 class PageDialog(QDialog):
@@ -114,12 +114,12 @@ class PageDialog(QDialog):
         self.pageIdEdit.textChanged.connect(self.pageIdChanged)
 
         self.visuIdCombox = QComboBox()
-        self.visuIdCombox.addItems(PageSystem.getAllVis())
+        self.visuIdCombox.addItems(PageManager.getProjectVis())
         self.visuIdCombox.setMinimumWidth(400)
         self.visuIdCombox.currentTextChanged.connect(self.visuIdChanged)
 
         self.layoutIdCombox = QComboBox()
-        self.layoutIdCombox.addItems(PageSystem.getAllLayouts())
+        self.layoutIdCombox.addItems(PageManager.getProjectLayouts())
         self.layoutIdCombox.setMinimumWidth(400)
         self.layoutIdCombox.currentTextChanged.connect(self.layoutIdChanged)
 

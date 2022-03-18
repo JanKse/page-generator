@@ -24,6 +24,10 @@ DATA_BINDING_SUFFIX = '.binding'
 EVENT_BINDING_SUFFIX = '.eventbinding'
 LAYOUT_SUFFIX = '.layout'
 GLOBAL_CONTENT_PREFFIX = 'Global'
+GLOBAL_BINDING_DICT_NAME = 'GlobalBinding'
+DEFAULT_TEXT_CONFIG_FILE = 'TC.textconfig'
+TEXT_FILE_NAME_SUFFIX = 'Texts'
+
 PACKAGE_INGORE_DIRS = {'Temp', 'Diagnosis', 'Binaries', 'as', '.git', '__pycache__', '.vscode', '.obsidian', 'Libraries'}
 
 # package types

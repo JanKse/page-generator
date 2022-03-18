@@ -1,6 +1,6 @@
-from constants import PROJECT_ROOT_PATH
+from constants import DEFAULT_TEXT_CONFIG_FILE
 from packageSystem.packageSystem import PackageSystem
-from pageSystem.pageSystem import PageSystem
+from pageSystem.pageSystem import PageManager
 from textSystem.textConfig import TextConfig
 from configFile.configFile import ConfigFile
 import argparse
@@ -25,15 +25,17 @@ def main():
         configFile.loadXmlFile()
         configFile.objectify()
 
-        pageSystem = PageSystem(configFile.pageList, configFile.contentList)
+        pageSystem = PageManager(configFile.pageList)
         pageSystem.createPages()
-        pageSystem.createContents()
-        pageSystem.createDataBindings()
-        pageSystem.createEventBindings()
-        pageSystem.createTmxFiles()
-        pageSystem.visFileWatcher(PROJECT_ROOT_PATH + '\\Physical\\Config1\\X20CP1586\\mappView\\visualization\\visualization.vis')
+        # pageSystem.createContents()
+        # pageSystem.createDataBindings()
+        # pageSystem.createEventBindings()
+        # pageSystem.createTmxFiles()
 
-        textConfiFile = TextConfig('..\\..\\..\\Physical\\Config1\\X20CP1586\\TextSystem\\TC.textconfig')
+        #Maybe unnecessary
+        #pageSystem.visFileWatcher(PROJECT_ROOT_PATH + '\\Physical\\Config1\\X20CP1586\\mappView\\visualization\\visualization.vis')
+
+        textConfiFile = TextConfig(configFile.configPath + '\\TextSystem\\' + DEFAULT_TEXT_CONFIG_FILE)
         packageSystem = PackageSystem()
 
         if configFile.allowTextConfigWatcher:

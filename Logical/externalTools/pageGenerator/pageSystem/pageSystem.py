@@ -4,16 +4,15 @@ from packageSystem.package import Package
 from pageSystem.page import Page
 from pageSystem.content import Content
 from pageSystem.visFile import VisFile
+from textSystem.tmxFile import TmxFile
 
 
-class PageSystem():
+class PageManager():
     pageList: list[Page]
-    contentList: list[Content]
     visFile = VisFile
 
-    def __init__(self, pageList: list[Page], contentList: list[Content]) -> None:
+    def __init__(self, pageList: list[Page]) -> None:
         self.pageList = pageList
-        self.contentList = contentList
         self.visFile = None
 
     def createPages(self) -> None:
@@ -24,50 +23,34 @@ class PageSystem():
                 page.createXmlTree()
                 page.saveFile()
 
-    def createContents(self) -> None:
-        """Create content files from given content list"""
-        for content in self.contentList:
-            contentDir = Path(content.dirName)
+            for content in page.contentDict.values():
+                if not content.dirName.is_dir():
+                    content.dirName.mkdir()
+                if not content.filePath.is_file():
+                    content.createXmlTree()
+                    content.saveFile()
 
-            if not contentDir.is_dir():
-                contentDir.mkdir()
+                if not content.dataBinding.dirName.is_dir():
+                    content.dataBinding.dirName.mkdir(parents=True)
+                if not content.dataBinding.filePath.is_file():
+                    content.dataBinding.createXmlTree()
+                    content.dataBinding.saveFile()
 
-            content.createXmlTree()
-            if not content.filePath.is_file():
-                content.saveFile()
+                if not content.eventBinding.dirName.is_dir():
+                    content.eventBinding.dirName.mkdir(parents=True)
+                if not content.eventBinding.filePath.is_file():
+                    content.eventBinding.createXmlTree()
+                    content.eventBinding.saveFile()
 
-    def createDataBindings(self) -> None:
-        """Create data binding file for each content"""
-        for content in self.contentList:
-            contentBindingDir = Path(content.dataBinding.dirName)
-            if not contentBindingDir.is_dir():
-                contentBindingDir.mkdir(parents=True)
-            content.dataBinding.createXmlTree()
-            if not content.dataBinding.filePath.is_file():
-                content.dataBinding.saveFile()
+                if not content.tmxFile.dirName.is_dir():
+                    content.tmxFile.dirName.mkdir(parents=True)
+                if not content.tmxFile.filePath.is_file():
+                    content.tmxFile.createXmlTree()
+                    content.tmxFile.saveFile()
 
-    def createEventBindings(self) -> None:
-        """Create event binding file for each content"""
-        for content in self.contentList:
-            contentBindingDir = Path(content.eventBinding.dirName)
-            if not contentBindingDir.is_dir():
-                contentBindingDir.mkdir(parents=True)
-            content.eventBinding.createXmlTree()
-            if not content.eventBinding.filePath.is_file():
-                content.eventBinding.saveFile()
-
-    def createTmxFiles(self) -> None:
-        """Create event binding file for each content"""
-        for content in self.contentList:
-            contentTextDir = Path(content.tmxFile.dirName)
-            if not contentTextDir.is_dir():
-                contentTextDir.mkdir(parents=True)
-            content.tmxFile.createXmlTree()
-            if not content.tmxFile.filePath.is_file():
-                content.tmxFile.saveFile()
 
     @staticmethod
-    def getAllVis() -> list[str]:
+    def getProjectVis() -> list[str]:
         visuNames = []
         for dir in Path(MAPPVIEW_PATH).iterdir():
             if dir.is_dir():
@@ -83,7 +66,7 @@ class PageSystem():
         return visuNames
 
     @staticmethod
-    def getAllLayouts() -> list[str]:
+    def getProjectLayouts() -> list[str]:
         try:
             layoutFiles = Path(MAPPVIEW_PATH).rglob('*' + LAYOUT_SUFFIX)
             layoutNames = [Path(layoutFile).stem for layoutFile in layoutFiles]
@@ -92,13 +75,14 @@ class PageSystem():
         except FileNotFoundError as err:
             print(err)
 
-    def visFileWatcher(self, filePath: str) -> None:
-        """Whatching for changes in mappview config file"""
-        visFile = VisFile(filePath)
-        visFile.createXmlTree()
-        if visFile.filePath.is_file():
-            visFile.updateXmlTree()
-        else:
-            visFile.createXmlTree()
-            pass
-        visFile.saveFile()
+    # New update of mappview will do it for me
+    # def visFileWatcher(self, filePath: str) -> None:
+    #     """Whatching for changes in mappview config file"""
+    #     visFile = VisFile(filePath)
+    #     visFile.createXmlTree()
+    #     if visFile.filePath.is_file():
+    #         visFile.updateXmlTree()
+    #     else:
+    #         visFile.createXmlTree()
+    #         pass
+    #     visFile.saveFile()

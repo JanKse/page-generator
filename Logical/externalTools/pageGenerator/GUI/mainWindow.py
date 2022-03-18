@@ -5,6 +5,7 @@ from GUI.pageDialog import PageDialog
 from GUI.pageListItemDelagate import PageListViewItemDelagate
 from configFile.configFile import ConfigFile
 from constants import PAGE_ROLE, PAGE_TYPE, TYPE_ROLE
+from lxml import etree
 
 
 class MainWindow(QMainWindow):
@@ -172,8 +173,8 @@ class MainWindow(QMainWindow):
 
     def openDirDialog(self):
         configDir = QFileDialog.getExistingDirectory(self, 'Choose your project confifuration', '..\\..\\..\\Physical')
-        self.model.configFileName = configDir
-        self.configDirOutput.setText(self.model.configFileName)
+        self.model.projectConfigPath = configDir
+        self.configDirOutput.setText(self.model.projectConfigPath)
 
     def saveConfig(self):
         self.configFile.updateConfig()
@@ -184,7 +185,9 @@ class MainWindow(QMainWindow):
         self.configFile = ConfigFile(configFile)
         self.configFile.allowPackageWatcher = self.model.allowPkgWatcher
         self.configFile.allowTextConfigWatcher = self.model.allowTextConfifWatcher
-        self.configFile.configPath = self.model.configFileName
+
+        self.configFile.configPath = self.model.projectConfigPath
+        self.configFile.pageList = [self.model.pages.item(i).data(PAGE_ROLE) for i in range(self.model.pages.rowCount())]
 
         self.configFile.createXmlTree()
         self.configFile.saveFile()

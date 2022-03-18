@@ -42,6 +42,7 @@ class Page(XmlFile):
         layout.objectify()
         return layout
 
+    # TODO: ošetriť duplicitné areaId
     def createXmlTree(self) -> None:
         """Create xml tree for .page file"""
         pdef = ElementMaker(namespace='http://www.br-automation.com/iat2015/pageDefinition/v2',
@@ -52,11 +53,4 @@ class Page(XmlFile):
                     if len(self.contentDict) <= len(self.layout.areaList)]
             ), layoutRefId=self.layoutId, id=self.id))
         self.xmlTree = etree.ElementTree(pageTree)
-
-    @staticmethod
-    def visuExists(visuDir) -> bool:
-        """Check if visualization directory exists"""
-        if Path(MAPPVIEW_PATH + '\\' + visuDir).exists():
-            return True
-        print(f'Visualazation with name {visuDir} doesn\'t exists')
-        return False
+    

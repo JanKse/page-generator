@@ -1,7 +1,8 @@
-from constants import CONTENT_SUFFIX, DATA_BINDING_SUFFIX, EVENT_BINDING_SUFFIX, GLOBAL_CONTENT_PREFFIX, MAPPVIEW_PATH, PAGE_SUFFIX, PROJECT_ROOT_PATH, TEXT_FILE_SUFFIX
+from constants import CONTENT_SUFFIX, DATA_BINDING_SUFFIX, EVENT_BINDING_SUFFIX, GLOBAL_BINDING_DICT_NAME, GLOBAL_CONTENT_PREFFIX, MAPPVIEW_PATH, PAGE_SUFFIX, PROJECT_ROOT_PATH, TEXT_FILE_NAME_SUFFIX, TEXT_FILE_SUFFIX
 from pageSystem.dataBinding import DataBinding
 from pageSystem.eventBinding import EventBinding
 from pageSystem.page import Page
+from pageSystem.pageSystem import PageManager
 from textSystem.tmxFile import TmxFile
 from xmlFile import XmlFile
 from pageSystem.content import Content
@@ -15,7 +16,6 @@ class ConfigFile(XmlFile):
     allowPackageWatcher: bool
     allowTextConfigWatcher: bool
     pageList: list[Page]
-    contentList: list[Content]
 
     def __init__(self, filePath: str = '') -> None:
         self.filePath = filePath
@@ -39,19 +39,25 @@ class ConfigFile(XmlFile):
         self.allowPackageWatcher = True if allowPackageWatcher == 'True' else False
         self.allowTextConfigWatcher = True if allowTextConfigWatcher == 'True' else False
 
+        currProjectVis = PageManager.getProjectVis()
+        currProjectLayouts = PageManager.getProjectLayouts()
         # get page info and page related contents info
         for confPage in configurationTree.iterfind('.//pages//page'):
-            if not Page.visuExists(confPage.get('visuId')):
-                continue
-
-            confPageId = confPage.get('id')
+            
             confPageLayutId = confPage.get('layoutId')
             confPageVisuId = confPage.get('visuId')
+            if confPageVisuId not in currProjectVis:
+                print(f'Visualazation with name {confPageVisuId} doesn\'t exists in current AS project')
+                continue
+
+            if confPageLayutId not in currProjectLayouts:
+                print(f'Layout with name {confPageVisuId} doesn\'t exists in current AS project')
+                continue
             # Create list of page objects from config file
+            confPageId = confPage.get('id')
             pageDir = MAPPVIEW_PATH + '\\' + confPageVisuId + '\\pages\\' + confPageId + '\\'
             pagePath = pageDir + confPageId + PAGE_SUFFIX
             page = Page(pagePath, confPageId, confPageLayutId, confPageVisuId)
-
             # Create list of content objects which are related to page
             for confContent in confPage.iterfind('content'):
                 confContentId = confContent.get('id')
@@ -60,8 +66,6 @@ class ConfigFile(XmlFile):
                     content = Content(MAPPVIEW_PATH + '\\' + confPageVisuId + '\\pages\\AreaContents\\' + confContentId + CONTENT_SUFFIX)
                 else:
                     content = Content(pageDir + confContentId + CONTENT_SUFFIX)
-
-                page.contentDict[confContentAreaId] = content
                 content.width = page.layout.areaList[page.layout.getAreaIndexByName(confContentAreaId)].width
                 content.height = page.layout.areaList[page.layout.getAreaIndexByName(confContentAreaId)].height
                 confDataBinding = confContent.find('dataBinding')
@@ -71,23 +75,24 @@ class ConfigFile(XmlFile):
                 confTmxFile = confContent.find('tmxFile')
                 confTmxFileId = confTmxFile.get('id')
                 # set dataBinding
+
                 if confDataBindingId.startswith(GLOBAL_CONTENT_PREFFIX):
-                    content.dataBinding = DataBinding(PROJECT_ROOT_PATH + '\\Physical\\Config1\\X20CP1586\\mappView\\' + confPageVisuId + '\\GlobalBinding\\' + confContentId + '\\' + confDataBindingId + DATA_BINDING_SUFFIX)
+                    content.dataBinding = DataBinding(self.configPath + '\\mappView\\' + confPageVisuId + '\\' + GLOBAL_BINDING_DICT_NAME + '\\' + confContentId + '\\' + confDataBindingId + DATA_BINDING_SUFFIX)
                 else:
-                    content.dataBinding = DataBinding(PROJECT_ROOT_PATH + '\\Physical\\Config1\\X20CP1586\\mappView\\' + confPageVisuId + '\\' + confPageId + '\\' + confContentId + '\\' + confDataBindingId + DATA_BINDING_SUFFIX)
+                    content.dataBinding = DataBinding(self.configPath + '\\mappView\\' + confPageVisuId + '\\' + confPageId + '\\' + confContentId + '\\' + confDataBindingId + DATA_BINDING_SUFFIX)
                 # set eventBinding
                 if confEventBindingId.startswith(GLOBAL_CONTENT_PREFFIX):
-                    content.eventBinding = EventBinding(PROJECT_ROOT_PATH + '\\Physical\\Config1\\X20CP1586\\mappView\\' + confPageVisuId + '\\GlobalBinding\\' + confContentId + '\\' + confEventBindingId + EVENT_BINDING_SUFFIX)
+                    content.eventBinding = EventBinding(self.configPath + '\\mappView\\' + confPageVisuId + '\\' + GLOBAL_BINDING_DICT_NAME + '\\' + confContentId + '\\' + confEventBindingId + EVENT_BINDING_SUFFIX)
                 else:
-                    content.eventBinding = EventBinding(PROJECT_ROOT_PATH + '\\Physical\\Config1\\X20CP1586\\mappView\\' + confPageVisuId + '\\' + confPageId + '\\' + confContentId + '\\' + confEventBindingId + EVENT_BINDING_SUFFIX)
+                    content.eventBinding = EventBinding(self.configPath + '\\mappView\\' + confPageVisuId + '\\' + confPageId + '\\' + confContentId + '\\' + confEventBindingId + EVENT_BINDING_SUFFIX)
                 
                 # set tmx file
                 if confTmxFileId.startswith(GLOBAL_CONTENT_PREFFIX):
                     content.tmxFile = TmxFile(MAPPVIEW_PATH + '\\' + confPageVisuId + '\\Resources\\Texts\\GlobalTexts\\' + confTmxFileId + TEXT_FILE_SUFFIX)
                 else:
-                    content.tmxFile = TmxFile(MAPPVIEW_PATH + '\\' + confPageVisuId + '\\Resources\\Texts\\' + confPageId + '\\' + confTmxFileId + TEXT_FILE_SUFFIX)
+                    content.tmxFile = TmxFile(MAPPVIEW_PATH + '\\' + confPageVisuId + '\\Resources\\Texts\\' + confPageId + TEXT_FILE_NAME_SUFFIX + '\\' + confTmxFileId + TEXT_FILE_SUFFIX)
 
-                self.contentList.append(content)
+                page.contentDict[confContentAreaId] = content
             self.pageList.append(page)
 
     def updateConfig(self):
@@ -105,5 +110,14 @@ class ConfigFile(XmlFile):
                     E.settings(
                         E.packageWatcher(allow=str(self.allowPackageWatcher)),
                         E.textConfigWatcher(allow=str(self.allowTextConfigWatcher)),
-                        E.configPath(path=self.configPath)))))
+                        E.configPath(path=self.configPath))),
+                E.pages(
+                    *[E.page(
+                        *[E.content(
+                            E.dataBinding(id=content.id + '_binding'),
+                            E.eventBinding(id=content.id + '_eventBinding'),
+                            E.tmxFile(id=content.id + TEXT_FILE_NAME_SUFFIX),
+                            id=content.id, areaId=contentArea) for contentArea, content in page.contentDict.items()],
+                    id=page.id, layoutId=page.layoutId, visuId=page.visuId) for page in self.pageList])))
+            
         self.xmlTree = etree.ElementTree(configXmlTree)
