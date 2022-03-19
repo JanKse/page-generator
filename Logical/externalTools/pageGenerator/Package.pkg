@@ -10,13 +10,13 @@
     <Object Type="File">poetry.lock</Object>
     <Object Type="File">pyproject.toml</Object>
     <Object Type="File">setup.cfg</Object>
-    <Object Type="Package">textSystem</Object>
+    <Object Type="Package">textManager</Object>
     <Object Type="File">xmlFile.py</Object>
     <Object Type="File">__pycache__</Object>
     <Object Type="File">directory.py</Object>
     <Object Type="Package">configFile</Object>
     <Object Type="Package">config</Object>
-    <Object Type="Package">pageSystem</Object>
+    <Object Type="Package">pageManager</Object>
     <Object Type="Package">XMLSchemas</Object>
     <Object Type="Package">GUI</Object>
   </Objects>

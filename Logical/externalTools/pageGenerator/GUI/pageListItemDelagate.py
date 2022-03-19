@@ -6,7 +6,6 @@ import PySide6.QtCore as QtCore
 
 
 class PageListViewItemDelagate(QStyledItemDelegate):
-
     def __init__(self, parent=None):
         super(PageListViewItemDelagate, self).__init__(parent)
 
@@ -14,18 +13,12 @@ class PageListViewItemDelagate(QStyledItemDelegate):
         option.font.setWeight(QFont.Bold)
         super(PageListViewItemDelagate, self).initStyleOption(option, index)
 
-    # def paint(self, painter, option, index):
-    #     if index.data(TYPE_ROLE) == CONTENT_AREA_ROLE:
-    #         self.parent().openPersistentEditor(index)
-    #     QStyledItemDelegate.paint(self, painter, option, index)
-
     def createEditor(self, parent, option, index):
         if not index.isValid():
             return False
-
         page = index.data(PAGE_ROLE)
-        self.pageDialog = PageDialog(page)
-        return self.pageDialog
+        pageDialog = PageDialog(page)
+        return pageDialog
 
     def setEditorData(self, editor, index):
         if index.data(TYPE_ROLE) == PAGE_TYPE:

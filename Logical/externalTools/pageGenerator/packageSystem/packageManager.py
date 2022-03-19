@@ -4,7 +4,7 @@ from constants import PACKAGE_DEFAULT_NAME, PACKAGE_INGORE_DIRS, PACKAGE_SUFFIX,
 from packageSystem.package import Package
 
 
-class PackageSystem():
+class PackageManager():
     packages: set[Package]
 
     def __init__(self) -> None:

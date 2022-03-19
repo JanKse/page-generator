@@ -1,9 +1,13 @@
-from PySide6.QtWidgets import QLineEdit, QDialog, QFormLayout, QDialogButtonBox, QTableView, QHBoxLayout, QPushButton, QVBoxLayout, QLabel
+from copy import deepcopy
+from PySide6.QtWidgets import QLineEdit, QDialog, QFormLayout, QDialogButtonBox, QTableView, QHBoxLayout, QPushButton, QVBoxLayout, QLabel, QComboBox
 from PySide6.QtGui import QStandardItemModel
 import PySide6.QtCore as QtCore
 from GUI.configModel import Item
-from pageSystem.page import Page
-from constants import CONTENT_AREA_TYPE, CONTENT_ROLE, CONTENT_TYPE, MAPPVIEW_PATH, PAGE_SUFFIX, TYPE_ROLE
+from GUI.contentTableItemDelafate import ContentTableViewItemDelagate
+from pageManager.content import Content
+from pageManager.page import Page
+from constants import CONTENT_AREA_LIST_ROLE, CONTENT_AREA_TYPE, CONTENT_ROLE, CONTENT_SUFFIX, CONTENT_TYPE, MAPPVIEW_PATH, PAGE_SUFFIX, TYPE_ROLE
+from pageManager.pageManager import PageManager
 
 
 class PageDialog(QDialog):
@@ -13,36 +17,35 @@ class PageDialog(QDialog):
         self.setWindowTitle("Page edit")
         self.setMinimumHeight(500)
         self.contentModel = QStandardItemModel()
+        self.page = page
         self.pageUI()
-        if page is not None:
-            self.page = page
-            for contentAredId, content in page.contentDict.items():
+        if self.page is not None:
+            self.pageIdEdit.setText(page.id)
+            self.visuIdCombox.setCurrentText(page.visuId)
+            self.layoutIdCombox.setCurrentText(page.layoutId)
+            self.filePathEdit.setText(str(page.filePath))
+            for contentAredId, content in self.page.contentDict.items():
                 contentAreaItem = Item()
                 contentAreaItem.setData(CONTENT_AREA_TYPE, TYPE_ROLE)
                 contentAreaItem.setData(contentAredId)
+                contentAreaItem.setData([area.id for area in self.page.layout.areaList], CONTENT_AREA_LIST_ROLE)
                 contentItem = Item()
                 contentItem.setData(content.id)
                 contentItem.setData(CONTENT_TYPE, TYPE_ROLE)
                 contentItem.setData(content, CONTENT_ROLE)
                 self.contentModel.appendRow([contentAreaItem, contentItem])
+        else:
+            self.page = Page(
+                filePath=self.filePathEdit.text(),
+                visuId=self.visuIdCombox.currentText(),
+                layoutId=self.layoutIdCombox.currentText(),
+                id=self.pageIdEdit.text())
+            self.page.layout = self.page.getLayoutById()
+        
+        self.contentTableView.setModel(self.contentModel)
+        self.contentTableView.resizeColumnsToContents()
+            
 
-            self.contentTableView.setModel(self.contentModel)
-            self.contentTableView.resizeColumnsToContents()
-
-    @property
-    def page(self):
-        return Page(
-            id=self.pageIdEdit.text(),
-            visuId=self.visuIdEdit.text(),
-            layoutId=self.layoutIdEdit.text(),
-            filePath=self.filePathEdit.text())
-
-    @page.setter
-    def page(self, page: Page):
-        self.pageIdEdit.setText(page.id)
-        self.visuIdEdit.setText(page.visuId)
-        self.layoutIdEdit.setText(page.layoutId)
-        self.filePathEdit.setText(str(page.filePath))
 
     def pageUI(self):
         self.mainVLayout = QVBoxLayout()
@@ -55,7 +58,12 @@ class PageDialog(QDialog):
         self.contentTableView = QTableView()
         self.contentTableView.horizontalHeader().hide()
         self.contentTableView.verticalHeader().hide()
+        self.contentTableView.verticalHeader().sectionResizeMode(self.contentTableView.verticalHeader().Fixed)
+        self.contentTableView.verticalHeader().setDefaultSectionSize(40)
         self.contentTableView.setSizeAdjustPolicy(self.contentTableView.sizeAdjustPolicy().AdjustToContents)
+        self.contentTableView.horizontalHeader().setSectionResizeMode(self.contentTableView.horizontalHeader().Stretch)
+        self.contentTableView.setItemDelegate(ContentTableViewItemDelagate(self))
+        self.contentTableView.setSelectionBehavior(self.contentTableView.SelectRows)
 
         contentLabel = QLabel('Page contents')
         contentLabel.setStyleSheet("""
@@ -68,6 +76,7 @@ class PageDialog(QDialog):
         newContentButton.setProperty('class', 'success')
         deleteContentButton.setProperty('class', 'danger')
 
+        newContentButton.clicked.connect(self.createContent)
         deleteContentButton.clicked.connect(self.deleteContent)
         self.contentButtonGroup.addWidget(newContentButton)
         self.contentButtonGroup.addWidget(deleteContentButton)
@@ -77,29 +86,53 @@ class PageDialog(QDialog):
         self.mainVLayout.addLayout(self.contentButtonGroup)
 
     def deleteContent(self):
-        print(self.contentModel.rowCount())
+        selectedRow = self.contentTableView.selectionModel().currentIndex().row()
+        self.contentModel.removeRow(selectedRow)
+        
+        self.contentModel.layoutChanged.emit()
+        self.contentTableView.clearSelection()
+
+    def createContent(self):
+        contentAreaItem = Item()
+        contentAreaItem.setData('None')
+        contentAreaItem.setData(CONTENT_AREA_TYPE, TYPE_ROLE)
+        contentAreaItem.setData([area.id for area in self.page.layout.areaList], CONTENT_AREA_LIST_ROLE)
+        contentItem = Item()
+        contentItem.setData('BlankContent')
+        contentItem.setData(Content(str(self.page.dirName) + '\\' + contentItem.data(QtCore.Qt.DisplayRole) + CONTENT_SUFFIX), CONTENT_ROLE)
+        contentItem.setData(CONTENT_TYPE, TYPE_ROLE)
+
+        self.contentModel.appendRow([contentAreaItem, contentItem])
+        self.contentModel.layoutChanged.emit()
+
 
     def pageEditSection(self):
         self.formLayout = QFormLayout()
         self.pageIdEdit = QLineEdit()
         self.pageIdEdit.setPlaceholderText('Page id')
         self.pageIdEdit.setMinimumWidth(400)
-        self.visuIdEdit = QLineEdit()
-        self.visuIdEdit.setPlaceholderText('Visu id')
-        self.visuIdEdit.setMinimumWidth(400)
-        self.layoutIdEdit = QLineEdit()
-        self.layoutIdEdit.setPlaceholderText('Layout id')
-        self.layoutIdEdit.setMinimumWidth(400)
+        self.pageIdEdit.textChanged.connect(self.pageIdChanged)
+
+        self.visuIdCombox = QComboBox()
+        self.visuIdCombox.addItems(PageManager.getProjectVis())
+        self.visuIdCombox.setMinimumWidth(400)
+        self.visuIdCombox.currentTextChanged.connect(self.visuIdChanged)
+
+        self.layoutIdCombox = QComboBox()
+        self.layoutIdCombox.addItems(PageManager.getProjectLayouts())
+        self.layoutIdCombox.setMinimumWidth(400)
+        self.layoutIdCombox.currentTextChanged.connect(self.layoutIdChanged)
+
         self.filePathEdit = QLineEdit()
         self.filePathEdit.setPlaceholderText('File path')
         self.filePathEdit.setMinimumWidth(400)
         self.filePathEdit.setReadOnly(True)
 
         self.formLayout.addRow('<b>Page id :</b>', self.pageIdEdit)
-        self.formLayout.addRow('<b>Visualization id :</b>', self.visuIdEdit)
+        self.formLayout.addRow('<b>Visualization id :</b>', self.visuIdCombox)
         self.formLayout.addRow('<b>Page file path: </b>', self.filePathEdit)
 
-        self.formLayout.addRow('<b>Layout id: </b>', self.layoutIdEdit)
+        self.formLayout.addRow('<b>Layout id: </b>', self.layoutIdCombox)
         self.mainVLayout.addLayout(self.formLayout)
 
     def dialogButtons(self):
@@ -108,13 +141,30 @@ class PageDialog(QDialog):
         self.buttonBox = QDialogButtonBox(QBtns)
         self.buttonBox.accepted.connect(self.accept)
         self.buttonBox.rejected.connect(self.reject)
-        self.pageIdEdit.textChanged.connect(self.pageIdChanged)
-        self.visuIdEdit.textChanged.connect(self.visuIdChanged)
-
         self.mainVLayout.addWidget(self.buttonBox)
 
+    def accept(self):
+        if self.page is not None:
+            self.page.id = self.pageIdEdit.text()
+            self.page.visuId = self.visuIdCombox.currentText()
+            self.page.layoutId = self.layoutIdCombox.currentText()
+            self.page.filePath = self.filePathEdit.text()
+        
+            
+            
+
+        # Update contents after saving
+        newContentDict = {}
+        for iRow in range(self.contentModel.rowCount()):
+            contentArea = self.contentModel.item(iRow, 0).data(QtCore.Qt.DisplayRole)
+            content = self.contentModel.item(iRow, 1).data(CONTENT_ROLE)
+            newContentDict[contentArea] = content
+        self.page.contentDict = newContentDict
+
+        super().accept()
+
     def pageIdChanged(self, text):
-        pageDir = MAPPVIEW_PATH + '\\' + self.visuIdEdit.text() + '\\pages\\' + text + '\\'
+        pageDir = MAPPVIEW_PATH + '\\' + self.visuIdCombox.currentText() + '\\pages\\' + text + '\\'
         pagePath = pageDir + text + PAGE_SUFFIX
         self.filePathEdit.setText(pagePath)
 
@@ -122,3 +172,12 @@ class PageDialog(QDialog):
         pageDir = MAPPVIEW_PATH + '\\' + text + '\\pages\\' + self.pageIdEdit.text() + '\\'
         pagePath = pageDir + self.pageIdEdit.text() + PAGE_SUFFIX
         self.filePathEdit.setText(pagePath)
+    
+    def layoutIdChanged(self, text):
+        self.contentModel.clear()
+        self.page.layoutId = text
+        self.page.layout = self.page.getLayoutById()
+        if text != self.layoutIdCombox.currentText():
+            self.page.contentDict.clear()
+        
+        

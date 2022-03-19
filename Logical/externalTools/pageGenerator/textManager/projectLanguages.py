@@ -1,5 +1,5 @@
 from constants import LANGUAGES, AS_ELEMENT
-from textSystem.language import Language
+from textManager.language import Language
 from lxml.builder import E
 from lxml import etree
 from xmlFile import XmlFile

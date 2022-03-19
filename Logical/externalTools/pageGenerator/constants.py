@@ -1,6 +1,6 @@
 ''' Project constants '''
 from lxml import etree
-from textSystem.language import Language
+from textManager.language import Language
 from PySide6.QtGui import QStandardItem
 import PySide6.QtCore as QtCore
 
@@ -22,14 +22,19 @@ CONTENT_SUFFIX = '.content'
 LAYOUT_SUFFIX = '.layout'
 DATA_BINDING_SUFFIX = '.binding'
 EVENT_BINDING_SUFFIX = '.eventbinding'
-
+LAYOUT_SUFFIX = '.layout'
 GLOBAL_CONTENT_PREFFIX = 'Global'
-PACKAGE_INGORE_DIRS = {'Temp', 'Diagnosis', 'Binaries', 'as', '.git', '__pycache__', '.vscode', '.obsidian', 'Libraries'}
+GLOBAL_BINDING_DICT_NAME = 'GlobalBinding'
+DEFAULT_TEXT_CONFIG_FILE = 'TC.textconfig'
+TEXT_FILE_NAME_SUFFIX = 'Texts'
+
+PACKAGE_INGORE_DIRS = {'Temp', 'Diagnosis', 'Binaries', 'as', '.git', '__pycache__', '.vscode', '.obsidian', 'Libraries', 'Motion', 'SafeLOGIC-1'}
 
 # package types
 PROGRAM_PACKAGE_TYPE = 'Program'
 AREA_CONTENT_PACKAGE_TYPE = 'AreaContentsPackage'
 PAGE_PACKAGE_TYPE = 'PagePackage'
+VISU_PACKAGE_TYPE = 'VisualizationPackage'
 
 # Versions
 TMX_VERSION = '1.4'

@@ -8,75 +8,18 @@
     </settings>
   </script>
   <pages>
-    <page id="TestPage" layoutId="MainLayout" visuId="visualization">
-      <content id="GlobalMenuContent" areaId="GlobalMenuArea">
-        <dataBinding id="GlobalMenuContent_binding"/>
-        <eventBinding id="GlobalMenuContent_eventbinding"/>
-        <tmxFile id="GlobalMenuContentTexts"/>
-      </content>
-      <content id="GlobalFooterContent" areaId="GlobalFooterArea">
-        <dataBinding id="GlobalFooterContent_binding"/>
-        <eventBinding id="GlobalFooterContent_eventbinding"/>
-        <tmxFile id="GlobalFooterContentTexts"/>
-      </content>
-      <content id="GlobalHeaderContent" areaId="GlobalHeaderArea">
-        <dataBinding id="GlobalHeaderContent_binding"/>
-        <eventBinding id="GlobalHeaderContent_eventbinding"/>
-        <tmxFile id="GlobalHeaderContentTexts"/>
-      </content>
-      <content id="TestContent" areaId="MainArea">
-        <dataBinding id="TestPageEntryContent_binding"/>
-        <eventBinding id="TestPageEntryContent_eventbinding"/>
-        <tmxFile id="TestPageEntryContentTexts"/>
+    <page id="Test3" layoutId="MainLayout" visuId="Visualization">
+      <content id="Test" areaId="MainArea">
+        <dataBinding id="Test_binding"/>
+        <eventBinding id="Test_eventBinding"/>
+        <tmxFile id="TestTexts"/>
       </content>
     </page>
-    <page id="EntryPage" layoutId="MainLayout" visuId="visualization">
-      <content id="GlobalMenuContent" areaId="GlobalMenuArea">
-        <dataBinding id="GlobalMenuContent_binding"/>
-        <eventBinding id="GlobalMenuContent_eventbinding"/>
-        <tmxFile id="GlobalMenuContentTexts"/>
-      </content>
-      <content id="GlobalFooterContent" areaId="GlobalFooterArea">
-        <dataBinding id="GlobalFooterContent_binding"/>
-        <eventBinding id="GlobalFooterContent_eventbinding"/>
-        <tmxFile id="GlobalFooterContentTexts"/>
-      </content>
-      <content id="GlobalHeaderContent" areaId="GlobalHeaderArea">
-        <dataBinding id="GlobalHeaderContent_binding"/>
-        <eventBinding id="GlobalHeaderContent_eventbinding"/>
-        <tmxFile id="GlobalHeaderContentTexts"/>
-      </content>
-      <content id="EntryContent" areaId="MainArea">
-        <dataBinding id="EntryPageEntryContent_binding"/>
-        <eventBinding id="EntryPageEntryContent_eventbinding"/>
-        <tmxFile id="EntryPageEntryContentTexts"/>
-      </content>
-    </page>
-    <page id="SettingPage" layoutId="BreadcrumbsLayout" visuId="visualization">
-      <content id="GlobalMenuContent" areaId="GlobalMenuArea">
-        <dataBinding id="GlobalMenuContent_binding"/>
-        <eventBinding id="GlobalMenuContent_eventbinding"/>
-        <tmxFile id="GlobalMenuContentTexts"/>
-      </content>
-      <content id="GlobalFooterContent" areaId="GlobalFooterArea">
-        <dataBinding id="GlobalFooterContent_binding"/>
-        <eventBinding id="GlobalFooterContent_eventbinding"/>
-        <tmxFile id="GlobalFooterContentTexts"/>
-      </content>
-      <content id="GlobalHeaderContent" areaId="GlobalHeaderArea">
-        <dataBinding id="GlobalHeaderContent_binding"/>
-        <eventBinding id="GlobalHeaderContent_eventbinding"/>
-        <tmxFile id="GlobalHeaderContentTexts"/>
-      </content>
-      <content id="SettingPageBreadcrumbs" areaId="BreadcrumbsArea">
-        <dataBinding id="SettingPageBreadcrumbs_binding"/>
-        <eventBinding id="SettingPageBreadcrumbs_eventbinding"/>
-        <tmxFile id="SettingPageBreadcrumbsTexts"/>
-      </content>
-      <content id="SettingPageGeneralContent" areaId="MainArea">
-        <dataBinding id="SettingPageGeneralContent_binding"/>
-        <eventBinding id="SettingPageGeneralContent_eventbinding"/>
-        <tmxFile id="SettingPageGeneralContentTexts"/>
+    <page id="fgfdg" layoutId="MainLayout" visuId="Visualization">
+      <content id="dfgdfg" areaId="GlobalHeaderArea">
+        <dataBinding id="dfgdfg_binding"/>
+        <eventBinding id="dfgdfg_eventBinding"/>
+        <tmxFile id="dfgdfgTexts"/>
       </content>
     </page>
   </pages>

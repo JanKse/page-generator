@@ -1,5 +1,5 @@
 from xmlFile import XmlFile
-from pageSystem.layoutArea import LayoutArea
+from pageManager.layoutArea import LayoutArea
 
 
 class Layout(XmlFile):
@@ -24,6 +24,10 @@ class Layout(XmlFile):
 
     def objectify(self) -> None:
         """Create Layout object from xml tree/xml file"""
+        if not self.filePath.is_file():
+            print(f'Layout with name {self.fileName} doesn\'t exist in current project')
+            return
+
         layoutRoot = self.xmlTree.getroot()
         self.id = layoutRoot.get('id')
         self.height = int(layoutRoot.get('height'))

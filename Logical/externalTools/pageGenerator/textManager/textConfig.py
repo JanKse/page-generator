@@ -3,7 +3,7 @@ from lxml.builder import E
 from lxml import etree
 from constants import AS_ELEMENT, MAPPVIEW_PATH, TEXT_FILE_SUFFIX
 from xmlFile import XmlFile
-from textSystem.projectLanguages import ProjectLanguages
+from textManager.projectLanguages import ProjectLanguages
 
 
 class TextConfig(XmlFile):

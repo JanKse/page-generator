@@ -4,5 +4,9 @@
   <Objects>
     <Object Type="File">mainWindow.py</Object>
     <Object Type="Package">__pycache__</Object>
+    <Object Type="File">pageListItemDelagate.py</Object>
+    <Object Type="File">configModel.py</Object>
+    <Object Type="File">pageDialog.py</Object>
+    <Object Type="File">contentTableItemDelafate.py</Object>
   </Objects>
 </Package>

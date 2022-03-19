@@ -6,6 +6,7 @@ from lxml.builder import E, ElementMaker
 from lxml.etree import Comment
 
 
+# Maybe unnecessary class
 class VisFile(XmlFile):
 
     visuId: str
