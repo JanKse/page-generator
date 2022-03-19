@@ -1,7 +1,7 @@
 from lxml import etree
-from pageSystem.dataBinding import DataBinding
-from pageSystem.eventBinding import EventBinding
-from textSystem.tmxFile import TmxFile
+from pageManager.dataBinding import DataBinding
+from pageManager.eventBinding import EventBinding
+from textManager.tmxFile import TmxFile
 from xmlFile import XmlFile
 from lxml.builder import ElementMaker
 

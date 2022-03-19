@@ -4,7 +4,7 @@
   <Objects>
     <Object Type="File">page.py</Object>
     <Object Type="Package">__pycache__</Object>
-    <Object Type="File">pageSystem.py</Object>
+    <Object Type="File">pageManager.py</Object>
     <Object Type="File">layoutArea.py</Object>
     <Object Type="File">layout.py</Object>
     <Object Type="File">content.py</Object>

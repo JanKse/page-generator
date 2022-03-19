@@ -1,11 +1,11 @@
 from constants import CONTENT_SUFFIX, DATA_BINDING_SUFFIX, EVENT_BINDING_SUFFIX, GLOBAL_BINDING_DICT_NAME, GLOBAL_CONTENT_PREFFIX, MAPPVIEW_PATH, PAGE_SUFFIX, PROJECT_ROOT_PATH, TEXT_FILE_NAME_SUFFIX, TEXT_FILE_SUFFIX
-from pageSystem.dataBinding import DataBinding
-from pageSystem.eventBinding import EventBinding
-from pageSystem.page import Page
-from pageSystem.pageSystem import PageManager
-from textSystem.tmxFile import TmxFile
+from pageManager.dataBinding import DataBinding
+from pageManager.eventBinding import EventBinding
+from pageManager.page import Page
+from pageManager.pageManager import PageManager
+from textManager.tmxFile import TmxFile
 from xmlFile import XmlFile
-from pageSystem.content import Content
+from pageManager.content import Content
 from lxml.builder import E
 from lxml import etree
 

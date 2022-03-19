@@ -122,14 +122,14 @@ class MainWindow(QMainWindow):
     def __loadConfig(self, configFilePath: str):
         if configFilePath:
             # Load script settings/configuration from xml file
-            configFile = ConfigFile(configFilePath)
-            configFile.loadXmlFile()
-            configFile.objectify()
+            self.configFile = ConfigFile(configFilePath)
+            self.configFile.loadXmlFile()
+            self.configFile.objectify()
 
-            self.model.allowPkgWatcher = configFile.allowPackageWatcher
-            self.model.allowTextConfifWatcher = configFile.allowTextConfigWatcher
-            self.model.projectConfigPath = configFile.configPath
-            self.model.configFileName = configFile.fileName
+            self.model.allowPkgWatcher = self.configFile.allowPackageWatcher
+            self.model.allowTextConfifWatcher = self.configFile.allowTextConfigWatcher
+            self.model.projectConfigPath = self.configFile.configPath
+            self.model.configFileName = self.configFile.fileName
 
             self.allowPkgWatcherCheckBox.setChecked(self.model.allowPkgWatcher)
             self.allowTextConfifWatcherCheckBox.setChecked(self.model.allowTextConfifWatcher)
@@ -139,7 +139,7 @@ class MainWindow(QMainWindow):
             # Reset model
             self.model.pages.clear()
 
-            for page in configFile.pageList:
+            for page in self.configFile.pageList:
                 pageItem = Item()
                 pageItem.setData(page, PAGE_ROLE)
                 pageItem.setData(PAGE_TYPE, TYPE_ROLE)
@@ -177,19 +177,26 @@ class MainWindow(QMainWindow):
         self.configDirOutput.setText(self.model.projectConfigPath)
 
     def saveConfig(self):
-        self.configFile.updateConfig()
-        self.configFile.saveFile()
-
-    def saveAsNewConfig(self):
-        configFile, _ = QFileDialog.getSaveFileName(self, 'Create new configuration file', 'config', 'XML files (*.xml)')
-        self.configFile = ConfigFile(configFile)
         self.configFile.allowPackageWatcher = self.model.allowPkgWatcher
         self.configFile.allowTextConfigWatcher = self.model.allowTextConfifWatcher
 
         self.configFile.configPath = self.model.projectConfigPath
         self.configFile.pageList = [self.model.pages.item(i).data(PAGE_ROLE) for i in range(self.model.pages.rowCount())]
-
         self.configFile.createXmlTree()
         self.configFile.saveFile()
         self.__loadConfig(self.configFile.filePath)
+
+    def saveAsNewConfig(self):
+        configFile, _ = QFileDialog.getSaveFileName(self, 'Create new configuration file', 'config', 'XML files (*.xml)')
+        if configFile:
+            self.configFile = ConfigFile(configFile)
+            self.configFile.allowPackageWatcher = self.model.allowPkgWatcher
+            self.configFile.allowTextConfigWatcher = self.model.allowTextConfifWatcher
+
+            self.configFile.configPath = self.model.projectConfigPath
+            self.configFile.pageList = [self.model.pages.item(i).data(PAGE_ROLE) for i in range(self.model.pages.rowCount())]
+
+            self.configFile.createXmlTree()
+            self.configFile.saveFile()
+            self.__loadConfig(self.configFile.filePath)
         

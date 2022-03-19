@@ -15,5 +15,12 @@
         <tmxFile id="TestTexts"/>
       </content>
     </page>
+    <page id="fgfdg" layoutId="MainLayout" visuId="Visualization">
+      <content id="dfgdfg" areaId="GlobalHeaderArea">
+        <dataBinding id="dfgdfg_binding"/>
+        <eventBinding id="dfgdfg_eventBinding"/>
+        <tmxFile id="dfgdfgTexts"/>
+      </content>
+    </page>
   </pages>
 </configuration>

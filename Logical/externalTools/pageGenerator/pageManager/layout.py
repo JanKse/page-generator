@@ -1,5 +1,5 @@
 from xmlFile import XmlFile
-from pageSystem.layoutArea import LayoutArea
+from pageManager.layoutArea import LayoutArea
 
 
 class Layout(XmlFile):

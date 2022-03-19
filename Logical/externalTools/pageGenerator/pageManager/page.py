@@ -1,9 +1,9 @@
 from constants import LAYOUT_SUFFIX, MAPPVIEW_PATH
 from lxml.builder import E, ElementMaker
 from lxml import etree
-from pageSystem.content import Content
+from pageManager.content import Content
 from xmlFile import XmlFile
-from pageSystem.layout import Layout
+from pageManager.layout import Layout
 from pathlib import Path
 
 

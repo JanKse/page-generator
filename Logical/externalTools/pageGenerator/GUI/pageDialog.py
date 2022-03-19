@@ -4,10 +4,10 @@ from PySide6.QtGui import QStandardItemModel
 import PySide6.QtCore as QtCore
 from GUI.configModel import Item
 from GUI.contentTableItemDelafate import ContentTableViewItemDelagate
-from pageSystem.content import Content
-from pageSystem.page import Page
+from pageManager.content import Content
+from pageManager.page import Page
 from constants import CONTENT_AREA_LIST_ROLE, CONTENT_AREA_TYPE, CONTENT_ROLE, CONTENT_SUFFIX, CONTENT_TYPE, MAPPVIEW_PATH, PAGE_SUFFIX, TYPE_ROLE
-from pageSystem.pageSystem import PageManager
+from pageManager.pageManager import PageManager
 
 
 class PageDialog(QDialog):

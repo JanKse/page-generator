@@ -1,7 +1,7 @@
 from constants import DEFAULT_TEXT_CONFIG_FILE
-from packageSystem.packageSystem import PackageSystem
-from pageSystem.pageSystem import PageManager
-from textSystem.textConfig import TextConfig
+from packageSystem.packageManager import PackageManager
+from pageManager.pageManager import PageManager
+from textManager.textConfig import TextConfig
 from configFile.configFile import ConfigFile
 import argparse
 from PySide6.QtWidgets import QApplication
@@ -25,18 +25,14 @@ def main():
         configFile.loadXmlFile()
         configFile.objectify()
 
-        pageSystem = PageManager(configFile.pageList)
-        pageSystem.createPages()
-        # pageSystem.createContents()
-        # pageSystem.createDataBindings()
-        # pageSystem.createEventBindings()
-        # pageSystem.createTmxFiles()
+        pageManager = PageManager(configFile.pageList)
+        pageManager.createPages()
 
         #Maybe unnecessary
-        #pageSystem.visFileWatcher(PROJECT_ROOT_PATH + '\\Physical\\Config1\\X20CP1586\\mappView\\visualization\\visualization.vis')
+        #pageManager.visFileWatcher(PROJECT_ROOT_PATH + '\\Physical\\Config1\\X20CP1586\\mappView\\visualization\\visualization.vis')
 
-        textConfiFile = TextConfig(configFile.configPath + '\\TextSystem\\' + DEFAULT_TEXT_CONFIG_FILE)
-        packageSystem = PackageSystem()
+        textConfiFile = TextConfig(configFile.configPath + '\\textSystem\\' + DEFAULT_TEXT_CONFIG_FILE)
+        packageSystem = PackageManager()
 
         if configFile.allowTextConfigWatcher:
             textConfiFile.textConfigWatcher(printChanges=True)

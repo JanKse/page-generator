@@ -1,10 +1,10 @@
 from pathlib import Path
 from constants import LAYOUT_SUFFIX, MAPPVIEW_PATH, PACKAGE_SUFFIX, VISU_PACKAGE_TYPE
 from packageSystem.package import Package
-from pageSystem.page import Page
-from pageSystem.content import Content
-from pageSystem.visFile import VisFile
-from textSystem.tmxFile import TmxFile
+from pageManager.page import Page
+from pageManager.content import Content
+from pageManager.visFile import VisFile
+from textManager.tmxFile import TmxFile
 
 
 class PageManager():
