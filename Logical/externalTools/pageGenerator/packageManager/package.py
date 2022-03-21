@@ -2,8 +2,8 @@ from directory import Directory
 from pathlib import Path
 from lxml import etree
 from lxml.builder import E
-from constants import AS_ELEMENT, PACKAGE_SUFFIX
-from packageSystem.packageObject import PackageObject
+from constants import AS_ELEMENT, DATA_OBJECT_SUFFIX, PACKAGE_OBJECT_DATA_OBJECT_TYPE, PACKAGE_OBJECT_DIRECTORY_TYPE, PACKAGE_OBJECT_FILE_TYPE, PACKAGE_SUFFIX
+from packageManager.packageObject import PackageObject
 from xmlFile import XmlFile
 
 
@@ -20,10 +20,19 @@ class Package(XmlFile):
         """Get objects (files) list of directory"""
         try:
             dirPath = Path(self.dirName)
+            fileType = ''
             for file in dirPath.iterdir():
                 if file.suffix == PACKAGE_SUFFIX:
                     continue
-                fileType = 'File' if file.is_file() else 'Package'
+                if file.is_file():
+                    fileType = PACKAGE_OBJECT_FILE_TYPE
+                if file.is_dir():
+                    dir = Directory(dirPath)
+                    fileType = PACKAGE_OBJECT_DIRECTORY_TYPE
+                    for suffix in DATA_OBJECT_SUFFIX:
+                        if dir.containsSuffix(suffix):
+                            fileType = PACKAGE_OBJECT_DATA_OBJECT_TYPE
+
                 self.packageObjects.append(PackageObject(file.name, fileType))
         except FileNotFoundError as err:
             print(err)
@@ -78,8 +87,7 @@ class Package(XmlFile):
                 E.Objects(*[E.Object(object.name, Type=object.type) for object in self.packageObjects]), xmlns="http://br-automation.co.at/AS/Package"))
         packageTree.addprevious(AS_ELEMENT)
 
-        packageDir = Directory(self.dirName)
-        if packageDir.getPackageType() != '':
+        if self.packageType != '':
             packageTree.set('SubType', self.packageType)
             packageTree.set('PackageType', self.packageType)
         self.xmlTree = etree.ElementTree(packageTree)

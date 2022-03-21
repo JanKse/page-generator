@@ -28,14 +28,16 @@ GLOBAL_BINDING_DICT_NAME = 'GlobalBinding'
 DEFAULT_TEXT_CONFIG_FILE = 'TC.textconfig'
 TEXT_FILE_NAME_SUFFIX = 'Texts'
 
-PACKAGE_INGORE_DIRS = {'Temp', 'Diagnosis', 'Binaries', 'as', '.git', '__pycache__', '.vscode', '.obsidian', 'Libraries', 'Motion', 'SafeLOGIC-1'}
-
+PACKAGE_INGORE_DIRS = {'Temp', 'Diagnosis', 'Binaries', 'as', '.git', '__pycache__', '.vscode', '.obsidian', 'Libraries', 'Motion', 'SafeLOGIC-1', '.venv'}
+DATA_OBJECT_SUFFIX = {'.apt', '.ax', '.ett', '.dat'}
 # package types
 PROGRAM_PACKAGE_TYPE = 'Program'
 AREA_CONTENT_PACKAGE_TYPE = 'AreaContentsPackage'
 PAGE_PACKAGE_TYPE = 'PagePackage'
 VISU_PACKAGE_TYPE = 'VisualizationPackage'
-
+PACKAGE_OBJECT_FILE_TYPE = 'File'
+PACKAGE_OBJECT_DATA_OBJECT_TYPE = 'DataObject'
+PACKAGE_OBJECT_DIRECTORY_TYPE = 'Package'
 # Versions
 TMX_VERSION = '1.4'
 TMX_CREATION_TOOL_VERSION = '4.2'

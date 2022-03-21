@@ -6,14 +6,15 @@ from constants import CONTENT_AREA_LIST_ROLE, CONTENT_AREA_TYPE, CONTENT_ROLE, C
 
 
 class ContentTableViewItemDelagate(QStyledItemDelegate):
-    def __init__(self, parent=None):
+    def __init__(self, parent=None) -> None:
         super(ContentTableViewItemDelagate, self).__init__(parent)
 
-    def initStyleOption(self, option, index):
+    def initStyleOption(self, option, index) -> None:
         option.font.setWeight(QFont.Bold)
         super(ContentTableViewItemDelagate, self).initStyleOption(option, index)
 
-    def createEditor(self, parent, option, index):
+    def createEditor(self, parent, option, index) -> any:
+        """Create editors for editing content and areaContent"""
         if not index.isValid():
             return False
         
@@ -27,16 +28,17 @@ class ContentTableViewItemDelagate(QStyledItemDelegate):
         else:
             return QStyledItemDelegate.createEditor(self, parent, option, index)
 
-    def setEditorData(self, editor, index):
+    def setEditorData(self, editor, index) -> None:
+        """Set data editor"""
         if index.data(TYPE_ROLE) == CONTENT_AREA_TYPE:
             editor.addItems(index.data(CONTENT_AREA_LIST_ROLE))
-            editor.addItem('None')
         if index.data(TYPE_ROLE) == CONTENT_TYPE:
             editor.setText(self.content.id)
         else:
             QStyledItemDelegate.setEditorData(self, editor, index)
 
-    def setModelData(self, editor, model, index):
+    def setModelData(self, editor, model, index) -> None:
+        """Set model data after editing"""
         if index.data(TYPE_ROLE) == CONTENT_AREA_TYPE:
             model.setData(index, editor.currentText(), QtCore.Qt.DisplayRole)
         if index.data(TYPE_ROLE) == CONTENT_TYPE:

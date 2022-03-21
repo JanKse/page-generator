@@ -1,7 +1,7 @@
 from directory import Directory
 from pathlib import Path
 from constants import PACKAGE_DEFAULT_NAME, PACKAGE_INGORE_DIRS, PACKAGE_SUFFIX, PROGRAM_PACKAGE_TYPE, PROJECT_ROOT_PATH
-from packageSystem.package import Package
+from packageManager.package import Package
 
 
 class PackageManager():

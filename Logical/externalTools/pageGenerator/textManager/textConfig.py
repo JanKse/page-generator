@@ -16,7 +16,6 @@ class TextConfig(XmlFile):
         super().__init__(filePath)
         self.defaultLanguage = ''
         self.fallbackLanguage = ''
-        
         self.targetLanguages = set()
         self.tmxFiles = set()
 
@@ -42,6 +41,7 @@ class TextConfig(XmlFile):
         try:
             tmxPaths = Path(dirPath).rglob('*' + TEXT_FILE_SUFFIX)
             tmxPaths = [file.relative_to('..\\..') for file in tmxPaths]
+            tmxPaths.sort()
             if tmxFormat:
                 tmxFiles = {str(tmxPath).replace('\\', '.') for tmxPath in tmxPaths}
             self.tmxFiles = tmxFiles
@@ -69,9 +69,9 @@ class TextConfig(XmlFile):
         # If .textconfig contains .tmx file which isn't in mappview directory removes it
         allFiles = set(targetFiles | self.tmxFiles)
         i, j = 0, 0
-        for file in allFiles:
-            if file in self.tmxFiles:
-                if file not in targetFiles:
+        for file in sorted(allFiles):
+            if file in sorted(self.tmxFiles):
+                if file not in sorted(targetFiles):
                     etree.SubElement(targetFilesE, 'Property', ID='', Value=file)
                     i += 1
             else:
@@ -88,8 +88,6 @@ class TextConfig(XmlFile):
         """Create xml tree with basic language configuration for .textConfig file"""
         # Get all tmx file of mappview directory
         self.getTmxFiles(MAPPVIEW_PATH)
-        # Get language configuration from config file
-        self.getLangConfig('Project.language')
         # Create configuration tree of file
         xmlTree = (
             E.Configuration(
@@ -104,12 +102,10 @@ class TextConfig(XmlFile):
                             ID='TargetFiles'),
                     ID='TextConfig', Type='TextConfig')))
         xmlTree.addprevious(AS_ELEMENT)
-
         self.xmlTree = etree.ElementTree(xmlTree)
 
     def textConfigWatcher(self, printChanges: bool = False) -> None:
         """Watching for new .tmx file of mappview file system"""
-
         if self.filePath.is_file():
             self.updateTmxFiles(printChanges)
         else:
