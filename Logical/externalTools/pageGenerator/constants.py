@@ -28,7 +28,7 @@ GLOBAL_BINDING_DICT_NAME = 'GlobalBinding'
 DEFAULT_TEXT_CONFIG_FILE = 'TC.textconfig'
 TEXT_FILE_NAME_SUFFIX = 'Texts'
 
-PACKAGE_INGORE_DIRS = {'Temp', 'Diagnosis', 'Binaries', 'as', '.git', '__pycache__', '.vscode', '.obsidian', 'Libraries', 'Motion', 'SafeLOGIC-1'}
+PACKAGE_INGORE_DIRS = {'Temp', 'Diagnosis', 'Binaries', 'as', '.git', '__pycache__', '.vscode', '.obsidian', 'Libraries', 'Motion', 'SafeLOGIC-1', '.venv'}
 
 # package types
 PROGRAM_PACKAGE_TYPE = 'Program'

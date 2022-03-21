@@ -1,4 +1,3 @@
-from copy import deepcopy
 from PySide6.QtWidgets import QLineEdit, QDialog, QFormLayout, QDialogButtonBox, QTableView, QHBoxLayout, QPushButton, QVBoxLayout, QLabel, QComboBox
 from PySide6.QtGui import QStandardItemModel
 import PySide6.QtCore as QtCore
@@ -11,8 +10,7 @@ from pageManager.pageManager import PageManager
 
 
 class PageDialog(QDialog):
-
-    def __init__(self, page: Page = None, parent=None,):
+    def __init__(self, page: Page = None, parent=None) -> None:
         super(PageDialog, self).__init__(parent)
         self.setWindowTitle("Page edit")
         self.setMinimumHeight(500)
@@ -41,20 +39,20 @@ class PageDialog(QDialog):
                 layoutId=self.layoutIdCombox.currentText(),
                 id=self.pageIdEdit.text())
             self.page.layout = self.page.getLayoutById()
-        
+
         self.contentTableView.setModel(self.contentModel)
         self.contentTableView.resizeColumnsToContents()
-            
 
-
-    def pageUI(self):
+    def pageUI(self) -> None:
+        """Init user interface of dialog for editing/creating pages"""
         self.mainVLayout = QVBoxLayout()
         self.pageEditSection()
         self.contentEditSection()
-        self.dialogButtons()
+        self.dialogButtonsSection()
         self.setLayout(self.mainVLayout)
 
-    def contentEditSection(self):
+    def contentEditSection(self) -> None:
+        """Part of UI for content editing"""
         self.contentTableView = QTableView()
         self.contentTableView.horizontalHeader().hide()
         self.contentTableView.verticalHeader().hide()
@@ -85,14 +83,15 @@ class PageDialog(QDialog):
         self.mainVLayout.addWidget(self.contentTableView)
         self.mainVLayout.addLayout(self.contentButtonGroup)
 
-    def deleteContent(self):
+    def deleteContent(self) -> None:
+        """Delete content action"""
         selectedRow = self.contentTableView.selectionModel().currentIndex().row()
         self.contentModel.removeRow(selectedRow)
-        
         self.contentModel.layoutChanged.emit()
         self.contentTableView.clearSelection()
 
-    def createContent(self):
+    def createContent(self) -> None:
+        """Create content action"""
         contentAreaItem = Item()
         contentAreaItem.setData('None')
         contentAreaItem.setData(CONTENT_AREA_TYPE, TYPE_ROLE)
@@ -101,12 +100,11 @@ class PageDialog(QDialog):
         contentItem.setData('BlankContent')
         contentItem.setData(Content(str(self.page.dirName) + '\\' + contentItem.data(QtCore.Qt.DisplayRole) + CONTENT_SUFFIX), CONTENT_ROLE)
         contentItem.setData(CONTENT_TYPE, TYPE_ROLE)
-
         self.contentModel.appendRow([contentAreaItem, contentItem])
         self.contentModel.layoutChanged.emit()
 
-
-    def pageEditSection(self):
+    def pageEditSection(self) -> None:
+        """Part of UI for editing page details"""
         self.formLayout = QFormLayout()
         self.pageIdEdit = QLineEdit()
         self.pageIdEdit.setPlaceholderText('Page id')
@@ -131,28 +129,24 @@ class PageDialog(QDialog):
         self.formLayout.addRow('<b>Page id :</b>', self.pageIdEdit)
         self.formLayout.addRow('<b>Visualization id :</b>', self.visuIdCombox)
         self.formLayout.addRow('<b>Page file path: </b>', self.filePathEdit)
-
         self.formLayout.addRow('<b>Layout id: </b>', self.layoutIdCombox)
         self.mainVLayout.addLayout(self.formLayout)
 
-    def dialogButtons(self):
-
+    def dialogButtonsSection(self) -> None:
+        """Dialog buttuns for save or cancel changes"""
         QBtns = QDialogButtonBox.Save | QDialogButtonBox.Cancel
         self.buttonBox = QDialogButtonBox(QBtns)
         self.buttonBox.accepted.connect(self.accept)
         self.buttonBox.rejected.connect(self.reject)
         self.mainVLayout.addWidget(self.buttonBox)
 
-    def accept(self):
+    def accept(self) -> None:
+        """Save changes action"""
         if self.page is not None:
             self.page.id = self.pageIdEdit.text()
             self.page.visuId = self.visuIdCombox.currentText()
             self.page.layoutId = self.layoutIdCombox.currentText()
             self.page.filePath = self.filePathEdit.text()
-        
-            
-            
-
         # Update contents after saving
         newContentDict = {}
         for iRow in range(self.contentModel.rowCount()):
@@ -160,24 +154,24 @@ class PageDialog(QDialog):
             content = self.contentModel.item(iRow, 1).data(CONTENT_ROLE)
             newContentDict[contentArea] = content
         self.page.contentDict = newContentDict
-
         super().accept()
 
-    def pageIdChanged(self, text):
+    def pageIdChanged(self, text) -> None:
+        """Update page id part of page path"""
         pageDir = MAPPVIEW_PATH + '\\' + self.visuIdCombox.currentText() + '\\pages\\' + text + '\\'
         pagePath = pageDir + text + PAGE_SUFFIX
         self.filePathEdit.setText(pagePath)
 
-    def visuIdChanged(self, text):
+    def visuIdChanged(self, text) -> None:
+        """Update vusi id part of page path"""
         pageDir = MAPPVIEW_PATH + '\\' + text + '\\pages\\' + self.pageIdEdit.text() + '\\'
         pagePath = pageDir + self.pageIdEdit.text() + PAGE_SUFFIX
         self.filePathEdit.setText(pagePath)
-    
-    def layoutIdChanged(self, text):
+
+    def layoutIdChanged(self, text) -> None:
+        """Reload content after layout changed"""
         self.contentModel.clear()
         self.page.layoutId = text
         self.page.layout = self.page.getLayoutById()
         if text != self.layoutIdCombox.currentText():
             self.page.contentDict.clear()
-        
-        

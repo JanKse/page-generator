@@ -1,6 +1,6 @@
 from pathlib import Path
 from constants import LAYOUT_SUFFIX, MAPPVIEW_PATH, PACKAGE_SUFFIX, VISU_PACKAGE_TYPE
-from packageSystem.package import Package
+from packageManager.package import Package
 from pageManager.page import Page
 from pageManager.content import Content
 from pageManager.visFile import VisFile

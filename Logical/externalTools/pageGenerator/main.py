@@ -1,5 +1,5 @@
 from constants import DEFAULT_TEXT_CONFIG_FILE
-from packageSystem.packageManager import PackageManager
+from packageManager.packageManager import PackageManager
 from pageManager.pageManager import PageManager
 from textManager.textConfig import TextConfig
 from configFile.configFile import ConfigFile
@@ -32,12 +32,12 @@ def main():
         #pageManager.visFileWatcher(PROJECT_ROOT_PATH + '\\Physical\\Config1\\X20CP1586\\mappView\\visualization\\visualization.vis')
 
         textConfiFile = TextConfig(configFile.configPath + '\\textSystem\\' + DEFAULT_TEXT_CONFIG_FILE)
-        packageSystem = PackageManager()
+        packageManager = PackageManager()
 
         if configFile.allowTextConfigWatcher:
             textConfiFile.textConfigWatcher(printChanges=True)
         if configFile.allowPackageWatcher:
-            packageSystem.packageWatcher()
+            packageManager.packageWatcher()
 
 
 if __name__ == '__main__':

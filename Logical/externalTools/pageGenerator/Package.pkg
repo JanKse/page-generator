@@ -6,7 +6,7 @@
     <Object Type="File">constants.py</Object>
     <Object Type="File">functions.py</Object>
     <Object Type="File">main.py</Object>
-    <Object Type="Package">packageSystem</Object>
+    <Object Type="Package">packageManager</Object>
     <Object Type="File">poetry.lock</Object>
     <Object Type="File">pyproject.toml</Object>
     <Object Type="File">setup.cfg</Object>
@@ -19,5 +19,6 @@
     <Object Type="Package">pageManager</Object>
     <Object Type="Package">XMLSchemas</Object>
     <Object Type="Package">GUI</Object>
+    <Object Type="Package">.venv</Object>
   </Objects>
 </Package>

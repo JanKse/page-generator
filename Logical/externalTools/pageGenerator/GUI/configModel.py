@@ -15,10 +15,11 @@ class ConfigModel():
 
 
 class Item(QStandardItem):
+    """Reimplemantion of QStandardItem class"""
     def __init__(self, parent=None):
         super(Item, self).__init__(parent)
 
-    def clone(self):
+    def clone(self) -> any:
         return Item()
 
     def setData(self, value: any, role: int = QtCore.Qt.DisplayRole) -> None:
@@ -26,7 +27,3 @@ class Item(QStandardItem):
 
     def data(self, role: int) -> any:
         return super().data(role)
-
-
-
-

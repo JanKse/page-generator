@@ -3,7 +3,7 @@ from pathlib import Path
 from lxml import etree
 from lxml.builder import E
 from constants import AS_ELEMENT, PACKAGE_SUFFIX
-from packageSystem.packageObject import PackageObject
+from packageManager.packageObject import PackageObject
 from xmlFile import XmlFile
 
 
