@@ -34,6 +34,9 @@
       <Property ID="TargetFile[19]" Value="mappView.Resources.Texts.HeavyTowerTexts.GlobalTexts.LoginSystemText.tmx"/>
       <Property ID="TargetFile[20]" Value="mappView.Visualization.Resources.Texts.Test3Texts.TestTexts.tmx"/>
       <Property ID="TargetFile[21]" Value="mappView.Visualization.Resources.Texts.fgfdgTexts.dfgdfgTexts.tmx"/>
+      <Property ID="TargetFile[22]" Value="mappView.Visualization.Resources.Texts.TestPage.TestPageEntryContentTexts.tmx"/>
+      <Property ID="TargetFile[23]" Value="mappView.Visualization.Resources.Texts.abcdTexts.MainContentTexts.tmx"/>
+      <Property ID="TargetFile[24]" Value="mappView.Visualization.Resources.Texts.xyzTexts.asdaTexts.tmx"/>
     </Group>
   </Element>
 </Configuration>

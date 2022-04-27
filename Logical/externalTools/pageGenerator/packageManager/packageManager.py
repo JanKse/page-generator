@@ -1,6 +1,6 @@
 from directory import Directory
 from pathlib import Path
-from constants import PACKAGE_DEFAULT_NAME, PACKAGE_INGORE_DIRS, PACKAGE_SUFFIX, PROGRAM_PACKAGE_TYPE, PROJECT_ROOT_PATH
+from constants import PACKAGE_DEFAULT_NAME, PACKAGE_INGORE_DIRS, PACKAGE_SUFFIX, PROGRAM_PACKAGE_TYPE, PROJECT_ROOT_PATH, DATA_OBJECT_PACKAGE_TYPE
 from packageManager.package import Package
 
 
@@ -18,7 +18,7 @@ class PackageManager():
         for file in rootPath.iterdir():
             if file.is_dir():
                 dir = Directory(file)
-                if (file.name in PACKAGE_INGORE_DIRS) or (dir.getPackageType() == PROGRAM_PACKAGE_TYPE):
+                if (file.name in PACKAGE_INGORE_DIRS) or (dir.getPackageType() == PROGRAM_PACKAGE_TYPE) or dir.getPackageType() == DATA_OBJECT_PACKAGE_TYPE:
                     continue
                 if dir.containsSuffix(PACKAGE_SUFFIX):
                     dirPath = Path(file)

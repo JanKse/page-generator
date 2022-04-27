@@ -3,5 +3,10 @@
 <Package xmlns="http://br-automation.co.at/AS/Package">
   <Objects>
     <Object Type="File">PackageTree.PNG</Object>
+    <Object Type="File">ContentPropEditor.jpg</Object>
+    <Object Type="File">EventEditor.jpg</Object>
+    <Object Type="File">ContentEditor.jpg</Object>
+    <Object Type="File">PagePropEditor.jpg</Object>
+    <Object Type="File">Group 1.jpg</Object>
   </Objects>
 </Package>

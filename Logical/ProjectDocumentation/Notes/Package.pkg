@@ -11,5 +11,11 @@
     <Object Type="File">Osnova.md</Object>
     <Object Type="File">configFile.md</Object>
     <Object Type="File">Layouts.md</Object>
+    <Object Type="File">DataBinding.md</Object>
+    <Object Type="File">Contents.md</Object>
+    <Object Type="File">MappView.md</Object>
+    <Object Type="File">Pages.md</Object>
+    <Object Type="File">EventBinding.md</Object>
+    <Object Type="File">UML.md</Object>
   </Objects>
 </Package>

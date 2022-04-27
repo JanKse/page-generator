@@ -10,5 +10,8 @@
     <Object Type="Package">Test</Object>
     <Object Type="Package">Test3</Object>
     <Object Type="Package">fgfdg</Object>
+    <Object Type="Package">xyz</Object>
+    <Object Type="Package">abcdaa</Object>
+    <Object Type="Package">abcd</Object>
   </Objects>
 </Package>
