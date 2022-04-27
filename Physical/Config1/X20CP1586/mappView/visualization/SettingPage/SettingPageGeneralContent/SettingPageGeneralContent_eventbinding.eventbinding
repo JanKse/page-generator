@@ -1,4 +1,15 @@
-<?xml version='1.0' encoding='UTF-8'?>
-<EventBindingSet xmlns="http://www.br-automation.com/iat2014/eventbinding/v2" xmlns:types="http://www.br-automation.com/iat2015/widgetTypes/v2" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" id="SettingPageGeneralContent_eventbinding">
-  <Bindings/>
+﻿<?xml version="1.0" encoding="utf-8"?>
+<EventBindingSet id="SettingPageGeneralContent_eventbinding" xmlns="http://www.br-automation.com/iat2014/eventbinding/v2" xmlns:types="http://www.br-automation.com/iat2015/widgetTypes/v2" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <Bindings>
+    <EventBinding id="EventBinding_2">
+      <Source xsi:type="widgets.brease.Button.Event" contentRefId="SettingPageGeneralContent" widgetRefId="Button1" event="Click" />
+      <EventHandler>
+        <Action>
+          <Target xsi:type="opcUa.NodeAction" refId="::AsGlobalPV:Test">
+            <Method xsi:type="opcUa.NodeAction.SetValueNumber" value="10" />
+          </Target>
+        </Action>
+      </EventHandler>
+    </EventBinding>
+  </Bindings>
 </EventBindingSet>

@@ -1,19 +1,19 @@
 from pathlib import Path
-from constants import AREA_CONTENT_PACKAGE_TYPE, PAGE_PACKAGE_TYPE, PROGRAM_PACKAGE_TYPE, PROGRAM_SUFFIX, PAGE_SUFFIX, CONTENT_SUFFIX
+from constants import AREA_CONTENT_PACKAGE_TYPE, DATA_OBJECT_PACKAGE_TYPE, DATA_OBJECT_SUFFIX, PAGE_PACKAGE_TYPE, PROGRAM_PACKAGE_TYPE, PROGRAM_SUFFIX, PAGE_SUFFIX, CONTENT_SUFFIX
 
 
 class Directory():
-    dir = Path
+    path = Path
 
     def __init__(self, dirPath: str) -> None:
         try:
-            self.dir = Path(dirPath)
+            self.path = Path(dirPath)
         except FileNotFoundError as err:
             print(err)
 
     def containsSuffix(self, suffix: str, printMsg=False) -> bool:
         """Check if directory contains any file with certain suffix"""
-        for file in self.dir.iterdir():
+        for file in self.path.iterdir():
             if file.suffix == suffix:
                 return True
         if printMsg:
@@ -31,5 +31,7 @@ class Directory():
         # is program package
         elif self.containsSuffix(PROGRAM_SUFFIX):
             return PROGRAM_PACKAGE_TYPE
+        elif [self.containsSuffix(suffix) for suffix in DATA_OBJECT_SUFFIX]:
+            return DATA_OBJECT_PACKAGE_TYPE
         else:
             return ''

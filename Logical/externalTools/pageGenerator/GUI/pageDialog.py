@@ -20,7 +20,7 @@ class PageDialog(QDialog):
         if self.page is not None:
             self.pageIdEdit.setText(page.id)
             self.visuIdCombox.setCurrentText(page.visuId)
-            self.layoutIdCombox.setCurrentText(page.layoutId)
+            self.layoutIdCombox.setCurrentText(page.layout.id)
             self.filePathEdit.setText(str(page.filePath))
             for contentAredId, content in self.page.contentDict.items():
                 contentAreaItem = Item()
@@ -38,7 +38,6 @@ class PageDialog(QDialog):
                 visuId=self.visuIdCombox.currentText(),
                 layoutId=self.layoutIdCombox.currentText(),
                 id=self.pageIdEdit.text())
-            self.page.layout = self.page.getLayoutById()
 
         self.contentTableView.setModel(self.contentModel)
         self.contentTableView.resizeColumnsToContents()
@@ -112,7 +111,7 @@ class PageDialog(QDialog):
         self.pageIdEdit.textChanged.connect(self.pageIdChanged)
 
         self.visuIdCombox = QComboBox()
-        self.visuIdCombox.addItems(PageManager.getProjectVis())
+        self.visuIdCombox.addItems(PageManager.getProjectVisu())
         self.visuIdCombox.setMinimumWidth(400)
         self.visuIdCombox.currentTextChanged.connect(self.visuIdChanged)
 
@@ -145,7 +144,7 @@ class PageDialog(QDialog):
         if self.page is not None:
             self.page.id = self.pageIdEdit.text()
             self.page.visuId = self.visuIdCombox.currentText()
-            self.page.layoutId = self.layoutIdCombox.currentText()
+            self.page.layout.id = self.layoutIdCombox.currentText()
             self.page.filePath = self.filePathEdit.text()
         # Update contents after saving
         newContentDict = {}
@@ -171,7 +170,7 @@ class PageDialog(QDialog):
     def layoutIdChanged(self, text) -> None:
         """Reload content after layout changed"""
         self.contentModel.clear()
-        self.page.layoutId = text
-        self.page.layout = self.page.getLayoutById()
+        self.page.layout.id = text
+        self.page.layout = self.page.getLayoutById(self.page.layout.id)
         if text != self.layoutIdCombox.currentText():
             self.page.contentDict.clear()

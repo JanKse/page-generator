@@ -1,8 +1,7 @@
 # Osnava
 ### 1. Úvod
-### 2.  B&R Automation studio
-### 3. Vývoj HMI aplikácií pomocou mappView
-#### 3.1 Porovnanie HMI aplikácií vytvorených vo visual components 4 a v mappView
+### 3. Vývoj HMI aplikácií  v prostredí MappView B&R Automation studio
+#### 3.1 mappView
 #### 3.2 Popis technologií využívané mappView
 ##### 3.2.1 HTML
 ##### 3.2.2 CSS

@@ -6,15 +6,15 @@ from xmlFile import XmlFile
 
 
 class ProjectLanguages(XmlFile):
-    projectLanguages: list[Language]
+    projectLanguageList: list[Language]
 
     def __init__(self, filePath: str) -> None:
         super().__init__(filePath)
-        self.projectLanguages = []
+        self.projectLanguageList = []
 
     def getLanguages(self) -> None:
         """Get default languages"""
-        self.projectLanguages = LANGUAGES
+        self.projectLanguageList = LANGUAGES
 
     def createXmlTree(self) -> None:
         """Create xml tree for language configuration"""
@@ -23,7 +23,7 @@ class ProjectLanguages(XmlFile):
         xmlTree = (E.Configuration())
         xmlTree.addprevious(AS_ELEMENT)
 
-        for projectLanguage in self.projectLanguages:
+        for projectLanguage in self.projectLanguageList:
             ElementE = etree.SubElement(xmlTree, 'Element', ID=projectLanguage.id, Type='Language')
             ElementE.append(etree.Element('Property', ID='LanguageName', Value=projectLanguage.name))
             ElementE.append(etree.Element('Property', ID='NativeName', Value=projectLanguage.nativeName))

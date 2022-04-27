@@ -187,6 +187,7 @@ class MainWindow(QMainWindow):
         self.configFile.configPath = self.model.projectConfigPath
         self.configFile.pageList = [self.model.pages.item(i).data(PAGE_ROLE) for i in range(self.model.pages.rowCount())]
         self.configFile.createXmlTree()
+        # print(self.configFile.xmlTree)
         self.configFile.saveFile()
         self.loadConfig(self.configFile.filePath)
 

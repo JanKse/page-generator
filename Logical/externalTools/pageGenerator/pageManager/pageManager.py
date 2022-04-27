@@ -50,7 +50,7 @@ class PageManager():
 
 
     @staticmethod
-    def getProjectVis() -> list[str]:
+    def getProjectVisu() -> list[str]:
         visuNames = []
         for dir in Path(MAPPVIEW_PATH).iterdir():
             if dir.is_dir():

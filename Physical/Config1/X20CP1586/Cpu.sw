@@ -5,4 +5,10 @@
   <TaskClass Name="Cyclic#2" />
   <TaskClass Name="Cyclic#3" />
   <TaskClass Name="Cyclic#4" />
+  <DataObjects>
+    <DataObject Name="DataObject" Source="DataObject.dob" Memory="UserROM" Language="Simple" />
+  </DataObjects>
+  <NcDataObjects>
+    <NcDataObject Name="AxInit" Source="AxInit.dob" Memory="UserROM" Language="Ax" />
+  </NcDataObjects>
 </SwConfiguration>

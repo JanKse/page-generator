@@ -9,5 +9,6 @@
     <Object Type="File">visualization.vis</Object>
     <Object Type="Package">Test</Object>
     <Object Type="Package">Test3</Object>
+    <Object Type="Package">fgfdg</Object>
   </Objects>
 </Package>

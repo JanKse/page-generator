@@ -2,18 +2,18 @@ from directory import Directory
 from pathlib import Path
 from lxml import etree
 from lxml.builder import E
-from constants import AS_ELEMENT, DATA_OBJECT_SUFFIX, PACKAGE_OBJECT_DATA_OBJECT_TYPE, PACKAGE_OBJECT_DIRECTORY_TYPE, PACKAGE_OBJECT_FILE_TYPE, PACKAGE_SUFFIX
+from constants import AS_ELEMENT, DATA_OBJECT_PACKAGE_TYPE, PACKAGE_OBJECT_DATA_OBJECT_TYPE, PACKAGE_OBJECT_DIRECTORY_TYPE, PACKAGE_OBJECT_FILE_TYPE, PACKAGE_SUFFIX
 from packageManager.packageObject import PackageObject
 from xmlFile import XmlFile
 
 
 class Package(XmlFile):
-    packageObjects: list[PackageObject]
+    packageObjectList: list[PackageObject]
     packageType: str
 
     def __init__(self, filePath) -> None:
         super().__init__(filePath)
-        self.packageObjects = []
+        self.packageObjectList = []
         self.packageType = Directory(self.dirName).getPackageType()
 
     def getObjects(self) -> None:
@@ -27,19 +27,18 @@ class Package(XmlFile):
                 if file.is_file():
                     fileType = PACKAGE_OBJECT_FILE_TYPE
                 if file.is_dir():
-                    dir = Directory(dirPath)
-                    fileType = PACKAGE_OBJECT_DIRECTORY_TYPE
-                    for suffix in DATA_OBJECT_SUFFIX:
-                        if dir.containsSuffix(suffix):
-                            fileType = PACKAGE_OBJECT_DATA_OBJECT_TYPE
-
-                self.packageObjects.append(PackageObject(file.name, fileType))
+                    dir = Directory(str(dirPath))
+                    if dir.getPackageType() == DATA_OBJECT_PACKAGE_TYPE:
+                        fileType = PACKAGE_OBJECT_DATA_OBJECT_TYPE
+                    else:
+                        fileType = PACKAGE_OBJECT_DIRECTORY_TYPE
+                self.packageObjectList.append(PackageObject(file.name, fileType))
         except FileNotFoundError as err:
             print(err)
 
-    def __getIndexByName(self, name: str) -> int:
+    def getIndexByName(self, name: str) -> int:
         """Get object index (file) by name"""
-        for i, package in enumerate(self.packageObjects):
+        for i, package in enumerate(self.packageObjectList):
             if package.name == name:
                 return i
         return -1
@@ -58,7 +57,7 @@ class Package(XmlFile):
 
         # load files as object from directory
         self.getObjects()
-        dirObjects = {object.name for object in self.packageObjects}
+        dirObjects = {object.name for object in self.packageObjectList}
 
         allObjects = set(packageObjects | dirObjects)
         i, j = 0, 0
@@ -66,7 +65,7 @@ class Package(XmlFile):
             if object in dirObjects:
                 if object in packageObjects:
                     continue
-                etree.SubElement(objectsE, 'Object', Type=self.packageObjects[self.__getIndexByName(object)].type).text = object
+                etree.SubElement(objectsE, 'Object', Type=self.packageObjectList[self.getIndexByName(object)].type).text = object
                 i += 1
             else:
                 objs = objectsE.xpath('*[contains(text(),"' + object + '")]')
@@ -84,7 +83,7 @@ class Package(XmlFile):
         self.getObjects()
         packageTree = (
             E.Package(
-                E.Objects(*[E.Object(object.name, Type=object.type) for object in self.packageObjects]), xmlns="http://br-automation.co.at/AS/Package"))
+                E.Objects(*[E.Object(object.name, Type=object.type) for object in self.packageObjectList]), xmlns="http://br-automation.co.at/AS/Package"))
         packageTree.addprevious(AS_ELEMENT)
 
         if self.packageType != '':

@@ -1,4 +1,4 @@
-from constants import CONTENT_SUFFIX, DATA_BINDING_SUFFIX, EVENT_BINDING_SUFFIX, GLOBAL_BINDING_DICT_NAME, GLOBAL_CONTENT_PREFFIX, MAPPVIEW_PATH, PAGE_SUFFIX, PROJECT_ROOT_PATH, TEXT_FILE_NAME_SUFFIX, TEXT_FILE_SUFFIX
+from constants import CONTENT_SUFFIX, DATA_BINDING_SUFFIX, EVENT_BINDING_SUFFIX, GLOBAL_BINDING_DICT_NAME, GLOBAL_CONTENT_PREFFIX, MAPPVIEW_PATH, PAGE_SUFFIX, TEXT_FILE_NAME_SUFFIX, TEXT_FILE_SUFFIX
 from pageManager.dataBinding import DataBinding
 from pageManager.eventBinding import EventBinding
 from pageManager.page import Page
@@ -18,28 +18,26 @@ class ConfigFile(XmlFile):
     pageList: list[Page]
 
     def __init__(self, filePath: str = '') -> None:
-        self.filePath = filePath
-        super().__init__(self.filePath)
+        super().__init__(filePath)
         self.allowPackageWatcher = False
         self.allowTextConfigWatcher = False
         self.configPath = str
         self.pageList = []
-        self.contentList = []
 
     def objectify(self) -> None:
         """Create config file object from config.xml file"""
         configurationTree = self.xmlTree.getroot()
         # get package watcher permission
-        allowPackageWatcher = configurationTree.find('.//script//settings//packageWatcher').get('allow')
+        allowPackageWatcher = configurationTree.find('.//scriptSettings//packageWatcher').get('allow')
         # get text config permission
-        allowTextConfigWatcher = configurationTree.find('.//script//settings//textConfigWatcher').get('allow')
+        allowTextConfigWatcher = configurationTree.find('.//scriptSettings//textConfigWatcher').get('allow')
         # get config file path
-        self.configPath = configurationTree.find('.//script//settings//configPath').get('path')
+        self.configPath = configurationTree.find('.//scriptSettings//configPath').get('path')
 
         self.allowPackageWatcher = True if allowPackageWatcher == 'True' else False
         self.allowTextConfigWatcher = True if allowTextConfigWatcher == 'True' else False
 
-        currProjectVis = PageManager.getProjectVis()
+        currProjectVis = PageManager.getProjectVisu()
         currProjectLayouts = PageManager.getProjectLayouts()
         # get page info and page related contents info
         for confPage in configurationTree.iterfind('.//pages//page'):
@@ -99,25 +97,24 @@ class ConfigFile(XmlFile):
 
         configurationTree = self.xmlTree.getroot()
         # Update script settings
-        configurationTree.find('.//script//settings//packageWatcher').set('allow', str(self.allowPackageWatcher))
-        configurationTree.find('.//script//settings//textConfigWatcher').set('allow', str(self.allowTextConfigWatcher))
-        configurationTree.find('.//script//settings//configPath').set('path', self.configPath)
+        configurationTree.find('.//scriptSettings//packageWatcher').set('allow', str(self.allowPackageWatcher))
+        configurationTree.find('.//scriptSettings//textConfigWatcher').set('allow', str(self.allowTextConfigWatcher))
+        configurationTree.find('.//scriptSettings//configPath').set('path', self.configPath)
 
     def createXmlTree(self):
         configXmlTree = (
             E.configuration(
-                E.script(
-                    E.settings(
-                        E.packageWatcher(allow=str(self.allowPackageWatcher)),
-                        E.textConfigWatcher(allow=str(self.allowTextConfigWatcher)),
-                        E.configPath(path=self.configPath))),
+                E.scriptSettings(
+                    E.packageWatcher(allow=str(self.allowPackageWatcher)),
+                    E.textConfigWatcher(allow=str(self.allowTextConfigWatcher)),
+                    E.configPath(path=self.configPath)),
                 E.pages(
                     *[E.page(
                         *[E.content(
-                            E.dataBinding(id=content.id + '_binding'),
-                            E.eventBinding(id=content.id + '_eventBinding'),
+                            E.dataBinding(id=content.id),
+                            E.eventBinding(id=content.id),
                             E.tmxFile(id=content.id + TEXT_FILE_NAME_SUFFIX),
                             id=content.id, areaId=contentArea) for contentArea, content in page.contentDict.items()],
-                    id=page.id, layoutId=page.layoutId, visuId=page.visuId) for page in self.pageList])))
+                    id=page.id, layoutId=page.layout.id, visuId=page.visuId) for page in self.pageList])))
             
         self.xmlTree = etree.ElementTree(configXmlTree)

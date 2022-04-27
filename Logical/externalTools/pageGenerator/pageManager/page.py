@@ -9,7 +9,6 @@ from pathlib import Path
 
 class Page(XmlFile):
     id: str
-    layoutId: str
     visuId: str
     layout: Layout
     contentDict: dict[str, Content]
@@ -17,10 +16,9 @@ class Page(XmlFile):
     def __init__(self, filePath: str = None, id: str = None, layoutId: str = None, visuId: str = None) -> None:
         super().__init__(filePath)
         self.id = id
-        self.layoutId = layoutId
         self.visuId = visuId
         self.contentDict = {}
-        self.layout = self.getLayoutById()
+        self.layout = self.getLayoutById(layoutId)
 
     def createPageDir(self, printMsg: bool = False) -> None:
         """Create directory fo page"""
@@ -34,9 +32,9 @@ class Page(XmlFile):
         except FileExistsError as e:
             print(e)
 
-    def getLayoutById(self) -> Layout:
+    def getLayoutById(self, layoutId: str) -> Layout:
         """Get layout of page"""
-        layotPath = MAPPVIEW_PATH + '\\' + self.visuId + '\\layouts\\' + self.layoutId + LAYOUT_SUFFIX
+        layotPath = MAPPVIEW_PATH + '\\' + self.visuId + '\\layouts\\' + layoutId + LAYOUT_SUFFIX
         layout = Layout(layotPath)
         layout.loadXmlFile()
         layout.objectify()

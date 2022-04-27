@@ -1,4 +1,13 @@
-<?xml version='1.0' encoding='UTF-8'?>
-<Content xmlns="http://www.br-automation.com/iat2015/contentDefinition/v2" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:types="http://www.br-automation.com/iat2015/widgetTypes/v2" id="SettingPageGeneralContent" height="820" width="1680">
-  <Widgets/>
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Content id="SettingPageGeneralContent" height="820" width="1680" xmlns="http://www.br-automation.com/iat2015/contentDefinition/v2" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <Widgets>
+    <Widget xsi:type="widgets.brease.NumericInput" id="NumericInput1" top="50" left="50" width="160" zIndex="0" />
+    <Widget xsi:type="widgets.brease.Button" id="Button1" top="51" left="230" zIndex="1" text="Set value" style="Command" />
+    <Widget xsi:type="widgets.brease.NumericInput" id="NumericInput2" top="100" left="50" width="160" zIndex="2" />
+    <Widget xsi:type="widgets.brease.Button" id="Button2" top="101" left="230" zIndex="3" text="Set value" style="Command" />
+    <Widget xsi:type="widgets.brease.NumericInput" id="NumericInput3" top="150" left="50" width="160" zIndex="4" />
+    <Widget xsi:type="widgets.brease.Button" id="Button3" top="151" left="230" zIndex="5" text="Set value" style="Command" />
+    <Widget xsi:type="widgets.brease.NumericInput" id="NumericInput4" top="200" left="50" width="160" zIndex="6" />
+    <Widget xsi:type="widgets.brease.Button" id="Button4" top="201" left="230" zIndex="7" text="Set value" style="Command" />
+  </Widgets>
 </Content>

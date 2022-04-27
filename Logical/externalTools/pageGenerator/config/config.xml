@@ -1,25 +1,23 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <configuration>
-  <script>
-    <settings>
-      <packageWatcher allow="True"/>
-      <textConfigWatcher allow="True"/>
-      <configPath path="C:/Projects/personal/page-generator/Physical/Config1/X20CP1586"/>
-    </settings>
-  </script>
+  <scriptSettings>
+    <packageWatcher allow="True"/>
+    <textConfigWatcher allow="True"/>
+    <configPath path="C:/Projects/personal/page-generator/Physical/Config1/X20CP1586"/>
+  </scriptSettings>
   <pages>
-    <page id="Test3" layoutId="MainLayout" visuId="Visualization">
-      <content id="Test" areaId="MainArea">
-        <dataBinding id="Test_binding"/>
-        <eventBinding id="Test_eventBinding"/>
-        <tmxFile id="TestTexts"/>
+    <page id="abcd" layoutId="MainLayout" visuId="Visualization">
+      <content id="MainContent" areaId="MainArea">
+        <dataBinding id="MainContent"/>
+        <eventBinding id="MainContent"/>
+        <tmxFile id="MainContentTexts"/>
       </content>
     </page>
-    <page id="fgfdg" layoutId="MainLayout" visuId="Visualization">
-      <content id="dfgdfg" areaId="GlobalHeaderArea">
-        <dataBinding id="dfgdfg_binding"/>
-        <eventBinding id="dfgdfg_eventBinding"/>
-        <tmxFile id="dfgdfgTexts"/>
+    <page id="xyz" layoutId="MainLayout" visuId="Visualization">
+      <content id="asda" areaId="GlobalHeaderArea">
+        <dataBinding id="asda"/>
+        <eventBinding id="asda"/>
+        <tmxFile id="asdaTexts"/>
       </content>
     </page>
   </pages>

@@ -7,7 +7,7 @@ from textManager.projectLanguages import ProjectLanguages
 
 
 class TextConfig(XmlFile):
-    tmxFiles: set[str]
+    tmxFileSet: set[str]
     defaultLanguage: str
     fallbackLanguage: str
     targetLanguages: set[str]
@@ -17,9 +17,9 @@ class TextConfig(XmlFile):
         self.defaultLanguage = ''
         self.fallbackLanguage = ''
         self.targetLanguages = set()
-        self.tmxFiles = set()
+        self.tmxFileSet = set()
 
-    def __updateIds(self, tree: any) -> any:
+    def updateIds(self, tree: any) -> any:
         """Update all tmx ids in xml tree"""
         targetFilesE = tree.find('.//Group[@ID="TargetFiles"]')
         [target.set('ID', 'TargetFile[' + str(index) + ']') for index, target in enumerate(targetFilesE)]
@@ -31,9 +31,9 @@ class TextConfig(XmlFile):
         if not projectLanguagesFile.filePath.is_file():
             return -1
         projectLanguagesFile.getLanguages()
-        self.defaultLanguage = projectLanguagesFile.projectLanguages[0].id
-        self.fallbackLanguage = projectLanguagesFile.projectLanguages[1].id
-        for language in projectLanguagesFile.projectLanguages:
+        self.defaultLanguage = projectLanguagesFile.projectLanguageList[0].id
+        self.fallbackLanguage = projectLanguagesFile.projectLanguageList[1].id
+        for language in projectLanguagesFile.projectLanguageList:
             self.targetLanguages.add(language.id)
 
     def getTmxFiles(self, dirPath: str, tmxFormat: bool = True) -> None:
@@ -44,7 +44,7 @@ class TextConfig(XmlFile):
             tmxPaths.sort()
             if tmxFormat:
                 tmxFiles = {str(tmxPath).replace('\\', '.') for tmxPath in tmxPaths}
-            self.tmxFiles = tmxFiles
+            self.tmxFileSet = tmxFiles
         except FileNotFoundError as err:
             print(err)
 
@@ -67,10 +67,10 @@ class TextConfig(XmlFile):
         self.getTmxFiles(MAPPVIEW_PATH)
         # If mappview directory contains .tmx file which isn't in .textconfig add it
         # If .textconfig contains .tmx file which isn't in mappview directory removes it
-        allFiles = set(targetFiles | self.tmxFiles)
+        allFiles = set(targetFiles | self.tmxFileSet)
         i, j = 0, 0
         for file in sorted(allFiles):
-            if file in sorted(self.tmxFiles):
+            if file in sorted(self.tmxFileSet):
                 if file not in sorted(targetFiles):
                     etree.SubElement(targetFilesE, 'Property', ID='', Value=file)
                     i += 1
@@ -82,7 +82,7 @@ class TextConfig(XmlFile):
             if i > 0 or j > 0:
                 print('-' * 20)
                 print(f'{self.filePath} : added {i} tmx | removed {j} tmx')
-        self.xmlTree = etree.ElementTree(self.__updateIds(xmlTree))
+        self.xmlTree = etree.ElementTree(self.updateIds(xmlTree))
 
     def createXmlTree(self) -> None:
         """Create xml tree with basic language configuration for .textConfig file"""
@@ -98,7 +98,7 @@ class TextConfig(XmlFile):
                         E.Group(*[E.Property(ID='TargetLanguage[' + i + ']', Value=targetLanguage) for i, targetLanguage in enumerate(self.targetLanguage)],
                                 ID='TargetLanguages'),
                         ID='Languages'),
-                    E.Group(*[E.Property(ID='TargetFile[' + i + ']', Value=tmxFile) for i, tmxFile in enumerate(self.tmxFiles)],
+                    E.Group(*[E.Property(ID='TargetFile[' + i + ']', Value=tmxFile) for i, tmxFile in enumerate(self.tmxFileSet)],
                             ID='TargetFiles'),
                     ID='TextConfig', Type='TextConfig')))
         xmlTree.addprevious(AS_ELEMENT)

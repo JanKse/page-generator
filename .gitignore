@@ -12,7 +12,7 @@ Temp
 BusNavigator.xostd
 *.set
 
-#Scritp File
+#Scritp Files
 *__pycache__
 *.obsidian
 *.vscode

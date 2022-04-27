@@ -7,7 +7,7 @@ import PySide6.QtCore as QtCore
 AS_ELEMENT = etree.ProcessingInstruction('AutomationStudio', 'FileVersion="4.9"')
 
 LANGUAGES = [Language('en', 'English', 'English', True),
-             Language('cs', 'Czech', 'čeština', False),
+             Language('cs', 'CzAAech', 'čeština', False),
              Language('de', 'German', 'Deutsch', False)]
 
 MAPPVIEW_PATH = '..\\..\\mappView'
@@ -29,12 +29,13 @@ DEFAULT_TEXT_CONFIG_FILE = 'TC.textconfig'
 TEXT_FILE_NAME_SUFFIX = 'Texts'
 
 PACKAGE_INGORE_DIRS = {'Temp', 'Diagnosis', 'Binaries', 'as', '.git', '__pycache__', '.vscode', '.obsidian', 'Libraries', 'Motion', 'SafeLOGIC-1', '.venv'}
-DATA_OBJECT_SUFFIX = {'.apt', '.ax', '.ett', '.dat'}
+DATA_OBJECT_SUFFIX = {'.apt', '.ax', '.ett', '.dat', '.dob'}
 # package types
 PROGRAM_PACKAGE_TYPE = 'Program'
 AREA_CONTENT_PACKAGE_TYPE = 'AreaContentsPackage'
 PAGE_PACKAGE_TYPE = 'PagePackage'
 VISU_PACKAGE_TYPE = 'VisualizationPackage'
+DATA_OBJECT_PACKAGE_TYPE = 'DataObject'
 PACKAGE_OBJECT_FILE_TYPE = 'File'
 PACKAGE_OBJECT_DATA_OBJECT_TYPE = 'DataObject'
 PACKAGE_OBJECT_DIRECTORY_TYPE = 'Package'

@@ -10,6 +10,7 @@ class Content(XmlFile):
     id: str
     height: int
     width: int
+    areaId: str
     dataBinding: DataBinding
     eventBinding: EventBinding
     tmxFile: TmxFile
@@ -19,6 +20,7 @@ class Content(XmlFile):
         self.id = self.filePath.stem
         self.height = 0
         self.width = 0
+        self.areaId = ''
         self.dataBinding = None
         self.eventBinding = None
         self.tmxFile = None

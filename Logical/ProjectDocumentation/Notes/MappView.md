@@ -1,0 +1,11 @@
+# MappView
+MappView je integrované prostredie pre vývoj HMI aplikácií a tvorbu uživateľských rozhraní pre stroje. Toto prostredie sa nachádza už existujúcom vývojovom prostredií B&R Automation studio. MappView ma modulárnu štruktúru, ktorá dovoľuje sledovanie a prevádzkovanie technologických procesov. V mappView je obsah vizualizácie kompletne oddelený od logiky riadenia stroja. Táto modularita ma tiež výhodu, že jednotlive prvky vizualizácie môžme upravovať separátne a taktiež tieto prvky využívať opakovanie na roznych časťiach vizualizácie, čo výrazne redukuje čas na vývoj takejto aplikácie. MappView je postavené na webochých technológia HTML, CSS a Javascript ale poskytuje automatizačným inžinierom nástroje na tvorbu efektívnych, intiutivných a vďaka webovým technológiam ľahko prístupných HMI aplikácií.
+
+**Architektúra mappView**
+
+MappView architektúra je navhrnutá ako multi-klient/server a mulit-user model. Táto architektúra pozostáva s mappView servera a jedneho alebo viacerých mapView klientoch. MappView klientom môže byť akekoľvej zariadenie, na ktorom funguje internetový priehľadač (mobil, tablet, počítač adť.), čo razante zvyšuje prístupnosť ku vizualizácií stroja a dovoľuje zobrazovať vizualizície na viacerých zariadeniach simultánne. Stáva sa, že rôzny uživatelia vyžadujú personalizovaný obsah stránok. MappView na to využíva role, ktoré jasne definujú práva jednotlivých uživateľom. Týmto môže jednotlive prvky vizaulizácie konfigurovať pre práva konkretného uživateľa. 
+Prenos dát v mappView je založený na protokole OPC UA. OPC Unified Architecture je štandart pre shopnosť vzájomnú spoluprácu rôznych zariadení, ktorý poskytuje spoľahlivú a bezpečnú výmenu dát v priemyselnej automatizácií a v iných odvetiach. Tento štandart je platformovo nezávisli preto sa výužíva na komunikáciu zariadení od rôznych výrobcov.
+Jednotlivé dáta reprezentuje OPC UA uzol. Jedná sa o procesnú premmenú automatizačnej aplikácie, ktorá je dostupná skrz OPC UA systém. Túto premmenú môže zapisovať alebo čítať z OPC UA klienty ako OPC UA uzol. Tento uzol môže poskytovať informácie o fyzikálnej jednotke procesnej veličiny a tieť môže mať definovaný povelený interval hodnôt.
+
+
+![[MappviewArchitecture.drawio.png]]

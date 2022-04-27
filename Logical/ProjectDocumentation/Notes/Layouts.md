@@ -51,26 +51,3 @@ Skript najde veštky vytvorené layouty, a ponukne ich uživateľovi pri tvorbe 
 3.	Pätu
 Skript pri tvorbe prvej stránky vytvorí pre tieto 3 globálne oblasti 3 globálne obsahy. Ostatné oblasti budu lokálne pre každá stránku.
 
-#####  Class diagram
-```mermaid
-classDiagram
-	Area "1..*" --o "1" Layout
-	Layout "1..*" --o "1" Layouts
-	class Area{
-		+str id
-		+int height
-		+int weight
-	}
-	class Layout{
-		+str id
-		+str fileName
-		+int height
-		+int weight
-		+list[Area] areaList
-	}
-	class Layouts{
-		+list[Layout] layoutList 
-		+getLayouts()
-	 
-	 }
-```

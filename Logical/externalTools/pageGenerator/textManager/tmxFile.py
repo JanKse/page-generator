@@ -1,4 +1,3 @@
-from pathlib import Path
 from constants import TEXT_FILE_NAME_SUFFIX, TMX_CREATION_TOOL_VERSION, TMX_NOTE, TMX_VERSION
 from xmlFile import XmlFile
 from lxml.builder import E
@@ -10,7 +9,7 @@ class TmxFile(XmlFile):
 
     def __init__(self, filePath: str) -> None:
         super().__init__(filePath)
-        self.nameSpace = 'IAT/' + self.dirName.name + '/' + self.filePath.stem.replace(TEXT_FILE_NAME_SUFFIX, '')
+        self.nameSpace = ('IAT/' + self.dirName.name + '/' + self.filePath.stem).replace(TEXT_FILE_NAME_SUFFIX, '')
 
     def createXmlTree(self) -> None:
         """Create blank file for tmx file"""
