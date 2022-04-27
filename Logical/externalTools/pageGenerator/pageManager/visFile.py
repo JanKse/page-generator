@@ -1,6 +1,6 @@
 from lxml import etree
 from pathlib import Path
-from constants import CONTENT_SUFFIX, DATA_BINDING_SUFFIX, EVENT_BINDING_SUFFIX, MAPPVIEW_PATH, PAGE_SUFFIX, PROJECT_ROOT_PATH
+from constants import CONTENT_SUFFIX, DATA_BINDING_SUFFIX, EVENT_BINDING_SUFFIX, MAPPVIEW_PATH, PAGE_SUFFIX
 from xmlFile import XmlFile
 from lxml.builder import E, ElementMaker
 from lxml.etree import Comment
@@ -21,7 +21,7 @@ class VisFile(XmlFile):
         super().__init__(filePath)
         self.visuId = self.filePath.stem
         self.mappViewVisuPath = Path(MAPPVIEW_PATH + '\\' + self.visuId + '\\')
-        self.visuConfingPath = Path(PROJECT_ROOT_PATH + '\\Physical\\Config1\\X20CP1586\\mappView\\' + self.visuId + '\\')
+        self.visuConfingPath = Path(self.filePath.parent)
         self.pageList = self.getPageIds()
         self.contentList = self.getContentIds()
         self.dataBindingList = self.getDataBindingIds()

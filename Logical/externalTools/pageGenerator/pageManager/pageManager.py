@@ -1,19 +1,17 @@
 from pathlib import Path
-from constants import LAYOUT_SUFFIX, MAPPVIEW_PATH, PACKAGE_SUFFIX, VISU_PACKAGE_TYPE
+from constants import LAYOUT_SUFFIX, MAPPVIEW_PATH, PACKAGE_SUFFIX, VIS_FILE_SUFFIX, VISU_PACKAGE_TYPE
 from packageManager.package import Package
 from pageManager.page import Page
-from pageManager.content import Content
 from pageManager.visFile import VisFile
-from textManager.tmxFile import TmxFile
 
 
 class PageManager():
     pageList: list[Page]
-    visFile = VisFile
+    visFileList = list[VisFile]
 
     def __init__(self, pageList: list[Page]) -> None:
         self.pageList = pageList
-        self.visFile = None
+        self.visFileList = []
 
     def createPages(self) -> None:
         """Create page files from given content list"""
@@ -48,7 +46,6 @@ class PageManager():
                     content.tmxFile.createXmlTree()
                     content.tmxFile.saveFile()
 
-
     @staticmethod
     def getProjectVisu() -> list[str]:
         visuNames = []
@@ -71,18 +68,26 @@ class PageManager():
             layoutFiles = Path(MAPPVIEW_PATH).rglob('*' + LAYOUT_SUFFIX)
             layoutNames = [Path(layoutFile).stem for layoutFile in layoutFiles]
             return layoutNames
+        except FileNotFoundError as err:
+            print(err)
 
+    def getVisFiles(self, configPath: str):
+        try:
+            visFiles = Path(configPath).rglob('*' + VIS_FILE_SUFFIX)
+            visFilePaths = [str(Path(visFile)) for visFile in visFiles]
+            for visFilePath in visFilePaths:
+                self.visFileList.append(VisFile(visFilePath))
         except FileNotFoundError as err:
             print(err)
 
     # New update of mappview will do it for me
-    # def visFileWatcher(self, filePath: str) -> None:
-    #     """Whatching for changes in mappview config file"""
-    #     visFile = VisFile(filePath)
-    #     visFile.createXmlTree()
-    #     if visFile.filePath.is_file():
-    #         visFile.updateXmlTree()
-    #     else:
-    #         visFile.createXmlTree()
-    #         pass
-    #     visFile.saveFile()
+    def visFileWatcher(self, filePath: str) -> None:
+        """Whatching for changes in mappview config file"""
+        self.getVisFiles(configPath=filePath)
+
+        for visFile in self.visFileList:
+            if visFile.filePath.is_file():
+                visFile.updateXmlTree()
+            else:
+                visFile.createXmlTree()
+            visFile.saveFile()

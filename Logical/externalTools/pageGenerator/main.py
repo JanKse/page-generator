@@ -28,8 +28,7 @@ def main():
         pageManager = PageManager(configFile.pageList)
         pageManager.createPages()
 
-        #Maybe unnecessary
-        #pageManager.visFileWatcher(PROJECT_ROOT_PATH + '\\Physical\\Config1\\X20CP1586\\mappView\\visualization\\visualization.vis')
+        pageManager.visFileWatcher(configFile.configPath)
 
         textConfiFile = TextConfig(configFile.configPath + '\\textSystem\\' + DEFAULT_TEXT_CONFIG_FILE)
         packageManager = PackageManager()

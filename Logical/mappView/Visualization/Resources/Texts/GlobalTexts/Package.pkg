@@ -5,5 +5,8 @@
     <Object Type="File">GlobalFooterContentTexts.tmx</Object>
     <Object Type="File">GlobalHeaderContentTexts.tmx</Object>
     <Object Type="File">GlobalMenuContentTexts.tmx</Object>
+    <Object Type="File">GlobalFooterTexts.tmx</Object>
+    <Object Type="File">GlobalMenuTexts.tmx</Object>
+    <Object Type="File">GlobalHeaderTexts.tmx</Object>
   </Objects>
 </Package>

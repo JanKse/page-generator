@@ -5,5 +5,8 @@
     <Object Type="File">GlobalFooterContent.content</Object>
     <Object Type="File">GlobalHeaderContent.content</Object>
     <Object Type="File">GlobalMenuContent.content</Object>
+    <Object Type="File">GlobalMenu.content</Object>
+    <Object Type="File">GlobalHeader.content</Object>
+    <Object Type="File">GlobalFooter.content</Object>
   </Objects>
 </Package>
