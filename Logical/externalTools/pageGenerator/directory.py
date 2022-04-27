@@ -22,6 +22,11 @@ class Directory():
 
     def getPackageType(self) -> str:
         """Retrun string represetation of package/directory type"""
+
+        for suffix in DATA_OBJECT_SUFFIX:
+            if self.containsSuffix(suffix):
+                return DATA_OBJECT_PACKAGE_TYPE
+                
         # is page package
         if self.containsSuffix(PAGE_SUFFIX):
             return PAGE_PACKAGE_TYPE
@@ -31,7 +36,5 @@ class Directory():
         # is program package
         elif self.containsSuffix(PROGRAM_SUFFIX):
             return PROGRAM_PACKAGE_TYPE
-        elif [self.containsSuffix(suffix) for suffix in DATA_OBJECT_SUFFIX]:
-            return DATA_OBJECT_PACKAGE_TYPE
         else:
             return ''

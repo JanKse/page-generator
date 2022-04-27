@@ -49,6 +49,6 @@ class Page(XmlFile):
             E.Assignments(
                 *[E.Assignment(type='Content', areaRefId=areaId, baseContentRefId=content.id) for areaId, content in self.contentDict.items()
                     if len(self.contentDict) <= len(self.layout.areaList)]
-            ), layoutRefId=self.layoutId, id=self.id))
+            ), layoutRefId=self.layout.id, id=self.id))
         self.xmlTree = etree.ElementTree(pageTree)
     
