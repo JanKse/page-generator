@@ -21,7 +21,7 @@
   </Objects>
   <Configuration ModuleId="X20CP1586">
     <AutomationRuntime Version="C4.91"/>
-    <Build GccVersion="4.1.2"/>
+    <Build GccVersion="4.1.2" PreBuildStep="$(AS_PROJECT_PATH)/Logical/externalTools/pageGenerator/.venv/Scripts/python.exe $(AS_PROJECT_PATH)/Logical/externalTools/pageGenerator/main.py --no-gui&#13;&#10;"/>
     <DefaultTargetMemory Tasks="UserROM"/>
     <Transfer SavedOfflineInstallationFolder="" SavedPipDestinationFolder="" SavedRuntimeUtilityCenterPackagePath=""/>
     <Vc FirmwareVersion="V4.72.6"/>

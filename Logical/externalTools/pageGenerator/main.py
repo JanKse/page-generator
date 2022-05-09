@@ -2,6 +2,8 @@ from constants import DEFAULT_TEXT_CONFIG_FILE
 from packageManager.packageManager import PackageManager
 from pageManager.pageManager import PageManager
 from textManager.textConfig import TextConfig
+from pathlib import Path
+import os
 from configFile.configFile import ConfigFile
 import argparse
 from PySide6.QtWidgets import QApplication
@@ -21,6 +23,8 @@ def main():
         window.show()
         app.exec()
     else:
+        filePath = Path(__file__)
+        os.chdir(filePath.parent)
         configFile = ConfigFile('config\\config.xml')
         configFile.loadXmlFile()
         configFile.objectify()
@@ -36,7 +40,7 @@ def main():
         if configFile.allowTextConfigWatcher:
             textConfiFile.textConfigWatcher(printChanges=True)
         if configFile.allowPackageWatcher:
-            packageManager.packageWatcher()
+             packageManager.packageWatcher()
 
 
 if __name__ == '__main__':

@@ -6,26 +6,18 @@
     <configPath path="C:/Projects/personal/page-generator/Physical/Config1/X20CP1586"/>
   </scriptSettings>
   <pages>
-    <page id="Page1" layoutId="MainLayout" visuId="Visualization">
-      <content id="Page1MainContent" areaId="MainArea">
-        <dataBinding id="Page1MainContent"/>
-        <eventBinding id="Page1MainContent"/>
-        <tmxFile id="Page1MainContentTexts"/>
+    <page id="Page123" layoutId="BreadcrumbsLayout" visuId="Visualization">
+      <content id="MainContent" areaId="MainArea">
+        <dataBinding id="MainContent"/>
+        <eventBinding id="MainContent"/>
+        <tmxFile id="MainContentTexts"/>
       </content>
-      <content id="GlobalMenu" areaId="GlobalMenuArea">
-        <dataBinding id="GlobalMenu"/>
-        <eventBinding id="GlobalMenu"/>
-        <tmxFile id="GlobalMenuTexts"/>
-      </content>
-      <content id="GlobalHeader" areaId="GlobalHeaderArea">
-        <dataBinding id="GlobalHeader"/>
-        <eventBinding id="GlobalHeader"/>
-        <tmxFile id="GlobalHeaderTexts"/>
-      </content>
-      <content id="GlobalFooter" areaId="GlobalFooterArea">
-        <dataBinding id="GlobalFooter"/>
-        <eventBinding id="GlobalFooter"/>
-        <tmxFile id="GlobalFooterTexts"/>
+    </page>
+    <page id="asdasd" layoutId="MainLayout" visuId="Visualization">
+      <content id="BlankContent" areaId="MainArea">
+        <dataBinding id="BlankContent"/>
+        <eventBinding id="BlankContent"/>
+        <tmxFile id="BlankContentTexts"/>
       </content>
     </page>
   </pages>

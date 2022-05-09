@@ -131,11 +131,11 @@ class MainWindow(QMainWindow):
             self.configFile.objectify()
 
             self.model.allowPkgWatcher = self.configFile.allowPackageWatcher
-            self.model.allowTextConfifWatcher = self.configFile.allowTextConfigWatcher
+            self.model.allowTextConfigWatcher = self.configFile.allowTextConfigWatcher
             self.model.projectConfigPath = self.configFile.configPath
             self.model.configFileName = self.configFile.fileName
             self.allowPkgWatcherCheckBox.setChecked(self.model.allowPkgWatcher)
-            self.allowTextConfifWatcherCheckBox.setChecked(self.model.allowTextConfifWatcher)
+            self.allowTextConfifWatcherCheckBox.setChecked(self.model.allowTextConfigWatcher)
             self.configDirOutput.setText(self.model.projectConfigPath)
             self.configFileName.setText('Configuration file name: ' + self.model.configFileName)
             # Reset model
@@ -183,7 +183,7 @@ class MainWindow(QMainWindow):
     def saveConfig(self):
         """Action for save configuration"""
         self.configFile.allowPackageWatcher = self.model.allowPkgWatcher
-        self.configFile.allowTextConfigWatcher = self.model.allowTextConfifWatcher
+        self.configFile.allowTextConfigWatcher = self.model.allowTextConfigWatcher
         self.configFile.configPath = self.model.projectConfigPath
         self.configFile.pageList = [self.model.pages.item(i).data(PAGE_ROLE) for i in range(self.model.pages.rowCount())]
         self.configFile.createXmlTree()
@@ -197,7 +197,7 @@ class MainWindow(QMainWindow):
         if configFile:
             self.configFile = ConfigFile(configFile)
             self.configFile.allowPackageWatcher = self.model.allowPkgWatcher
-            self.configFile.allowTextConfigWatcher = self.model.allowTextConfifWatcher
+            self.configFile.allowTextConfigWatcher = self.model.allowTextConfigWatcher
             self.configFile.configPath = self.model.projectConfigPath
             self.configFile.pageList = [self.model.pages.item(i).data(PAGE_ROLE) for i in range(self.model.pages.rowCount())]
             self.configFile.createXmlTree()
@@ -210,4 +210,4 @@ class MainWindow(QMainWindow):
 
     def allowTextConfigWatcherCheckBoxToggled(self):
         """Allow text configuration action"""
-        self.model.allowTextConfifWatcher = self.allowTextConfifWatcherCheckBox.isChecked()
+        self.model.allowTextConfigWatcher = self.allowTextConfifWatcherCheckBox.isChecked()

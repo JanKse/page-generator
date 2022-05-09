@@ -12,34 +12,8 @@
       </Group>
     </Group>
     <Group ID="TargetFiles">
-      <Property ID="TargetFile[0]" Value="mappView.Resources.Texts.HeavyTowerTexts.GlobalTexts.FooterContentTexts.tmx"/>
-      <Property ID="TargetFile[1]" Value="mappView.Resources.Texts.HeavyTowerTexts.GlobalTexts.LeftNavBarContentTexts.tmx"/>
-      <Property ID="TargetFile[2]" Value="mappView.Resources.Texts.HeavyTowerTexts.GlobalTexts.LoginSystemText.tmx"/>
-      <Property ID="TargetFile[3]" Value="mappView.Resources.Texts.HeavyTowerTexts.GlobalTexts.TopStatusBarTexts.TopStatusBaContentTexts.tmx"/>
-      <Property ID="TargetFile[4]" Value="mappView.Resources.Texts.HeavyTowerTexts.GlobalTexts.TopStatusBarTexts.TopStatusBarModeIconTexts.tmx"/>
-      <Property ID="TargetFile[5]" Value="mappView.Resources.Texts.HeavyTowerTexts.IOPageTexts.IOPageCarriageIOContentTexts.tmx"/>
-      <Property ID="TargetFile[6]" Value="mappView.Resources.Texts.HeavyTowerTexts.IOPageTexts.IOPageConveyorIOContentTexts.tmx"/>
-      <Property ID="TargetFile[7]" Value="mappView.Resources.Texts.HeavyTowerTexts.IOPageTexts.IOPageDispenserIOContentTexts.tmx"/>
-      <Property ID="TargetFile[8]" Value="mappView.Resources.Texts.HeavyTowerTexts.IOPageTexts.IOPageElevatorIOContentTexts.tmx"/>
-      <Property ID="TargetFile[9]" Value="mappView.Resources.Texts.HeavyTowerTexts.IOPageTexts.IOPageExtractorIOContentTexts.tmx"/>
-      <Property ID="TargetFile[10]" Value="mappView.Visualization.Resources.Texts.EntryPage.EntryPageEntryContentTexts.tmx"/>
-      <Property ID="TargetFile[11]" Value="mappView.Visualization.Resources.Texts.GlobalTexts.GlobalFooterContentTexts.tmx"/>
-      <Property ID="TargetFile[12]" Value="mappView.Visualization.Resources.Texts.GlobalTexts.GlobalHeaderContentTexts.tmx"/>
-      <Property ID="TargetFile[13]" Value="mappView.Visualization.Resources.Texts.GlobalTexts.GlobalMenuContentTexts.tmx"/>
-      <Property ID="TargetFile[14]" Value="mappView.Visualization.Resources.Texts.SettingPage.SettingPageBreadcrumbsTexts.tmx"/>
-      <Property ID="TargetFile[15]" Value="mappView.Visualization.Resources.Texts.SettingPage.SettingPageGeneralContentTexts.tmx"/>
-      <Property ID="TargetFile[16]" Value="mappView.Visualization.Resources.Texts.Test.MainTesttexts.tmx"/>
-      <Property ID="TargetFile[17]" Value="mappView.Visualization.Resources.Texts.TestTexts.MainTestTexts.tmx"/>
-      <Property ID="TargetFile[18]" Value="mappView.Resources.Texts.HeavyTowerTexts.GlobalTexts.LoginSystemText.tmx"/>
-      <Property ID="TargetFile[19]" Value="mappView.Visualization.Resources.Texts.Test3Texts.TestTexts.tmx"/>
-      <Property ID="TargetFile[20]" Value="mappView.Visualization.Resources.Texts.fgfdgTexts.dfgdfgTexts.tmx"/>
-      <Property ID="TargetFile[21]" Value="mappView.Visualization.Resources.Texts.TestPage.TestPageEntryContentTexts.tmx"/>
-      <Property ID="TargetFile[22]" Value="mappView.Visualization.Resources.Texts.abcdTexts.MainContentTexts.tmx"/>
-      <Property ID="TargetFile[23]" Value="mappView.Visualization.Resources.Texts.xyzTexts.asdaTexts.tmx"/>
-      <Property ID="TargetFile[24]" Value="mappView.Visualization.Resources.Texts.GlobalTexts.GlobalFooterTexts.tmx"/>
-      <Property ID="TargetFile[25]" Value="mappView.Visualization.Resources.Texts.GlobalTexts.GlobalHeaderTexts.tmx"/>
-      <Property ID="TargetFile[26]" Value="mappView.Visualization.Resources.Texts.GlobalTexts.GlobalMenuTexts.tmx"/>
-      <Property ID="TargetFile[27]" Value="mappView.Visualization.Resources.Texts.Page1Texts.Page1MainContentTexts.tmx"/>
+      <Property ID="TargetFile[1]" Value="mappView.Visualization.Resources.Texts.Page123Texts.MainContentTexts.tmx"/>
+      <Property ID="TargetFile[2]" Value="mappView.Visualization.Resources.Texts.asdasdTexts.BlankContentTexts.tmx"/>
     </Group>
   </Element>
 </Configuration>

@@ -8,7 +8,5 @@
     <Object Type="Package">externalTools</Object>
     <Object Type="Package">mappView</Object>
     <Object Type="Package">ProjectDocumentation</Object>
-    <Object Type="DataObject" Language="Ax">AxInit</Object>
-    <Object Type="DataObject" Language="Simple">DataObject</Object>
   </Objects>
 </Package>

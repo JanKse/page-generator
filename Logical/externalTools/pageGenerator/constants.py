@@ -2,6 +2,7 @@
 from lxml import etree
 from textManager.language import Language
 from PySide6.QtGui import QStandardItem
+from pathlib import Path
 import PySide6.QtCore as QtCore
 
 AS_ELEMENT = etree.ProcessingInstruction('AutomationStudio', 'FileVersion="4.9"')

@@ -22,7 +22,7 @@ class TextConfig(XmlFile):
     def updateIds(self, tree: any) -> any:
         """Update all tmx ids in xml tree"""
         targetFilesE = tree.find('.//Group[@ID="TargetFiles"]')
-        [target.set('ID', 'TargetFile[' + str(index) + ']') for index, target in enumerate(targetFilesE)]
+        [target.set('ID', 'TargetFile[' + str(index+1) + ']') for index, target in enumerate(targetFilesE)]
         return tree
 
     def getLangConfig(self, filePath: str) -> None:
@@ -98,7 +98,7 @@ class TextConfig(XmlFile):
                         E.Group(*[E.Property(ID='TargetLanguage[' + i + ']', Value=targetLanguage) for i, targetLanguage in enumerate(self.targetLanguage)],
                                 ID='TargetLanguages'),
                         ID='Languages'),
-                    E.Group(*[E.Property(ID='TargetFile[' + i + ']', Value=tmxFile) for i, tmxFile in enumerate(self.tmxFileSet)],
+                    E.Group(*[E.Property(ID='TargetFile[' + (i+1) + ']', Value=tmxFile) for i, tmxFile in enumerate(self.tmxFileSet)],
                             ID='TargetFiles'),
                     ID='TextConfig', Type='TextConfig')))
         xmlTree.addprevious(AS_ELEMENT)

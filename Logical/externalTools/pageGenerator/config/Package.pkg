@@ -3,6 +3,5 @@
 <Package xmlns="http://br-automation.co.at/AS/Package">
   <Objects>
     <Object Type="File">config.xml</Object>
-    <Object Type="File">config2.xml</Object>
   </Objects>
 </Package>

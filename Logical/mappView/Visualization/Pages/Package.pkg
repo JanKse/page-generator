@@ -2,15 +2,8 @@
 <?AutomationStudio FileVersion="4.9"?>
 <Package xmlns="http://br-automation.co.at/AS/Package" SubType="PagesPackage" PackageType="PagesPackage">
   <Objects>
-    <Object Type="Package">SettingPage</Object>
     <Object Type="Package">AreaContents</Object>
-    <Object Type="Package">EntryPage</Object>
-    <Object Type="Package">TestPage</Object>
-    <Object Type="Package">Test</Object>
-    <Object Type="Package">Test3</Object>
-    <Object Type="Package">fgfdg</Object>
-    <Object Type="Package">xyz</Object>
-    <Object Type="Package">abcd</Object>
-    <Object Type="Package">Page1</Object>
+    <Object Type="Package">Page123</Object>
+    <Object Type="Package">asdasd</Object>
   </Objects>
 </Package>

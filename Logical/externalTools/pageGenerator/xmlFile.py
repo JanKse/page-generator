@@ -11,7 +11,7 @@ class XmlFile():
     def __init__(self, filePath: str) -> None:
         self.filePath = Path(filePath)
         self.fileName = self.filePath.stem
-        self.dirName = Path(self.filePath.parent)
+        self.dirName = Path(self.filePath.parent).resolve()
         self.xmlTree = None
 
     def saveFile(self) -> None:
@@ -30,7 +30,7 @@ class XmlFile():
             Even though is empty or has meaningless content.
         """
         if not self.filePath.is_file():
-            return
+            print('Subor neexistuje')
         try:
             parser = etree.XMLParser(remove_blank_text=True)
             self.xmlTree = etree.parse(str(self.filePath), parser)

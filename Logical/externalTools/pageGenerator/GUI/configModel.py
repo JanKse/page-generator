@@ -4,14 +4,14 @@ import PySide6.QtCore as QtCore
 
 class ConfigModel():
     allowPkgWatcher: bool
-    allowTextConfifWatcher: bool
+    allowTextConfigWatcher: bool
     projectConfigPath: str
     configFileName: str
-    page: QStandardItemModel
+    pages: QStandardItemModel
 
     def __init__(self):
         self.allowPkgWatcher = False
-        self.allowTextConfifWatcher = False
+        self.allowTextConfigWatcher = False
         self.projectConfigPath = ''
         self.configFileName = ''
         self.pages = QStandardItemModel()
